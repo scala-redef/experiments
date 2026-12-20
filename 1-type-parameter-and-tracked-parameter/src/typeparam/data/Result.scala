@@ -1493,23 +1493,6 @@ object Result:
       case o: Ok[A] => o.value
       case e        => e.asInstanceOf[Err[A]].err
 
-  /**
-   * Throwing projections kept out of `Result` and its companion extension scope so callers
-   * must opt in explicitly (`import Result.unsafe.*`).
-   * Marked `@experimental` because partial accessors violate totality.
-   */
-  object unsafe:
-    extension [T, E](result: Result[T, E])
-      @experimental
-      def get: T = result match
-        case Ok(t)  => t
-        case Err(_) => throw new NoSuchElementException("Err.get")
-
-      @experimental
-      def getErr: E = result match
-        case Err(e) => e
-        case Ok(_)  => throw new NoSuchElementException("Ok.getErr")
-
   /** Opt-in conversions and boxed payload equality wrappers. */
   object Conversions:
 
