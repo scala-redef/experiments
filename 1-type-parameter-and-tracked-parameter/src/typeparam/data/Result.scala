@@ -1,7 +1,7 @@
-package redef.data
+package lab1.typeparam.data
 
 import java.util.Objects
-import redef.base.typeclass.Semigroup
+import lab1.typeparam.typeclass.Semigroup
 import scala.annotation.{experimental, implicitNotFound, publicInBinary}
 import scala.collection.{Factory, mutable}
 import scala.collection.immutable.Seq
@@ -24,7 +24,7 @@ import scala.util.boundary
  * For a fixed error type `E`, `Result[+T, +E]` is the coproduct `T + E` equipped with:
  * - **Bifunctor**: [[Result.map]], [[Result.mapErr]], [[Result.bimap]], [[Result.swap]]
  * - **Coproduct eliminator**: [[Result.fold]], [[Result.merge]], [[Result.transform]]
- * - **Applicative / ApplicativeError** (when `E` has a [[redef.base.typeclass.Semigroup]]):
+ * - **Applicative / ApplicativeError** (when `E` has a [[lab1.typeparam.typeclass.Semigroup]]):
  *   [[Result.ok]], [[Result.ap]], [[Result.product]], [[Result.combine]], [[Result.findOk]],
  *   [[Result.traverse]], [[Result.sequence]]
  * - **Dual Error Monad / SemigroupK**: [[Result.handleErr]], [[Result.joinErr]], [[Result.orElse]]
@@ -41,7 +41,7 @@ import scala.util.boundary
  * - **Fail-fast** (`Result { a.ok + b.ok }`):
  *   short-circuits immediately on the first `Err` (matches `Either` / [[Result.andThen]]).
  * - **Error-accumulating** (`Result.accumulate { val x = a.acc; val y = b.acc; x.ok + y.ok }`):
- *   evaluates independent checks and combines all errors via [[redef.base.typeclass.Semigroup]].
+ *   evaluates independent checks and combines all errors via [[lab1.typeparam.typeclass.Semigroup]].
  *
  * For sequential fail-fast chaining outside direct style, use [[Result.andThen]] or convert
  * to `scala.Either` via [[Result.toEither]] / [[Result.withEither]].
@@ -49,7 +49,7 @@ import scala.util.boundary
  * ## Example
  *
  * ```scala
- * import redef.data.Result
+ * import lab1.typeparam.data.Result
  *
  * enum ParseError:
  *   case InvalidHeaderLength, UnsupportedVersion
@@ -75,8 +75,8 @@ import scala.util.boundary
  * ## Accumulating Multiple Errors
  *
  * ```scala
- * import redef.data.Result
- * import redef.base.typeclass.Semigroup.given
+ * import lab1.typeparam.data.Result
+ * import lab1.typeparam.typeclass.Semigroup.given
  *
  * val name: Result[String, List[String]] = Result.err(List("empty name"))
  * val age: Result[Int, List[String]]     = Result.err(List("negative age"))
@@ -270,7 +270,7 @@ enum Result[+T, +E] extends IterableOnce[T]:
 
   /**
    * Applies a wrapped function `ff` to this `Result`, accumulating errors via
-   * [[redef.base.typeclass.Semigroup]] when both sides are `Err`.
+   * [[lab1.typeparam.typeclass.Semigroup]] when both sides are `Err`.
    *
    * - satisfies Cat law: Applicative `ap`
    * - Identity: `r.ap(Ok(identity)) == r`
@@ -291,7 +291,7 @@ enum Result[+T, +E] extends IterableOnce[T]:
 
   /**
    * Pairs two independent `Result`s, accumulating both errors via
-   * [[redef.base.typeclass.Semigroup]] in left-to-right order when both fail.
+   * [[lab1.typeparam.typeclass.Semigroup]] in left-to-right order when both fail.
    *
    * - satisfies Cat law: Semigroupal / Applicative `product`
    * - Associativity (up to tuple reassociation):
@@ -311,7 +311,7 @@ enum Result[+T, +E] extends IterableOnce[T]:
 
   /**
    * Combines two independent `Result`s with `f`, accumulating both errors via
-   * [[redef.base.typeclass.Semigroup]] in left-to-right order when both fail.
+   * [[lab1.typeparam.typeclass.Semigroup]] in left-to-right order when both fail.
    *
    * Inlined at the call site to avoid allocating an intermediate `Tuple2` and `Ok` compared
    * to `a.product(b).map(f)` and to eliminate `Function2` closure overhead.
@@ -332,7 +332,7 @@ enum Result[+T, +E] extends IterableOnce[T]:
           case _          => e1.asInstanceOf[Result[V, F]]
 
   /**
-   * Combines two `Result`s using [[redef.base.typeclass.Semigroup]] on both the
+   * Combines two `Result`s using [[lab1.typeparam.typeclass.Semigroup]] on both the
    * success and error channels.
    *
    * - satisfies Cat law: Semigroup
@@ -354,7 +354,7 @@ enum Result[+T, +E] extends IterableOnce[T]:
 
   /**
    * Returns this `Result` if `Ok`, otherwise returns `other` if `Ok`, or combines both
-   * errors via [[redef.base.typeclass.Semigroup]].
+   * errors via [[lab1.typeparam.typeclass.Semigroup]].
    *
    * Analogous to Cats `Validated.findValid`.
    *
@@ -672,7 +672,7 @@ enum Result[+T, +E] extends IterableOnce[T]:
    *
    * Marked `@experimental`: repeated calls nest lists (`List(List(a, b), c)` vs
    * `List(a, List(b, c))`), so this is not an associative Applicative product.
-   * Use [[product]], [[map2]], or [[Result.accumulate]] with a [[redef.base.typeclass.Semigroup]]
+   * Use [[product]], [[map2]], or [[Result.accumulate]] with a [[lab1.typeparam.typeclass.Semigroup]]
    * instead.
    */
   @experimental
@@ -710,7 +710,7 @@ enum Result[+T, +E] extends IterableOnce[T]:
   /**
    * Non-associative error-accumulating tuple cons requiring a `List[F]` tail.
    *
-   * Marked `@experimental`: prefer [[product]] with a [[redef.base.typeclass.Semigroup]].
+   * Marked `@experimental`: prefer [[product]] with a [[lab1.typeparam.typeclass.Semigroup]].
    */
   @experimental
   infix def cons[Ts <: Tuple, F >: E](
@@ -813,7 +813,7 @@ enum Result[+T, +E] extends IterableOnce[T]:
    * Analogous to Cats `Validated.withEither`.
    *
    * ```scala
-   * import redef.data.Result
+   * import lab1.typeparam.data.Result
    *
    * val r: Result[Int, String] = Result.ok(10)
    * val next: Result[Int, String] = r.withEither: e =>
@@ -881,7 +881,7 @@ object Result:
 
   /**
    * Combines two independent `Result`s with `f`, accumulating both errors via
-   * [[redef.base.typeclass.Semigroup]] in left-to-right order without allocating an
+   * [[lab1.typeparam.typeclass.Semigroup]] in left-to-right order without allocating an
    * intermediate `Tuple2` or `Ok`.
    *
    * - satisfies Cat law: Applicative `map2` (`Result.map2(a, b)(f) == a.product(b).map(f)`)
@@ -895,7 +895,7 @@ object Result:
    * Constructs a `Result` from a boolean condition, evaluating only the selected branch.
    *
    * ```scala
-   * import redef.data.Result
+   * import lab1.typeparam.data.Result
    *
    * Result.cond(true, 1, "bad")  // Ok(1)
    * Result.cond(false, 1, "bad") // Err("bad")
@@ -999,7 +999,7 @@ object Result:
    * **Satisfies: Coproduct eliminator (`Result.unfold(f, g)(body) == Result(body).fold(f, g)`)**
    *
    * ```scala
-   * import redef.data.Result
+   * import lab1.typeparam.data.Result
    *
    * def compute(n: Int): Int =
    *   Result.unfold[Int, Int, Int](x => x, _ => -1):
@@ -1031,7 +1031,7 @@ object Result:
    * For error-accumulating direct style, use [[Result.accumulate]].
    *
    * ```scala
-   * import redef.data.Result
+   * import lab1.typeparam.data.Result
    *
    * val a: Result[Int, String] = Result.ok(1)
    * val b: Result[Int, String] = Result.ok(2)
@@ -1110,13 +1110,13 @@ object Result:
    * provides `.acc` (for `Result[A, E]`, reusing existing `Err` boxes) and `.accErr` (for
    * lifting a single bare error `E0` via `scala.collection.Factory[E0, E]`, e.g. into `List`,
    * `Vector`, `Seq`, `Set`, `ArraySeq`). Combines all errors via
-   * [[redef.base.typeclass.Semigroup]], and exits with the combined `Err` when unwrapping an
+   * [[lab1.typeparam.typeclass.Semigroup]], and exits with the combined `Err` when unwrapping an
    * [[accumulate.Acc]] handle via `.ok`, calling [[accumulate.checkpoint]], or finishing the
    * scope.
    *
    * ```scala
-   * import redef.data.Result
-   * import redef.base.typeclass.Semigroup.given
+   * import lab1.typeparam.data.Result
+   * import lab1.typeparam.typeclass.Semigroup.given
    *
    * val a: Result[Int, String] = Result.err("bad a")
    * val b: Result[Int, String] = Result.err("bad b")
@@ -1166,7 +1166,7 @@ object Result:
      *
      * Extends `caps.SharedCapability` so capture checking prevents closures capturing the
      * accumulator from escaping its enclosing `Result.accumulate` block. Uses a lazy
-     * [[redef.base.typeclass.Semigroup.Builder]] on the third error so 0/1/2-error paths do
+     * [[lab1.typeparam.typeclass.Semigroup.Builder]] on the third error so 0/1/2-error paths do
      * not allocate a builder, and multi-error paths stay O(n).
      *
      * Member extensions `.acc` and `.accErr` are resolved automatically inside the scope with
@@ -1322,11 +1322,11 @@ object Result:
    * holds a reference to the input collection, so it works with capability-capturing inputs
    * (`CC[A]^`) under Capture Checking.
    */
-  protected[redef] trait TraverseBuilder[CC[_], T] extends scala.caps.Pure:
+  protected[lab1] trait TraverseBuilder[CC[_], T] extends scala.caps.Pure:
     type Out
     def newBuilder(sizeHint: Int): mutable.Builder[T, Out]
 
-  protected[redef] sealed trait LowPriorityTraverseBuilder:
+  protected[lab1] sealed trait LowPriorityTraverseBuilder:
     private val fallbackInstance: TraverseBuilder[IterableOnce, Any] =
       new TraverseBuilder[IterableOnce, Any]:
         type Out = List[Any]
@@ -1336,7 +1336,7 @@ object Result:
     given iterableOnceFallback: [CC[X] <: IterableOnce[X], T] => TraverseBuilder.Aux[CC, T, List[T]] =
       fallbackInstance.asInstanceOf[TraverseBuilder.Aux[CC, T, List[T]]]
 
-  protected[redef] object TraverseBuilder extends LowPriorityTraverseBuilder:
+  protected[lab1] object TraverseBuilder extends LowPriorityTraverseBuilder:
     type Aux[CC[_], T, O] = TraverseBuilder[CC, T] { type Out = O }
 
     private val listInstance: Aux[List, Any, List[Any]] =
@@ -1375,7 +1375,7 @@ object Result:
           b
 
   /**
-   * Traverses `inputs` once in order, accumulating all errors via [[redef.base.typeclass.Semigroup]]
+   * Traverses `inputs` once in order, accumulating all errors via [[lab1.typeparam.typeclass.Semigroup]]
    * or returning `Ok(values)` when every step succeeds.
    *
    * Preserves the input collection shape for any `Iterable` with a `scala.collection.Factory`
@@ -1426,7 +1426,7 @@ object Result:
     else new Err(errBuilder.nn.result())
 
   /**
-   * Sequences a collection of `Result`s, accumulating all errors via [[redef.base.typeclass.Semigroup]]
+   * Sequences a collection of `Result`s, accumulating all errors via [[lab1.typeparam.typeclass.Semigroup]]
    * and preserving the collection shape for `Iterable` inputs.
    *
    * - satisfies Cat law: Applicative Traverse (`sequence == traverse(_)(identity)`)

@@ -1,0 +1,3181 @@
+Compiled from "Catalog.scala"
+public final class lab1.app.Catalog$ {
+  public static final lab1.app.Catalog$ MODULE$;
+    descriptor: Llab1/app/Catalog$;
+
+  private static final lab1.typeparam.typeclass.Parser$Zip<lab1.typeparam.typeclass.Parser$Zip<lab1.typeparam.typeclass.Parser$Field<lab1.app.Catalog$Row, java.lang.String>, lab1.typeparam.typeclass.Parser$Field<lab1.app.Catalog$Row, java.lang.Integer>>, lab1.typeparam.typeclass.Parser$Field<lab1.app.Catalog$Row, java.lang.Boolean>> order;
+    descriptor: Llab1/typeparam/typeclass/Parser$Zip;
+
+  private static final lab1.typeparam.typeclass.Keyed$Index<lab1.app.Catalog$Product, java.lang.String> prices;
+    descriptor: Llab1/typeparam/typeclass/Keyed$Index;
+
+  private lab1.app.Catalog$();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #78                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class lab1/app/Catalog$
+         3: dup
+         4: invokespecial #81                 // Method "<init>":()V
+         7: putstatic     #83                 // Field MODULE$:Llab1/app/Catalog$;
+        10: getstatic     #88                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+        13: invokevirtual #92                 // Method lab1/app/Policy$.Parser:()Llab1/typeparam/typeclass/Parser$;
+        16: pop
+        17: getstatic     #95                 // Field lab1/typeparam/typeclass/Parser$Field$.MODULE$:Llab1/typeparam/typeclass/Parser$Field$;
+        20: getstatic     #83                 // Field MODULE$:Llab1/app/Catalog$;
+        23: invokedynamic #116,  0            // InvokeDynamic #0:apply:(Llab1/app/Catalog$;)Lscala/Function1;
+        28: invokevirtual #119                // Method lab1/typeparam/typeclass/Parser$Field$.apply:(Lscala/Function1;)Llab1/typeparam/typeclass/Parser$Field;
+        31: astore_0
+        32: getstatic     #88                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+        35: invokevirtual #92                 // Method lab1/app/Policy$.Parser:()Llab1/typeparam/typeclass/Parser$;
+        38: pop
+        39: getstatic     #95                 // Field lab1/typeparam/typeclass/Parser$Field$.MODULE$:Llab1/typeparam/typeclass/Parser$Field$;
+        42: getstatic     #83                 // Field MODULE$:Llab1/app/Catalog$;
+        45: invokedynamic #124,  0            // InvokeDynamic #1:apply:(Llab1/app/Catalog$;)Lscala/Function1;
+        50: invokevirtual #119                // Method lab1/typeparam/typeclass/Parser$Field$.apply:(Lscala/Function1;)Llab1/typeparam/typeclass/Parser$Field;
+        53: astore_1
+        54: getstatic     #88                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+        57: invokevirtual #92                 // Method lab1/app/Policy$.Parser:()Llab1/typeparam/typeclass/Parser$;
+        60: pop
+        61: getstatic     #95                 // Field lab1/typeparam/typeclass/Parser$Field$.MODULE$:Llab1/typeparam/typeclass/Parser$Field$;
+        64: getstatic     #83                 // Field MODULE$:Llab1/app/Catalog$;
+        67: invokedynamic #129,  0            // InvokeDynamic #2:apply:(Llab1/app/Catalog$;)Lscala/Function1;
+        72: invokevirtual #119                // Method lab1/typeparam/typeclass/Parser$Field$.apply:(Lscala/Function1;)Llab1/typeparam/typeclass/Parser$Field;
+        75: astore_2
+        76: getstatic     #88                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+        79: invokevirtual #92                 // Method lab1/app/Policy$.Parser:()Llab1/typeparam/typeclass/Parser$;
+        82: pop
+        83: getstatic     #132                // Field lab1/typeparam/typeclass/Parser$Zip$.MODULE$:Llab1/typeparam/typeclass/Parser$Zip$;
+        86: getstatic     #88                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+        89: invokevirtual #92                 // Method lab1/app/Policy$.Parser:()Llab1/typeparam/typeclass/Parser$;
+        92: pop
+        93: getstatic     #132                // Field lab1/typeparam/typeclass/Parser$Zip$.MODULE$:Llab1/typeparam/typeclass/Parser$Zip$;
+        96: aload_0
+        97: aload_1
+        98: invokevirtual #135                // Method lab1/typeparam/typeclass/Parser$Zip$.apply:(Ljava/lang/Object;Ljava/lang/Object;)Llab1/typeparam/typeclass/Parser$Zip;
+       101: aload_2
+       102: invokevirtual #135                // Method lab1/typeparam/typeclass/Parser$Zip$.apply:(Ljava/lang/Object;Ljava/lang/Object;)Llab1/typeparam/typeclass/Parser$Zip;
+       105: putstatic     #137                // Field order:Llab1/typeparam/typeclass/Parser$Zip;
+       108: getstatic     #83                 // Field MODULE$:Llab1/app/Catalog$;
+       111: getstatic     #142                // Field scala/package$.MODULE$:Lscala/package$;
+       114: invokevirtual #146                // Method scala/package$.Vector:()Lscala/collection/immutable/Vector$;
+       117: getstatic     #151                // Field scala/runtime/ScalaRunTime$.MODULE$:Lscala/runtime/ScalaRunTime$;
+       120: iconst_2
+       121: anewarray     #15                 // class lab1/app/Catalog$Product
+       124: dup
+       125: iconst_0
+       126: getstatic     #154                // Field lab1/app/Catalog$Product$.MODULE$:Llab1/app/Catalog$Product$;
+       129: ldc           #156                // String tea
+       131: bipush        125
+       133: invokevirtual #159                // Method lab1/app/Catalog$Product$.apply:(Ljava/lang/String;I)Llab1/app/Catalog$Product;
+       136: aastore
+       137: dup
+       138: iconst_1
+       139: getstatic     #154                // Field lab1/app/Catalog$Product$.MODULE$:Llab1/app/Catalog$Product$;
+       142: ldc           #161                // String milk
+       144: sipush        200
+       147: invokevirtual #159                // Method lab1/app/Catalog$Product$.apply:(Ljava/lang/String;I)Llab1/app/Catalog$Product;
+       150: aastore
+       151: invokevirtual #165                // Method scala/runtime/ScalaRunTime$.wrapRefArray:([Ljava/lang/Object;)Lscala/collection/immutable/ArraySeq;
+       154: invokevirtual #170                // Method scala/collection/immutable/Vector$.apply:(Lscala/collection/immutable/Seq;)Ljava/lang/Object;
+       157: checkcast     #172                // class scala/collection/immutable/Vector
+       160: invokevirtual #176                // Method index:(Lscala/collection/immutable/Vector;)Llab1/typeparam/typeclass/Keyed$Index;
+       163: putstatic     #178                // Field prices:Llab1/typeparam/typeclass/Keyed$Index;
+       166: return
+
+  private java.lang.Object writeReplace();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: new           #186                // class scala/runtime/ModuleSerializationProxy
+         3: dup
+         4: ldc           #2                  // class lab1/app/Catalog$
+         6: invokespecial #189                // Method scala/runtime/ModuleSerializationProxy."<init>":(Ljava/lang/Class;)V
+         9: areturn
+
+  public scala.Option<scala.Tuple2<scala.Tuple2<java.lang.String, java.lang.Integer>, java.lang.Boolean>> parse(lab1.app.Catalog$Row);
+    descriptor: (Llab1/app/Catalog$Row;)Lscala/Option;
+    Code:
+         0: getstatic     #88                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #92                 // Method lab1/app/Policy$.Parser:()Llab1/typeparam/typeclass/Parser$;
+         6: getstatic     #137                // Field order:Llab1/typeparam/typeclass/Parser$Zip;
+         9: getstatic     #197                // Field lab1/typeparam/typeclass/Parser$.MODULE$:Llab1/typeparam/typeclass/Parser$;
+        12: getstatic     #197                // Field lab1/typeparam/typeclass/Parser$.MODULE$:Llab1/typeparam/typeclass/Parser$;
+        15: getstatic     #197                // Field lab1/typeparam/typeclass/Parser$.MODULE$:Llab1/typeparam/typeclass/Parser$;
+        18: invokevirtual #200                // Method lab1/typeparam/typeclass/Parser$.fieldParser:()Llab1/typeparam/typeclass/Parser$fieldParser;
+        21: getstatic     #197                // Field lab1/typeparam/typeclass/Parser$.MODULE$:Llab1/typeparam/typeclass/Parser$;
+        24: invokevirtual #200                // Method lab1/typeparam/typeclass/Parser$.fieldParser:()Llab1/typeparam/typeclass/Parser$fieldParser;
+        27: invokevirtual #203                // Method lab1/typeparam/typeclass/Parser$.zipParser:(Llab1/typeparam/typeclass/Parser;Llab1/typeparam/typeclass/Parser;)Llab1/typeparam/typeclass/Parser$zipParser;
+        30: getstatic     #197                // Field lab1/typeparam/typeclass/Parser$.MODULE$:Llab1/typeparam/typeclass/Parser$;
+        33: invokevirtual #200                // Method lab1/typeparam/typeclass/Parser$.fieldParser:()Llab1/typeparam/typeclass/Parser$fieldParser;
+        36: invokevirtual #203                // Method lab1/typeparam/typeclass/Parser$.zipParser:(Llab1/typeparam/typeclass/Parser;Llab1/typeparam/typeclass/Parser;)Llab1/typeparam/typeclass/Parser$zipParser;
+        39: aload_1
+        40: invokevirtual #207                // Method lab1/typeparam/typeclass/Parser$.run:(Ljava/lang/Object;Llab1/typeparam/typeclass/Parser;Ljava/lang/Object;)Lscala/Option;
+        43: areturn
+
+  public lab1.typeparam.typeclass.Keyed$Index<lab1.app.Catalog$Product, java.lang.String> index(scala.collection.immutable.Vector<lab1.app.Catalog$Product>);
+    descriptor: (Lscala/collection/immutable/Vector;)Llab1/typeparam/typeclass/Keyed$Index;
+    Code:
+         0: new           #43                 // class lab1/typeparam/typeclass/Keyed$Index
+         3: dup
+         4: getstatic     #213                // Field lab1/app/Policy$products$.MODULE$:Llab1/app/Policy$products$;
+         7: aload_1
+         8: invokespecial #216                // Method lab1/typeparam/typeclass/Keyed$Index."<init>":(Llab1/typeparam/typeclass/Keyed;Lscala/collection/immutable/Vector;)V
+        11: areturn
+
+  public scala.Option<lab1.app.Catalog$Product> price(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lscala/Option;
+    Code:
+         0: getstatic     #178                // Field prices:Llab1/typeparam/typeclass/Keyed$Index;
+         3: aload_1
+         4: invokevirtual #224                // Method lab1/typeparam/typeclass/Keyed$Index.get:(Ljava/lang/Object;)Lscala/Option;
+         7: areturn
+
+  public scala.Option<java.lang.Long> quote(lab1.app.Catalog$Request);
+    descriptor: (Llab1/app/Catalog$Request;)Lscala/Option;
+    Code:
+         0: getstatic     #178                // Field prices:Llab1/typeparam/typeclass/Keyed$Index;
+         3: aload_1
+         4: getstatic     #232                // Field lab1/app/Policy$requests$.MODULE$:Llab1/app/Policy$requests$;
+         7: invokevirtual #236                // Method lab1/typeparam/typeclass/Keyed$Index.join:(Ljava/lang/Object;Llab1/typeparam/typeclass/Keyed;)Lscala/Option;
+        10: aload_1
+        11: invokedynamic #246,  0            // InvokeDynamic #3:apply:(Llab1/app/Catalog$Request;)Lscala/Function1;
+        16: invokevirtual #252                // Method scala/Option.map:(Lscala/Function1;)Lscala/Option;
+        19: areturn
+
+  private final java.lang.String $init$$$anonfun$1$$anonfun$1(lab1.app.Catalog$Row);
+    descriptor: (Llab1/app/Catalog$Row;)Ljava/lang/String;
+    Code:
+         0: aload_1
+         1: invokevirtual #259                // Method lab1/app/Catalog$Row.sku:()Ljava/lang/String;
+         4: areturn
+
+  private final scala.Option $init$$$anonfun$1(lab1.app.Catalog$Row);
+    descriptor: (Llab1/app/Catalog$Row;)Lscala/Option;
+    Code:
+         0: getstatic     #265                // Field scala/Option$.MODULE$:Lscala/Option$;
+         3: getstatic     #270                // Field scala/collection/StringOps$.MODULE$:Lscala/collection/StringOps$;
+         6: getstatic     #275                // Field scala/Predef$.MODULE$:Lscala/Predef$;
+         9: aload_1
+        10: invokevirtual #259                // Method lab1/app/Catalog$Row.sku:()Ljava/lang/String;
+        13: invokevirtual #279                // Method scala/Predef$.augmentString:(Ljava/lang/String;)Ljava/lang/String;
+        16: invokevirtual #283                // Method scala/collection/StringOps$.nonEmpty$extension:(Ljava/lang/String;)Z
+        19: aload_0
+        20: aload_1
+        21: invokedynamic #291,  0            // InvokeDynamic #4:apply:(Llab1/app/Catalog$;Llab1/app/Catalog$Row;)Lscala/Function0;
+        26: invokevirtual #295                // Method scala/Option$.when:(ZLscala/Function0;)Lscala/Option;
+        29: areturn
+
+  private final boolean $init$$$anonfun$2$$anonfun$1(int);
+    descriptor: (I)Z
+    Code:
+         0: iload_1
+         1: iconst_0
+         2: if_icmple     9
+         5: iconst_1
+         6: goto          10
+         9: iconst_0
+        10: ireturn
+
+  private final scala.Option $init$$$anonfun$2(lab1.app.Catalog$Row);
+    descriptor: (Llab1/app/Catalog$Row;)Lscala/Option;
+    Code:
+         0: getstatic     #270                // Field scala/collection/StringOps$.MODULE$:Lscala/collection/StringOps$;
+         3: getstatic     #275                // Field scala/Predef$.MODULE$:Lscala/Predef$;
+         6: aload_1
+         7: invokevirtual #302                // Method lab1/app/Catalog$Row.units:()Ljava/lang/String;
+        10: invokevirtual #279                // Method scala/Predef$.augmentString:(Ljava/lang/String;)Ljava/lang/String;
+        13: invokevirtual #305                // Method scala/collection/StringOps$.toIntOption$extension:(Ljava/lang/String;)Lscala/Option;
+        16: aload_0
+        17: invokedynamic #313,  0            // InvokeDynamic #5:apply$mcZI$sp:(Llab1/app/Catalog$;)Lscala/runtime/java8/JFunction1$mcZI$sp;
+        22: invokevirtual #316                // Method scala/Option.filter:(Lscala/Function1;)Lscala/Option;
+        25: areturn
+
+  private final scala.Option $init$$$anonfun$3(lab1.app.Catalog$Row);
+    descriptor: (Llab1/app/Catalog$Row;)Lscala/Option;
+    Code:
+         0: getstatic     #270                // Field scala/collection/StringOps$.MODULE$:Lscala/collection/StringOps$;
+         3: getstatic     #275                // Field scala/Predef$.MODULE$:Lscala/Predef$;
+         6: aload_1
+         7: invokevirtual #319                // Method lab1/app/Catalog$Row.express:()Ljava/lang/String;
+        10: invokevirtual #279                // Method scala/Predef$.augmentString:(Ljava/lang/String;)Ljava/lang/String;
+        13: invokevirtual #322                // Method scala/collection/StringOps$.toBooleanOption$extension:(Ljava/lang/String;)Lscala/Option;
+        16: areturn
+
+  private static final long quote$$anonfun$1(lab1.app.Catalog$Request, lab1.app.Catalog$Product);
+    descriptor: (Llab1/app/Catalog$Request;Llab1/app/Catalog$Product;)J
+    Code:
+         0: aload_1
+         1: invokevirtual #328                // Method lab1/app/Catalog$Product.cents:()I
+         4: i2l
+         5: aload_0
+         6: invokevirtual #330                // Method lab1/app/Catalog$Request.units:()I
+         9: i2l
+        10: lmul
+        11: lreturn
+
+  private static java.lang.Object $deserializeLambda$(java.lang.invoke.SerializedLambda);
+    descriptor: (Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: invokedynamic #343,  0            // InvokeDynamic #6:lambdaDeserialize:(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+         6: areturn
+}
+Compiled from "Catalog.scala"
+public final class lab1.app.Catalog$Product$ implements scala.deriving.Mirror$Product {
+  public static final lab1.app.Catalog$Product$ MODULE$;
+    descriptor: Llab1/app/Catalog$Product$;
+
+  public lab1.app.Catalog$Product$();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #24                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class lab1/app/Catalog$Product$
+         3: dup
+         4: invokespecial #27                 // Method "<init>":()V
+         7: putstatic     #29                 // Field MODULE$:Llab1/app/Catalog$Product$;
+        10: return
+
+  private java.lang.Object writeReplace();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: new           #33                 // class scala/runtime/ModuleSerializationProxy
+         3: dup
+         4: ldc           #2                  // class lab1/app/Catalog$Product$
+         6: invokespecial #36                 // Method scala/runtime/ModuleSerializationProxy."<init>":(Ljava/lang/Class;)V
+         9: areturn
+
+  public lab1.app.Catalog$Product apply(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Llab1/app/Catalog$Product;
+    Code:
+         0: new           #12                 // class lab1/app/Catalog$Product
+         3: dup
+         4: aload_1
+         5: iload_2
+         6: invokespecial #43                 // Method lab1/app/Catalog$Product."<init>":(Ljava/lang/String;I)V
+         9: areturn
+
+  public lab1.app.Catalog$Product unapply(lab1.app.Catalog$Product);
+    descriptor: (Llab1/app/Catalog$Product;)Llab1/app/Catalog$Product;
+    Code:
+         0: aload_1
+         1: areturn
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #52                 // String Product
+         2: areturn
+
+  public lab1.app.Catalog$Product fromProduct(scala.Product);
+    descriptor: (Lscala/Product;)Llab1/app/Catalog$Product;
+    Code:
+         0: aload_1
+         1: iconst_0
+         2: invokeinterface #61,  2           // InterfaceMethod scala/Product.productElement:(I)Ljava/lang/Object;
+         7: checkcast     #63                 // class java/lang/String
+        10: astore_2
+        11: aload_1
+        12: iconst_1
+        13: invokeinterface #61,  2           // InterfaceMethod scala/Product.productElement:(I)Ljava/lang/Object;
+        18: invokestatic  #69                 // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+        21: istore_3
+        22: new           #12                 // class lab1/app/Catalog$Product
+        25: dup
+        26: aload_2
+        27: iload_3
+        28: invokespecial #43                 // Method lab1/app/Catalog$Product."<init>":(Ljava/lang/String;I)V
+        31: areturn
+
+  public java.lang.Object fromProduct(scala.Product);
+    descriptor: (Lscala/Product;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #74                 // Method fromProduct:(Lscala/Product;)Llab1/app/Catalog$Product;
+         5: areturn
+}
+Compiled from "Catalog.scala"
+public final class lab1.app.Catalog$Product implements scala.Product, java.io.Serializable {
+  private final java.lang.String sku;
+    descriptor: Ljava/lang/String;
+
+  private final int cents;
+    descriptor: I
+
+  public lab1.app.Catalog$Product(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #24                 // Field sku:Ljava/lang/String;
+         5: aload_0
+         6: iload_2
+         7: putfield      #26                 // Field cents:I
+        10: aload_0
+        11: invokespecial #29                 // Method java/lang/Object."<init>":()V
+        14: return
+
+  public scala.collection.Iterator<java.lang.Object> productIterator();
+    descriptor: ()Lscala/collection/Iterator;
+    Code:
+         0: aload_0
+         1: invokestatic  #38                 // InterfaceMethod scala/Product.productIterator$:(Lscala/Product;)Lscala/collection/Iterator;
+         4: areturn
+
+  public scala.collection.Iterator<java.lang.String> productElementNames();
+    descriptor: ()Lscala/collection/Iterator;
+    Code:
+         0: aload_0
+         1: invokestatic  #43                 // InterfaceMethod scala/Product.productElementNames$:(Lscala/Product;)Lscala/collection/Iterator;
+         4: areturn
+
+  public int hashCode();
+    descriptor: ()I
+    Code:
+         0: ldc           #46                 // int -889275714
+         2: istore_1
+         3: iload_1
+         4: ldc           #47                 // int 1355179215
+         6: invokestatic  #53                 // Method scala/runtime/Statics.mix:(II)I
+         9: istore_1
+        10: iload_1
+        11: aload_0
+        12: invokevirtual #56                 // Method sku:()Ljava/lang/String;
+        15: invokestatic  #60                 // Method scala/runtime/Statics.anyHash:(Ljava/lang/Object;)I
+        18: invokestatic  #53                 // Method scala/runtime/Statics.mix:(II)I
+        21: istore_1
+        22: iload_1
+        23: aload_0
+        24: invokevirtual #62                 // Method cents:()I
+        27: invokestatic  #53                 // Method scala/runtime/Statics.mix:(II)I
+        30: istore_1
+        31: iload_1
+        32: iconst_2
+        33: invokestatic  #65                 // Method scala/runtime/Statics.finalizeHash:(II)I
+        36: ireturn
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: if_acmpeq     64
+         5: aload_1
+         6: astore_2
+         7: aload_2
+         8: instanceof    #2                  // class lab1/app/Catalog$Product
+        11: ifeq          57
+        14: aload_2
+        15: checkcast     #2                  // class lab1/app/Catalog$Product
+        18: astore_3
+        19: aload_3
+        20: astore        4
+        22: aload_0
+        23: invokevirtual #62                 // Method cents:()I
+        26: aload         4
+        28: invokevirtual #62                 // Method cents:()I
+        31: if_icmpne     53
+        34: aload_0
+        35: invokevirtual #56                 // Method sku:()Ljava/lang/String;
+        38: aload         4
+        40: invokevirtual #56                 // Method sku:()Ljava/lang/String;
+        43: invokestatic  #73                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        46: ifeq          53
+        49: iconst_1
+        50: goto          54
+        53: iconst_0
+        54: goto          61
+        57: iconst_0
+        58: goto          61
+        61: ifeq          68
+        64: iconst_1
+        65: goto          69
+        68: iconst_0
+        69: ireturn
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: getstatic     #81                 // Field scala/runtime/ScalaRunTime$.MODULE$:Lscala/runtime/ScalaRunTime$;
+         3: aload_0
+         4: invokevirtual #85                 // Method scala/runtime/ScalaRunTime$._toString:(Lscala/Product;)Ljava/lang/String;
+         7: areturn
+
+  public boolean canEqual(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+         0: aload_1
+         1: instanceof    #2                  // class lab1/app/Catalog$Product
+         4: ireturn
+
+  public int productArity();
+    descriptor: ()I
+    Code:
+         0: iconst_2
+         1: ireturn
+
+  public java.lang.String productPrefix();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #90                 // String Product
+         2: areturn
+
+  public java.lang.Object productElement(int);
+    descriptor: (I)Ljava/lang/Object;
+    Code:
+         0: iload_1
+         1: istore_2
+         2: iconst_0
+         3: iload_2
+         4: if_icmpne     12
+         7: aload_0
+         8: invokevirtual #96                 // Method _1:()Ljava/lang/String;
+        11: areturn
+        12: iconst_1
+        13: iload_2
+        14: if_icmpne     25
+        17: aload_0
+        18: invokevirtual #99                 // Method _2:()I
+        21: invokestatic  #105                // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+        24: areturn
+        25: new           #107                // class java/lang/IndexOutOfBoundsException
+        28: dup
+        29: iload_1
+        30: invokespecial #110                // Method java/lang/IndexOutOfBoundsException."<init>":(I)V
+        33: athrow
+
+  public java.lang.String productElementName(int);
+    descriptor: (I)Ljava/lang/String;
+    Code:
+         0: iload_1
+         1: istore_2
+         2: iconst_0
+         3: iload_2
+         4: if_icmpne     10
+         7: ldc           #113                // String sku
+         9: areturn
+        10: iconst_1
+        11: iload_2
+        12: if_icmpne     18
+        15: ldc           #114                // String cents
+        17: areturn
+        18: new           #107                // class java/lang/IndexOutOfBoundsException
+        21: dup
+        22: iload_1
+        23: invokespecial #110                // Method java/lang/IndexOutOfBoundsException."<init>":(I)V
+        26: athrow
+
+  public java.lang.String sku();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #24                 // Field sku:Ljava/lang/String;
+         4: areturn
+
+  public int cents();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: getfield      #26                 // Field cents:I
+         4: ireturn
+
+  public lab1.app.Catalog$Product copy(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Llab1/app/Catalog$Product;
+    Code:
+         0: new           #2                  // class lab1/app/Catalog$Product
+         3: dup
+         4: aload_1
+         5: iload_2
+         6: invokespecial #118                // Method "<init>":(Ljava/lang/String;I)V
+         9: areturn
+
+  public java.lang.String copy$default$1();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #56                 // Method sku:()Ljava/lang/String;
+         4: areturn
+
+  public int copy$default$2();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: invokevirtual #62                 // Method cents:()I
+         4: ireturn
+
+  public java.lang.String _1();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #56                 // Method sku:()Ljava/lang/String;
+         4: areturn
+
+  public int _2();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: invokevirtual #62                 // Method cents:()I
+         4: ireturn
+
+  public static lab1.app.Catalog$Product apply(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Llab1/app/Catalog$Product;
+    Code:
+         0: getstatic     #124                // Field lab1/app/Catalog$Product$.MODULE$:Llab1/app/Catalog$Product$;
+         3: aload_0
+         4: iload_1
+         5: invokevirtual #126                // Method lab1/app/Catalog$Product$.apply:(Ljava/lang/String;I)Llab1/app/Catalog$Product;
+         8: areturn
+
+  public static lab1.app.Catalog$Product fromProduct(scala.Product);
+    descriptor: (Lscala/Product;)Llab1/app/Catalog$Product;
+    Code:
+         0: getstatic     #124                // Field lab1/app/Catalog$Product$.MODULE$:Llab1/app/Catalog$Product$;
+         3: aload_0
+         4: invokevirtual #130                // Method lab1/app/Catalog$Product$.fromProduct:(Lscala/Product;)Llab1/app/Catalog$Product;
+         7: areturn
+
+  public static lab1.app.Catalog$Product unapply(lab1.app.Catalog$Product);
+    descriptor: (Llab1/app/Catalog$Product;)Llab1/app/Catalog$Product;
+    Code:
+         0: getstatic     #124                // Field lab1/app/Catalog$Product$.MODULE$:Llab1/app/Catalog$Product$;
+         3: aload_0
+         4: invokevirtual #134                // Method lab1/app/Catalog$Product$.unapply:(Llab1/app/Catalog$Product;)Llab1/app/Catalog$Product;
+         7: areturn
+}
+Compiled from "Catalog.scala"
+public final class lab1.app.Catalog$Request$ implements scala.deriving.Mirror$Product {
+  public static final lab1.app.Catalog$Request$ MODULE$;
+    descriptor: Llab1/app/Catalog$Request$;
+
+  public lab1.app.Catalog$Request$();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #25                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class lab1/app/Catalog$Request$
+         3: dup
+         4: invokespecial #28                 // Method "<init>":()V
+         7: putstatic     #30                 // Field MODULE$:Llab1/app/Catalog$Request$;
+        10: return
+
+  private java.lang.Object writeReplace();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: new           #34                 // class scala/runtime/ModuleSerializationProxy
+         3: dup
+         4: ldc           #2                  // class lab1/app/Catalog$Request$
+         6: invokespecial #37                 // Method scala/runtime/ModuleSerializationProxy."<init>":(Ljava/lang/Class;)V
+         9: areturn
+
+  public lab1.app.Catalog$Request apply(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Llab1/app/Catalog$Request;
+    Code:
+         0: new           #12                 // class lab1/app/Catalog$Request
+         3: dup
+         4: aload_1
+         5: iload_2
+         6: invokespecial #44                 // Method lab1/app/Catalog$Request."<init>":(Ljava/lang/String;I)V
+         9: areturn
+
+  public lab1.app.Catalog$Request unapply(lab1.app.Catalog$Request);
+    descriptor: (Llab1/app/Catalog$Request;)Llab1/app/Catalog$Request;
+    Code:
+         0: aload_1
+         1: areturn
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #53                 // String Request
+         2: areturn
+
+  public lab1.app.Catalog$Request fromProduct(scala.Product);
+    descriptor: (Lscala/Product;)Llab1/app/Catalog$Request;
+    Code:
+         0: aload_1
+         1: iconst_0
+         2: invokeinterface #62,  2           // InterfaceMethod scala/Product.productElement:(I)Ljava/lang/Object;
+         7: checkcast     #64                 // class java/lang/String
+        10: astore_2
+        11: aload_1
+        12: iconst_1
+        13: invokeinterface #62,  2           // InterfaceMethod scala/Product.productElement:(I)Ljava/lang/Object;
+        18: invokestatic  #70                 // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+        21: istore_3
+        22: new           #12                 // class lab1/app/Catalog$Request
+        25: dup
+        26: aload_2
+        27: iload_3
+        28: invokespecial #44                 // Method lab1/app/Catalog$Request."<init>":(Ljava/lang/String;I)V
+        31: areturn
+
+  public java.lang.Object fromProduct(scala.Product);
+    descriptor: (Lscala/Product;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #75                 // Method fromProduct:(Lscala/Product;)Llab1/app/Catalog$Request;
+         5: areturn
+}
+Compiled from "Catalog.scala"
+public final class lab1.app.Catalog$Request implements scala.Product, java.io.Serializable {
+  private final java.lang.String sku;
+    descriptor: Ljava/lang/String;
+
+  private final int units;
+    descriptor: I
+
+  public lab1.app.Catalog$Request(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #24                 // Field sku:Ljava/lang/String;
+         5: aload_0
+         6: iload_2
+         7: putfield      #26                 // Field units:I
+        10: aload_0
+        11: invokespecial #29                 // Method java/lang/Object."<init>":()V
+        14: return
+
+  public scala.collection.Iterator<java.lang.Object> productIterator();
+    descriptor: ()Lscala/collection/Iterator;
+    Code:
+         0: aload_0
+         1: invokestatic  #38                 // InterfaceMethod scala/Product.productIterator$:(Lscala/Product;)Lscala/collection/Iterator;
+         4: areturn
+
+  public scala.collection.Iterator<java.lang.String> productElementNames();
+    descriptor: ()Lscala/collection/Iterator;
+    Code:
+         0: aload_0
+         1: invokestatic  #43                 // InterfaceMethod scala/Product.productElementNames$:(Lscala/Product;)Lscala/collection/Iterator;
+         4: areturn
+
+  public int hashCode();
+    descriptor: ()I
+    Code:
+         0: ldc           #46                 // int -889275714
+         2: istore_1
+         3: iload_1
+         4: ldc           #47                 // int -1534621073
+         6: invokestatic  #53                 // Method scala/runtime/Statics.mix:(II)I
+         9: istore_1
+        10: iload_1
+        11: aload_0
+        12: invokevirtual #56                 // Method sku:()Ljava/lang/String;
+        15: invokestatic  #60                 // Method scala/runtime/Statics.anyHash:(Ljava/lang/Object;)I
+        18: invokestatic  #53                 // Method scala/runtime/Statics.mix:(II)I
+        21: istore_1
+        22: iload_1
+        23: aload_0
+        24: invokevirtual #62                 // Method units:()I
+        27: invokestatic  #53                 // Method scala/runtime/Statics.mix:(II)I
+        30: istore_1
+        31: iload_1
+        32: iconst_2
+        33: invokestatic  #65                 // Method scala/runtime/Statics.finalizeHash:(II)I
+        36: ireturn
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: if_acmpeq     64
+         5: aload_1
+         6: astore_2
+         7: aload_2
+         8: instanceof    #2                  // class lab1/app/Catalog$Request
+        11: ifeq          57
+        14: aload_2
+        15: checkcast     #2                  // class lab1/app/Catalog$Request
+        18: astore_3
+        19: aload_3
+        20: astore        4
+        22: aload_0
+        23: invokevirtual #62                 // Method units:()I
+        26: aload         4
+        28: invokevirtual #62                 // Method units:()I
+        31: if_icmpne     53
+        34: aload_0
+        35: invokevirtual #56                 // Method sku:()Ljava/lang/String;
+        38: aload         4
+        40: invokevirtual #56                 // Method sku:()Ljava/lang/String;
+        43: invokestatic  #73                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        46: ifeq          53
+        49: iconst_1
+        50: goto          54
+        53: iconst_0
+        54: goto          61
+        57: iconst_0
+        58: goto          61
+        61: ifeq          68
+        64: iconst_1
+        65: goto          69
+        68: iconst_0
+        69: ireturn
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: getstatic     #81                 // Field scala/runtime/ScalaRunTime$.MODULE$:Lscala/runtime/ScalaRunTime$;
+         3: aload_0
+         4: invokevirtual #85                 // Method scala/runtime/ScalaRunTime$._toString:(Lscala/Product;)Ljava/lang/String;
+         7: areturn
+
+  public boolean canEqual(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+         0: aload_1
+         1: instanceof    #2                  // class lab1/app/Catalog$Request
+         4: ireturn
+
+  public int productArity();
+    descriptor: ()I
+    Code:
+         0: iconst_2
+         1: ireturn
+
+  public java.lang.String productPrefix();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #90                 // String Request
+         2: areturn
+
+  public java.lang.Object productElement(int);
+    descriptor: (I)Ljava/lang/Object;
+    Code:
+         0: iload_1
+         1: istore_2
+         2: iconst_0
+         3: iload_2
+         4: if_icmpne     12
+         7: aload_0
+         8: invokevirtual #96                 // Method _1:()Ljava/lang/String;
+        11: areturn
+        12: iconst_1
+        13: iload_2
+        14: if_icmpne     25
+        17: aload_0
+        18: invokevirtual #99                 // Method _2:()I
+        21: invokestatic  #105                // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+        24: areturn
+        25: new           #107                // class java/lang/IndexOutOfBoundsException
+        28: dup
+        29: iload_1
+        30: invokespecial #110                // Method java/lang/IndexOutOfBoundsException."<init>":(I)V
+        33: athrow
+
+  public java.lang.String productElementName(int);
+    descriptor: (I)Ljava/lang/String;
+    Code:
+         0: iload_1
+         1: istore_2
+         2: iconst_0
+         3: iload_2
+         4: if_icmpne     10
+         7: ldc           #113                // String sku
+         9: areturn
+        10: iconst_1
+        11: iload_2
+        12: if_icmpne     18
+        15: ldc           #114                // String units
+        17: areturn
+        18: new           #107                // class java/lang/IndexOutOfBoundsException
+        21: dup
+        22: iload_1
+        23: invokespecial #110                // Method java/lang/IndexOutOfBoundsException."<init>":(I)V
+        26: athrow
+
+  public java.lang.String sku();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #24                 // Field sku:Ljava/lang/String;
+         4: areturn
+
+  public int units();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: getfield      #26                 // Field units:I
+         4: ireturn
+
+  public lab1.app.Catalog$Request copy(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Llab1/app/Catalog$Request;
+    Code:
+         0: new           #2                  // class lab1/app/Catalog$Request
+         3: dup
+         4: aload_1
+         5: iload_2
+         6: invokespecial #118                // Method "<init>":(Ljava/lang/String;I)V
+         9: areturn
+
+  public java.lang.String copy$default$1();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #56                 // Method sku:()Ljava/lang/String;
+         4: areturn
+
+  public int copy$default$2();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: invokevirtual #62                 // Method units:()I
+         4: ireturn
+
+  public java.lang.String _1();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #56                 // Method sku:()Ljava/lang/String;
+         4: areturn
+
+  public int _2();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: invokevirtual #62                 // Method units:()I
+         4: ireturn
+
+  public static lab1.app.Catalog$Request apply(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Llab1/app/Catalog$Request;
+    Code:
+         0: getstatic     #124                // Field lab1/app/Catalog$Request$.MODULE$:Llab1/app/Catalog$Request$;
+         3: aload_0
+         4: iload_1
+         5: invokevirtual #126                // Method lab1/app/Catalog$Request$.apply:(Ljava/lang/String;I)Llab1/app/Catalog$Request;
+         8: areturn
+
+  public static lab1.app.Catalog$Request fromProduct(scala.Product);
+    descriptor: (Lscala/Product;)Llab1/app/Catalog$Request;
+    Code:
+         0: getstatic     #124                // Field lab1/app/Catalog$Request$.MODULE$:Llab1/app/Catalog$Request$;
+         3: aload_0
+         4: invokevirtual #130                // Method lab1/app/Catalog$Request$.fromProduct:(Lscala/Product;)Llab1/app/Catalog$Request;
+         7: areturn
+
+  public static lab1.app.Catalog$Request unapply(lab1.app.Catalog$Request);
+    descriptor: (Llab1/app/Catalog$Request;)Llab1/app/Catalog$Request;
+    Code:
+         0: getstatic     #124                // Field lab1/app/Catalog$Request$.MODULE$:Llab1/app/Catalog$Request$;
+         3: aload_0
+         4: invokevirtual #134                // Method lab1/app/Catalog$Request$.unapply:(Llab1/app/Catalog$Request;)Llab1/app/Catalog$Request;
+         7: areturn
+}
+Compiled from "Catalog.scala"
+public final class lab1.app.Catalog$Row$ implements scala.deriving.Mirror$Product {
+  public static final lab1.app.Catalog$Row$ MODULE$;
+    descriptor: Llab1/app/Catalog$Row$;
+
+  public lab1.app.Catalog$Row$();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #25                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class lab1/app/Catalog$Row$
+         3: dup
+         4: invokespecial #28                 // Method "<init>":()V
+         7: putstatic     #30                 // Field MODULE$:Llab1/app/Catalog$Row$;
+        10: return
+
+  private java.lang.Object writeReplace();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: new           #34                 // class scala/runtime/ModuleSerializationProxy
+         3: dup
+         4: ldc           #2                  // class lab1/app/Catalog$Row$
+         6: invokespecial #37                 // Method scala/runtime/ModuleSerializationProxy."<init>":(Ljava/lang/Class;)V
+         9: areturn
+
+  public lab1.app.Catalog$Row apply(java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Llab1/app/Catalog$Row;
+    Code:
+         0: new           #12                 // class lab1/app/Catalog$Row
+         3: dup
+         4: aload_1
+         5: aload_2
+         6: aload_3
+         7: invokespecial #45                 // Method lab1/app/Catalog$Row."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+        10: areturn
+
+  public lab1.app.Catalog$Row unapply(lab1.app.Catalog$Row);
+    descriptor: (Llab1/app/Catalog$Row;)Llab1/app/Catalog$Row;
+    Code:
+         0: aload_1
+         1: areturn
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #53                 // String Row
+         2: areturn
+
+  public lab1.app.Catalog$Row fromProduct(scala.Product);
+    descriptor: (Lscala/Product;)Llab1/app/Catalog$Row;
+    Code:
+         0: aload_1
+         1: iconst_0
+         2: invokeinterface #62,  2           // InterfaceMethod scala/Product.productElement:(I)Ljava/lang/Object;
+         7: checkcast     #64                 // class java/lang/String
+        10: astore_2
+        11: aload_1
+        12: iconst_1
+        13: invokeinterface #62,  2           // InterfaceMethod scala/Product.productElement:(I)Ljava/lang/Object;
+        18: checkcast     #64                 // class java/lang/String
+        21: astore_3
+        22: aload_1
+        23: iconst_2
+        24: invokeinterface #62,  2           // InterfaceMethod scala/Product.productElement:(I)Ljava/lang/Object;
+        29: checkcast     #64                 // class java/lang/String
+        32: astore        4
+        34: new           #12                 // class lab1/app/Catalog$Row
+        37: dup
+        38: aload_2
+        39: aload_3
+        40: aload         4
+        42: invokespecial #45                 // Method lab1/app/Catalog$Row."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+        45: areturn
+
+  public java.lang.Object fromProduct(scala.Product);
+    descriptor: (Lscala/Product;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #69                 // Method fromProduct:(Lscala/Product;)Llab1/app/Catalog$Row;
+         5: areturn
+}
+Compiled from "Catalog.scala"
+public final class lab1.app.Catalog$Row implements scala.Product, java.io.Serializable {
+  private final java.lang.String sku;
+    descriptor: Ljava/lang/String;
+
+  private final java.lang.String units;
+    descriptor: Ljava/lang/String;
+
+  private final java.lang.String express;
+    descriptor: Ljava/lang/String;
+
+  public lab1.app.Catalog$Row(java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #24                 // Field sku:Ljava/lang/String;
+         5: aload_0
+         6: aload_2
+         7: putfield      #26                 // Field units:Ljava/lang/String;
+        10: aload_0
+        11: aload_3
+        12: putfield      #28                 // Field express:Ljava/lang/String;
+        15: aload_0
+        16: invokespecial #31                 // Method java/lang/Object."<init>":()V
+        19: return
+
+  public scala.collection.Iterator<java.lang.Object> productIterator();
+    descriptor: ()Lscala/collection/Iterator;
+    Code:
+         0: aload_0
+         1: invokestatic  #40                 // InterfaceMethod scala/Product.productIterator$:(Lscala/Product;)Lscala/collection/Iterator;
+         4: areturn
+
+  public scala.collection.Iterator<java.lang.String> productElementNames();
+    descriptor: ()Lscala/collection/Iterator;
+    Code:
+         0: aload_0
+         1: invokestatic  #45                 // InterfaceMethod scala/Product.productElementNames$:(Lscala/Product;)Lscala/collection/Iterator;
+         4: areturn
+
+  public int hashCode();
+    descriptor: ()I
+    Code:
+         0: getstatic     #53                 // Field scala/util/hashing/MurmurHash3$.MODULE$:Lscala/util/hashing/MurmurHash3$;
+         3: aload_0
+         4: ldc           #54                 // int -245068840
+         6: iconst_1
+         7: invokevirtual #58                 // Method scala/util/hashing/MurmurHash3$.productHash:(Lscala/Product;IZ)I
+        10: ireturn
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: if_acmpeq     82
+         5: aload_1
+         6: astore_2
+         7: aload_2
+         8: instanceof    #2                  // class lab1/app/Catalog$Row
+        11: ifeq          75
+        14: aload_2
+        15: checkcast     #2                  // class lab1/app/Catalog$Row
+        18: astore_3
+        19: aload_3
+        20: astore        4
+        22: aload_0
+        23: invokevirtual #64                 // Method sku:()Ljava/lang/String;
+        26: aload         4
+        28: invokevirtual #64                 // Method sku:()Ljava/lang/String;
+        31: invokestatic  #69                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        34: ifeq          71
+        37: aload_0
+        38: invokevirtual #71                 // Method units:()Ljava/lang/String;
+        41: aload         4
+        43: invokevirtual #71                 // Method units:()Ljava/lang/String;
+        46: invokestatic  #69                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        49: ifeq          71
+        52: aload_0
+        53: invokevirtual #73                 // Method express:()Ljava/lang/String;
+        56: aload         4
+        58: invokevirtual #73                 // Method express:()Ljava/lang/String;
+        61: invokestatic  #69                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        64: ifeq          71
+        67: iconst_1
+        68: goto          72
+        71: iconst_0
+        72: goto          79
+        75: iconst_0
+        76: goto          79
+        79: ifeq          86
+        82: iconst_1
+        83: goto          87
+        86: iconst_0
+        87: ireturn
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: getstatic     #80                 // Field scala/runtime/ScalaRunTime$.MODULE$:Lscala/runtime/ScalaRunTime$;
+         3: aload_0
+         4: invokevirtual #84                 // Method scala/runtime/ScalaRunTime$._toString:(Lscala/Product;)Ljava/lang/String;
+         7: areturn
+
+  public boolean canEqual(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+         0: aload_1
+         1: instanceof    #2                  // class lab1/app/Catalog$Row
+         4: ireturn
+
+  public int productArity();
+    descriptor: ()I
+    Code:
+         0: iconst_3
+         1: ireturn
+
+  public java.lang.String productPrefix();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #89                 // String Row
+         2: areturn
+
+  public java.lang.Object productElement(int);
+    descriptor: (I)Ljava/lang/Object;
+    Code:
+         0: iload_1
+         1: istore_2
+         2: iload_2
+         3: tableswitch   { // 0 to 2
+                       0: 28
+                       1: 33
+                       2: 38
+                 default: 43
+            }
+        28: aload_0
+        29: invokevirtual #95                 // Method _1:()Ljava/lang/String;
+        32: areturn
+        33: aload_0
+        34: invokevirtual #98                 // Method _2:()Ljava/lang/String;
+        37: areturn
+        38: aload_0
+        39: invokevirtual #101                // Method _3:()Ljava/lang/String;
+        42: areturn
+        43: new           #103                // class java/lang/IndexOutOfBoundsException
+        46: dup
+        47: iload_1
+        48: invokespecial #106                // Method java/lang/IndexOutOfBoundsException."<init>":(I)V
+        51: athrow
+
+  public java.lang.String productElementName(int);
+    descriptor: (I)Ljava/lang/String;
+    Code:
+         0: iload_1
+         1: istore_2
+         2: iload_2
+         3: tableswitch   { // 0 to 2
+                       0: 28
+                       1: 31
+                       2: 34
+                 default: 37
+            }
+        28: ldc           #110                // String sku
+        30: areturn
+        31: ldc           #111                // String units
+        33: areturn
+        34: ldc           #112                // String express
+        36: areturn
+        37: new           #103                // class java/lang/IndexOutOfBoundsException
+        40: dup
+        41: iload_1
+        42: invokespecial #106                // Method java/lang/IndexOutOfBoundsException."<init>":(I)V
+        45: athrow
+
+  public java.lang.String sku();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #24                 // Field sku:Ljava/lang/String;
+         4: areturn
+
+  public java.lang.String units();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #26                 // Field units:Ljava/lang/String;
+         4: areturn
+
+  public java.lang.String express();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #28                 // Field express:Ljava/lang/String;
+         4: areturn
+
+  public lab1.app.Catalog$Row copy(java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Llab1/app/Catalog$Row;
+    Code:
+         0: new           #2                  // class lab1/app/Catalog$Row
+         3: dup
+         4: aload_1
+         5: aload_2
+         6: aload_3
+         7: invokespecial #116                // Method "<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+        10: areturn
+
+  public java.lang.String copy$default$1();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #64                 // Method sku:()Ljava/lang/String;
+         4: areturn
+
+  public java.lang.String copy$default$2();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #71                 // Method units:()Ljava/lang/String;
+         4: areturn
+
+  public java.lang.String copy$default$3();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #73                 // Method express:()Ljava/lang/String;
+         4: areturn
+
+  public java.lang.String _1();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #64                 // Method sku:()Ljava/lang/String;
+         4: areturn
+
+  public java.lang.String _2();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #71                 // Method units:()Ljava/lang/String;
+         4: areturn
+
+  public java.lang.String _3();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #73                 // Method express:()Ljava/lang/String;
+         4: areturn
+
+  public static lab1.app.Catalog$Row apply(java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Llab1/app/Catalog$Row;
+    Code:
+         0: getstatic     #123                // Field lab1/app/Catalog$Row$.MODULE$:Llab1/app/Catalog$Row$;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #125                // Method lab1/app/Catalog$Row$.apply:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Llab1/app/Catalog$Row;
+         9: areturn
+
+  public static lab1.app.Catalog$Row fromProduct(scala.Product);
+    descriptor: (Lscala/Product;)Llab1/app/Catalog$Row;
+    Code:
+         0: getstatic     #123                // Field lab1/app/Catalog$Row$.MODULE$:Llab1/app/Catalog$Row$;
+         3: aload_0
+         4: invokevirtual #129                // Method lab1/app/Catalog$Row$.fromProduct:(Lscala/Product;)Llab1/app/Catalog$Row;
+         7: areturn
+
+  public static lab1.app.Catalog$Row unapply(lab1.app.Catalog$Row);
+    descriptor: (Llab1/app/Catalog$Row;)Llab1/app/Catalog$Row;
+    Code:
+         0: getstatic     #123                // Field lab1/app/Catalog$Row$.MODULE$:Llab1/app/Catalog$Row$;
+         3: aload_0
+         4: invokevirtual #133                // Method lab1/app/Catalog$Row$.unapply:(Llab1/app/Catalog$Row;)Llab1/app/Catalog$Row;
+         7: areturn
+}
+Compiled from "Catalog.scala"
+public final class lab1.app.Catalog {
+  public static lab1.typeparam.typeclass.Keyed$Index<lab1.app.Catalog$Product, java.lang.String> index(scala.collection.immutable.Vector<lab1.app.Catalog$Product>);
+    descriptor: (Lscala/collection/immutable/Vector;)Llab1/typeparam/typeclass/Keyed$Index;
+    Code:
+         0: getstatic     #37                 // Field lab1/app/Catalog$.MODULE$:Llab1/app/Catalog$;
+         3: aload_0
+         4: invokevirtual #39                 // Method lab1/app/Catalog$.index:(Lscala/collection/immutable/Vector;)Llab1/typeparam/typeclass/Keyed$Index;
+         7: areturn
+
+  public static scala.Option<scala.Tuple2<scala.Tuple2<java.lang.String, java.lang.Integer>, java.lang.Boolean>> parse(lab1.app.Catalog$Row);
+    descriptor: (Llab1/app/Catalog$Row;)Lscala/Option;
+    Code:
+         0: getstatic     #37                 // Field lab1/app/Catalog$.MODULE$:Llab1/app/Catalog$;
+         3: aload_0
+         4: invokevirtual #44                 // Method lab1/app/Catalog$.parse:(Llab1/app/Catalog$Row;)Lscala/Option;
+         7: areturn
+
+  public static scala.Option<lab1.app.Catalog$Product> price(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lscala/Option;
+    Code:
+         0: getstatic     #37                 // Field lab1/app/Catalog$.MODULE$:Llab1/app/Catalog$;
+         3: aload_0
+         4: invokevirtual #49                 // Method lab1/app/Catalog$.price:(Ljava/lang/String;)Lscala/Option;
+         7: areturn
+
+  public static scala.Option<java.lang.Long> quote(lab1.app.Catalog$Request);
+    descriptor: (Llab1/app/Catalog$Request;)Lscala/Option;
+    Code:
+         0: getstatic     #37                 // Field lab1/app/Catalog$.MODULE$:Llab1/app/Catalog$;
+         3: aload_0
+         4: invokevirtual #54                 // Method lab1/app/Catalog$.quote:(Llab1/app/Catalog$Request;)Lscala/Option;
+         7: areturn
+}
+Compiled from "Checkout.scala"
+public final class lab1.app.Checkout$ {
+  public static final lab1.app.Checkout$ MODULE$;
+    descriptor: Llab1/app/Checkout$;
+
+  private lab1.app.Checkout$();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #62                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class lab1/app/Checkout$
+         3: dup
+         4: invokespecial #65                 // Method "<init>":()V
+         7: putstatic     #67                 // Field MODULE$:Llab1/app/Checkout$;
+        10: return
+
+  private java.lang.Object writeReplace();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: new           #71                 // class scala/runtime/ModuleSerializationProxy
+         3: dup
+         4: ldc           #2                  // class lab1/app/Checkout$
+         6: invokespecial #74                 // Method scala/runtime/ModuleSerializationProxy."<init>":(Ljava/lang/Class;)V
+         9: areturn
+
+  public lab1.typeparam.data.Result<java.lang.Integer, scala.collection.immutable.Vector<java.lang.String>> positive(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Llab1/typeparam/data/Result;
+    Code:
+         0: iload_2
+         1: iconst_0
+         2: if_icmple     9
+         5: iconst_1
+         6: goto          10
+         9: iconst_0
+        10: istore_3
+        11: iload_3
+        12: ifeq          27
+        15: new           #37                 // class lab1/typeparam/data/Result$Ok
+        18: dup
+        19: iload_2
+        20: invokestatic  #85                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+        23: invokespecial #88                 // Method lab1/typeparam/data/Result$Ok."<init>":(Ljava/lang/Object;)V
+        26: areturn
+        27: new           #29                 // class lab1/typeparam/data/Result$Err
+        30: dup
+        31: getstatic     #93                 // Field scala/package$.MODULE$:Lscala/package$;
+        34: invokevirtual #97                 // Method scala/package$.Vector:()Lscala/collection/immutable/Vector$;
+        37: getstatic     #102                // Field scala/runtime/ScalaRunTime$.MODULE$:Lscala/runtime/ScalaRunTime$;
+        40: iconst_1
+        41: anewarray     #104                // class java/lang/String
+        44: dup
+        45: iconst_0
+        46: aload_1
+        47: aastore
+        48: invokevirtual #108                // Method scala/runtime/ScalaRunTime$.wrapRefArray:([Ljava/lang/Object;)Lscala/collection/immutable/ArraySeq;
+        51: invokevirtual #114                // Method scala/collection/immutable/Vector$.apply:(Lscala/collection/immutable/Seq;)Ljava/lang/Object;
+        54: invokespecial #115                // Method lab1/typeparam/data/Result$Err."<init>":(Ljava/lang/Object;)V
+        57: areturn
+
+  public lab1.typeparam.data.Result<lab1.app.Total, scala.collection.immutable.Vector<java.lang.String>> line(int, int);
+    descriptor: (II)Llab1/typeparam/data/Result;
+    Code:
+         0: aload_0
+         1: ldc           #125                // String units
+         3: iload_1
+         4: invokevirtual #127                // Method positive:(Ljava/lang/String;I)Llab1/typeparam/data/Result;
+         7: astore_3
+         8: aload_0
+         9: ldc           #128                // String price
+        11: iload_2
+        12: invokevirtual #127                // Method positive:(Ljava/lang/String;I)Llab1/typeparam/data/Result;
+        15: astore        4
+        17: getstatic     #133                // Field lab1/typeparam/typeclass/Semigroup$.MODULE$:Llab1/typeparam/typeclass/Semigroup$;
+        20: invokevirtual #137                // Method lab1/typeparam/typeclass/Semigroup$.vectorSemigroup:()Llab1/typeparam/typeclass/Semigroup;
+        23: astore        5
+        25: aload_3
+        26: astore        6
+        28: aload         6
+        30: instanceof    #37                 // class lab1/typeparam/data/Result$Ok
+        33: ifeq          120
+        36: aload         6
+        38: checkcast     #37                 // class lab1/typeparam/data/Result$Ok
+        41: astore        7
+        43: aload         7
+        45: astore        8
+        47: aload         4
+        49: astore        9
+        51: aload         9
+        53: instanceof    #37                 // class lab1/typeparam/data/Result$Ok
+        56: ifeq          113
+        59: aload         9
+        61: checkcast     #37                 // class lab1/typeparam/data/Result$Ok
+        64: astore        10
+        66: aload         10
+        68: astore        11
+        70: new           #37                 // class lab1/typeparam/data/Result$Ok
+        73: dup
+        74: aload         8
+        76: invokevirtual #140                // Method lab1/typeparam/data/Result$Ok.value:()Ljava/lang/Object;
+        79: invokestatic  #144                // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+        82: istore        12
+        84: aload         11
+        86: invokevirtual #140                // Method lab1/typeparam/data/Result$Ok.value:()Ljava/lang/Object;
+        89: invokestatic  #144                // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+        92: istore        13
+        94: getstatic     #149                // Field lab1/app/Total$.MODULE$:Llab1/app/Total$;
+        97: iload         12
+        99: iload         12
+       101: i2l
+       102: iload         13
+       104: i2l
+       105: lmul
+       106: invokevirtual #152                // Method lab1/app/Total$.apply:(IJ)Llab1/app/Total;
+       109: invokespecial #88                 // Method lab1/typeparam/data/Result$Ok."<init>":(Ljava/lang/Object;)V
+       112: areturn
+       113: aload         9
+       115: astore        14
+       117: aload         14
+       119: areturn
+       120: aload         6
+       122: astore        15
+       124: aload         4
+       126: astore        16
+       128: aload         16
+       130: instanceof    #29                 // class lab1/typeparam/data/Result$Err
+       133: ifeq          175
+       136: aload         16
+       138: checkcast     #29                 // class lab1/typeparam/data/Result$Err
+       141: astore        17
+       143: aload         17
+       145: astore        18
+       147: new           #29                 // class lab1/typeparam/data/Result$Err
+       150: dup
+       151: aload         5
+       153: aload         15
+       155: checkcast     #29                 // class lab1/typeparam/data/Result$Err
+       158: invokevirtual #155                // Method lab1/typeparam/data/Result$Err.err:()Ljava/lang/Object;
+       161: aload         18
+       163: invokevirtual #155                // Method lab1/typeparam/data/Result$Err.err:()Ljava/lang/Object;
+       166: invokeinterface #161,  3          // InterfaceMethod lab1/typeparam/typeclass/Semigroup.combine:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       171: invokespecial #115                // Method lab1/typeparam/data/Result$Err."<init>":(Ljava/lang/Object;)V
+       174: areturn
+       175: aload         15
+       177: areturn
+
+  public lab1.typeparam.data.Result<lab1.app.Total, scala.collection.immutable.Vector<java.lang.String>> validate(int, int, int);
+    descriptor: (III)Llab1/typeparam/data/Result;
+    Code:
+         0: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+         6: pop
+         7: getstatic     #188                // Field lab1/typeparam/data/Result$accumulate$.MODULE$:Llab1/typeparam/data/Result$accumulate$;
+        10: astore        4
+        12: aload         4
+        14: astore        5
+        16: getstatic     #133                // Field lab1/typeparam/typeclass/Semigroup$.MODULE$:Llab1/typeparam/typeclass/Semigroup$;
+        19: invokevirtual #137                // Method lab1/typeparam/typeclass/Semigroup$.vectorSemigroup:()Llab1/typeparam/typeclass/Semigroup;
+        22: astore        6
+        24: new           #55                 // class lab1/typeparam/data/Result$accumulate$Accumulator
+        27: dup
+        28: aload         6
+        30: invokespecial #191                // Method lab1/typeparam/data/Result$accumulate$Accumulator."<init>":(Llab1/typeparam/typeclass/Semigroup;)V
+        33: astore        7
+        35: aload         7
+        37: astore        10
+        39: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+        42: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+        45: pop
+        46: getstatic     #188                // Field lab1/typeparam/data/Result$accumulate$.MODULE$:Llab1/typeparam/data/Result$accumulate$;
+        49: astore        11
+        51: aload         11
+        53: astore        12
+        55: aload_0
+        56: ldc           #125                // String units
+        58: iload_1
+        59: invokevirtual #127                // Method positive:(Ljava/lang/String;I)Llab1/typeparam/data/Result;
+        62: astore        13
+        64: aload         13
+        66: instanceof    #37                 // class lab1/typeparam/data/Result$Ok
+        69: ifeq          100
+        72: aload         13
+        74: checkcast     #37                 // class lab1/typeparam/data/Result$Ok
+        77: astore        14
+        79: aload         14
+        81: astore        15
+        83: aload         12
+        85: astore        16
+        87: getstatic     #188                // Field lab1/typeparam/data/Result$accumulate$.MODULE$:Llab1/typeparam/data/Result$accumulate$;
+        90: astore        17
+        92: aload         15
+        94: invokevirtual #140                // Method lab1/typeparam/data/Result$Ok.value:()Ljava/lang/Object;
+        97: goto          148
+       100: aload         13
+       102: instanceof    #29                 // class lab1/typeparam/data/Result$Err
+       105: ifeq          138
+       108: aload         13
+       110: checkcast     #29                 // class lab1/typeparam/data/Result$Err
+       113: astore        18
+       115: aload         18
+       117: astore        19
+       119: aload         10
+       121: aload         19
+       123: invokevirtual #195                // Method lab1/typeparam/data/Result$accumulate$Accumulator.recordExisting:(Llab1/typeparam/data/Result$Err;)V
+       126: aload         12
+       128: pop
+       129: getstatic     #198                // Field lab1/typeparam/data/Result$accumulate$Acc$.MODULE$:Llab1/typeparam/data/Result$accumulate$Acc$;
+       132: invokevirtual #201                // Method lab1/typeparam/data/Result$accumulate$Acc$.none:()Ljava/lang/Object;
+       135: goto          148
+       138: new           #203                // class scala/MatchError
+       141: dup
+       142: aload         13
+       144: invokespecial #204                // Method scala/MatchError."<init>":(Ljava/lang/Object;)V
+       147: athrow
+       148: astore        9
+       150: aload         7
+       152: astore        21
+       154: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       157: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+       160: pop
+       161: getstatic     #188                // Field lab1/typeparam/data/Result$accumulate$.MODULE$:Llab1/typeparam/data/Result$accumulate$;
+       164: astore        22
+       166: aload         22
+       168: astore        23
+       170: aload_0
+       171: ldc           #128                // String price
+       173: iload_2
+       174: invokevirtual #127                // Method positive:(Ljava/lang/String;I)Llab1/typeparam/data/Result;
+       177: astore        24
+       179: aload         24
+       181: instanceof    #37                 // class lab1/typeparam/data/Result$Ok
+       184: ifeq          215
+       187: aload         24
+       189: checkcast     #37                 // class lab1/typeparam/data/Result$Ok
+       192: astore        25
+       194: aload         25
+       196: astore        26
+       198: aload         23
+       200: astore        27
+       202: getstatic     #188                // Field lab1/typeparam/data/Result$accumulate$.MODULE$:Llab1/typeparam/data/Result$accumulate$;
+       205: astore        28
+       207: aload         26
+       209: invokevirtual #140                // Method lab1/typeparam/data/Result$Ok.value:()Ljava/lang/Object;
+       212: goto          263
+       215: aload         24
+       217: instanceof    #29                 // class lab1/typeparam/data/Result$Err
+       220: ifeq          253
+       223: aload         24
+       225: checkcast     #29                 // class lab1/typeparam/data/Result$Err
+       228: astore        29
+       230: aload         29
+       232: astore        30
+       234: aload         21
+       236: aload         30
+       238: invokevirtual #195                // Method lab1/typeparam/data/Result$accumulate$Accumulator.recordExisting:(Llab1/typeparam/data/Result$Err;)V
+       241: aload         23
+       243: pop
+       244: getstatic     #198                // Field lab1/typeparam/data/Result$accumulate$Acc$.MODULE$:Llab1/typeparam/data/Result$accumulate$Acc$;
+       247: invokevirtual #201                // Method lab1/typeparam/data/Result$accumulate$Acc$.none:()Ljava/lang/Object;
+       250: goto          263
+       253: new           #203                // class scala/MatchError
+       256: dup
+       257: aload         24
+       259: invokespecial #204                // Method scala/MatchError."<init>":(Ljava/lang/Object;)V
+       262: athrow
+       263: astore        20
+       265: aload         7
+       267: astore        32
+       269: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       272: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+       275: pop
+       276: getstatic     #188                // Field lab1/typeparam/data/Result$accumulate$.MODULE$:Llab1/typeparam/data/Result$accumulate$;
+       279: astore        33
+       281: aload         33
+       283: astore        34
+       285: aload_0
+       286: ldc           #205                // String stock
+       288: iload_3
+       289: invokevirtual #127                // Method positive:(Ljava/lang/String;I)Llab1/typeparam/data/Result;
+       292: astore        35
+       294: aload         35
+       296: instanceof    #37                 // class lab1/typeparam/data/Result$Ok
+       299: ifeq          330
+       302: aload         35
+       304: checkcast     #37                 // class lab1/typeparam/data/Result$Ok
+       307: astore        36
+       309: aload         36
+       311: astore        37
+       313: aload         34
+       315: astore        38
+       317: getstatic     #188                // Field lab1/typeparam/data/Result$accumulate$.MODULE$:Llab1/typeparam/data/Result$accumulate$;
+       320: astore        39
+       322: aload         37
+       324: invokevirtual #140                // Method lab1/typeparam/data/Result$Ok.value:()Ljava/lang/Object;
+       327: goto          378
+       330: aload         35
+       332: instanceof    #29                 // class lab1/typeparam/data/Result$Err
+       335: ifeq          368
+       338: aload         35
+       340: checkcast     #29                 // class lab1/typeparam/data/Result$Err
+       343: astore        40
+       345: aload         40
+       347: astore        41
+       349: aload         32
+       351: aload         41
+       353: invokevirtual #195                // Method lab1/typeparam/data/Result$accumulate$Accumulator.recordExisting:(Llab1/typeparam/data/Result$Err;)V
+       356: aload         34
+       358: pop
+       359: getstatic     #198                // Field lab1/typeparam/data/Result$accumulate$Acc$.MODULE$:Llab1/typeparam/data/Result$accumulate$Acc$;
+       362: invokevirtual #201                // Method lab1/typeparam/data/Result$accumulate$Acc$.none:()Ljava/lang/Object;
+       365: goto          378
+       368: new           #203                // class scala/MatchError
+       371: dup
+       372: aload         35
+       374: invokespecial #204                // Method scala/MatchError."<init>":(Ljava/lang/Object;)V
+       377: athrow
+       378: astore        31
+       380: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       383: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+       386: pop
+       387: getstatic     #188                // Field lab1/typeparam/data/Result$accumulate$.MODULE$:Llab1/typeparam/data/Result$accumulate$;
+       390: astore        42
+       392: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       395: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+       398: pop
+       399: getstatic     #188                // Field lab1/typeparam/data/Result$accumulate$.MODULE$:Llab1/typeparam/data/Result$accumulate$;
+       402: astore        44
+       404: aload         9
+       406: astore        45
+       408: aload         7
+       410: invokevirtual #209                // Method lab1/typeparam/data/Result$accumulate$Accumulator.hasErrors:()Z
+       413: ifeq          422
+       416: aload         7
+       418: invokevirtual #213                // Method lab1/typeparam/data/Result$accumulate$Accumulator.buildErr:()Llab1/typeparam/data/Result$Err;
+       421: areturn
+       422: aload         45
+       424: invokestatic  #144                // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+       427: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       430: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+       433: pop
+       434: getstatic     #188                // Field lab1/typeparam/data/Result$accumulate$.MODULE$:Llab1/typeparam/data/Result$accumulate$;
+       437: astore        46
+       439: aload         31
+       441: astore        47
+       443: aload         7
+       445: invokevirtual #209                // Method lab1/typeparam/data/Result$accumulate$Accumulator.hasErrors:()Z
+       448: ifeq          457
+       451: aload         7
+       453: invokevirtual #213                // Method lab1/typeparam/data/Result$accumulate$Accumulator.buildErr:()Llab1/typeparam/data/Result$Err;
+       456: areturn
+       457: aload         47
+       459: invokestatic  #144                // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+       462: if_icmpgt     469
+       465: iconst_1
+       466: goto          470
+       469: iconst_0
+       470: istore        43
+       472: aload         7
+       474: astore        48
+       476: aload         48
+       478: astore        49
+       480: iload         43
+       482: ifne          517
+       485: aload         49
+       487: getstatic     #93                 // Field scala/package$.MODULE$:Lscala/package$;
+       490: invokevirtual #97                 // Method scala/package$.Vector:()Lscala/collection/immutable/Vector$;
+       493: getstatic     #102                // Field scala/runtime/ScalaRunTime$.MODULE$:Lscala/runtime/ScalaRunTime$;
+       496: iconst_1
+       497: anewarray     #104                // class java/lang/String
+       500: dup
+       501: iconst_0
+       502: ldc           #215                // String insufficient stock
+       504: aastore
+       505: invokevirtual #108                // Method scala/runtime/ScalaRunTime$.wrapRefArray:([Ljava/lang/Object;)Lscala/collection/immutable/ArraySeq;
+       508: invokevirtual #114                // Method scala/collection/immutable/Vector$.apply:(Lscala/collection/immutable/Seq;)Ljava/lang/Object;
+       511: invokevirtual #218                // Method lab1/typeparam/data/Result$accumulate$Accumulator.record:(Ljava/lang/Object;)V
+       514: goto          517
+       517: getstatic     #149                // Field lab1/app/Total$.MODULE$:Llab1/app/Total$;
+       520: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       523: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+       526: pop
+       527: getstatic     #188                // Field lab1/typeparam/data/Result$accumulate$.MODULE$:Llab1/typeparam/data/Result$accumulate$;
+       530: astore        50
+       532: aload         9
+       534: astore        51
+       536: aload         7
+       538: invokevirtual #209                // Method lab1/typeparam/data/Result$accumulate$Accumulator.hasErrors:()Z
+       541: ifeq          550
+       544: aload         7
+       546: invokevirtual #213                // Method lab1/typeparam/data/Result$accumulate$Accumulator.buildErr:()Llab1/typeparam/data/Result$Err;
+       549: areturn
+       550: aload         51
+       552: invokestatic  #144                // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+       555: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       558: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+       561: pop
+       562: getstatic     #188                // Field lab1/typeparam/data/Result$accumulate$.MODULE$:Llab1/typeparam/data/Result$accumulate$;
+       565: astore        52
+       567: aload         9
+       569: astore        53
+       571: aload         7
+       573: invokevirtual #209                // Method lab1/typeparam/data/Result$accumulate$Accumulator.hasErrors:()Z
+       576: ifeq          585
+       579: aload         7
+       581: invokevirtual #213                // Method lab1/typeparam/data/Result$accumulate$Accumulator.buildErr:()Llab1/typeparam/data/Result$Err;
+       584: areturn
+       585: aload         53
+       587: invokestatic  #144                // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+       590: i2l
+       591: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       594: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+       597: pop
+       598: getstatic     #188                // Field lab1/typeparam/data/Result$accumulate$.MODULE$:Llab1/typeparam/data/Result$accumulate$;
+       601: astore        54
+       603: aload         20
+       605: astore        55
+       607: aload         7
+       609: invokevirtual #209                // Method lab1/typeparam/data/Result$accumulate$Accumulator.hasErrors:()Z
+       612: ifeq          621
+       615: aload         7
+       617: invokevirtual #213                // Method lab1/typeparam/data/Result$accumulate$Accumulator.buildErr:()Llab1/typeparam/data/Result$Err;
+       620: areturn
+       621: aload         55
+       623: invokestatic  #144                // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+       626: i2l
+       627: lmul
+       628: invokevirtual #152                // Method lab1/app/Total$.apply:(IJ)Llab1/app/Total;
+       631: astore        8
+       633: aload         7
+       635: invokevirtual #209                // Method lab1/typeparam/data/Result$accumulate$Accumulator.hasErrors:()Z
+       638: ifeq          647
+       641: aload         7
+       643: invokevirtual #213                // Method lab1/typeparam/data/Result$accumulate$Accumulator.buildErr:()Llab1/typeparam/data/Result$Err;
+       646: areturn
+       647: getstatic     #221                // Field lab1/typeparam/data/Result$Ok$.MODULE$:Llab1/typeparam/data/Result$Ok$;
+       650: aload         8
+       652: invokevirtual #224                // Method lab1/typeparam/data/Result$Ok$.apply:(Ljava/lang/Object;)Llab1/typeparam/data/Result$Ok;
+       655: areturn
+
+  public lab1.typeparam.data.Result<scala.collection.immutable.List<lab1.app.Total>, scala.collection.immutable.Vector<java.lang.String>> batch(scala.collection.immutable.List<java.lang.Integer>);
+    descriptor: (Lscala/collection/immutable/List;)Llab1/typeparam/data/Result;
+    Code:
+         0: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+         6: aload_1
+         7: invokedynamic #268,  0            // InvokeDynamic #0:apply:()Lscala/Function1;
+        12: getstatic     #271                // Field lab1/typeparam/data/Result$TraverseBuilder$.MODULE$:Llab1/typeparam/data/Result$TraverseBuilder$;
+        15: invokevirtual #275                // Method lab1/typeparam/data/Result$TraverseBuilder$.listBuilder:()Llab1/typeparam/data/Result$TraverseBuilder;
+        18: getstatic     #133                // Field lab1/typeparam/typeclass/Semigroup$.MODULE$:Llab1/typeparam/typeclass/Semigroup$;
+        21: invokevirtual #137                // Method lab1/typeparam/typeclass/Semigroup$.vectorSemigroup:()Llab1/typeparam/typeclass/Semigroup;
+        24: invokevirtual #281                // Method lab1/typeparam/data/Result$.traverse:(Lscala/collection/IterableOnce;Lscala/Function1;Llab1/typeparam/data/Result$TraverseBuilder;Llab1/typeparam/typeclass/Semigroup;)Llab1/typeparam/data/Result;
+        27: areturn
+
+  public scala.Option<lab1.app.Total> subtotal(scala.collection.immutable.List<lab1.app.Total>);
+    descriptor: (Lscala/collection/immutable/List;)Lscala/Option;
+    Code:
+         0: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #290                // Method lab1/app/Policy$.Semigroup:()Llab1/typeparam/typeclass/Semigroup$;
+         6: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         9: invokevirtual #293                // Method lab1/app/Policy$.totals:()Llab1/typeparam/typeclass/Semigroup;
+        12: invokevirtual #296                // Method lab1/typeparam/typeclass/Semigroup$.apply:(Llab1/typeparam/typeclass/Semigroup;)Llab1/typeparam/typeclass/Semigroup;
+        15: aload_1
+        16: invokeinterface #300,  2          // InterfaceMethod lab1/typeparam/typeclass/Semigroup.combineAllOption:(Lscala/collection/IterableOnce;)Lscala/Option;
+        21: areturn
+
+  public void main(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    Code:
+         0: getstatic     #308                // Field scala/Predef$.MODULE$:Lscala/Predef$;
+         3: aload_1
+         4: invokevirtual #312                // Method scala/Predef$.refArrayOps:([Ljava/lang/Object;)Ljava/lang/Object;
+         7: astore_3
+         8: getstatic     #317                // Field scala/collection/ArrayOps$.MODULE$:Lscala/collection/ArrayOps$;
+        11: aload_3
+        12: invokevirtual #321                // Method scala/collection/ArrayOps$.headOption$extension:(Ljava/lang/Object;)Lscala/Option;
+        15: invokedynamic #332,  0            // InvokeDynamic #1:apply:()Lscala/Function0;
+        20: invokedynamic #340,  0            // InvokeDynamic #2:apply:()Lscala/Function1;
+        25: invokevirtual #346                // Method scala/Option.fold:(Lscala/Function0;Lscala/Function1;)Ljava/lang/Object;
+        28: invokestatic  #144                // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+        31: istore_2
+        32: aload_0
+        33: new           #348                // class scala/collection/immutable/$colon$colon
+        36: dup
+        37: iload_2
+        38: invokestatic  #85                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+        41: new           #348                // class scala/collection/immutable/$colon$colon
+        44: dup
+        45: iconst_3
+        46: invokestatic  #85                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+        49: new           #348                // class scala/collection/immutable/$colon$colon
+        52: dup
+        53: iconst_4
+        54: invokestatic  #85                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+        57: getstatic     #353                // Field scala/collection/immutable/Nil$.MODULE$:Lscala/collection/immutable/Nil$;
+        60: invokespecial #356                // Method scala/collection/immutable/$colon$colon."<init>":(Ljava/lang/Object;Lscala/collection/immutable/List;)V
+        63: invokespecial #356                // Method scala/collection/immutable/$colon$colon."<init>":(Ljava/lang/Object;Lscala/collection/immutable/List;)V
+        66: invokespecial #356                // Method scala/collection/immutable/$colon$colon."<init>":(Ljava/lang/Object;Lscala/collection/immutable/List;)V
+        69: checkcast     #5                  // class java/lang/Object
+        72: checkcast     #358                // class scala/collection/immutable/List
+        75: invokevirtual #360                // Method batch:(Lscala/collection/immutable/List;)Llab1/typeparam/data/Result;
+        78: astore        5
+        80: aload         5
+        82: astore        6
+        84: aload         6
+        86: instanceof    #37                 // class lab1/typeparam/data/Result$Ok
+        89: ifeq          129
+        92: aload         6
+        94: checkcast     #37                 // class lab1/typeparam/data/Result$Ok
+        97: astore        7
+        99: aload         7
+       101: astore        8
+       103: new           #37                 // class lab1/typeparam/data/Result$Ok
+       106: dup
+       107: aload         8
+       109: invokevirtual #140                // Method lab1/typeparam/data/Result$Ok.value:()Ljava/lang/Object;
+       112: checkcast     #358                // class scala/collection/immutable/List
+       115: astore        9
+       117: aload_0
+       118: aload         9
+       120: invokevirtual #362                // Method subtotal:(Lscala/collection/immutable/List;)Lscala/Option;
+       123: invokespecial #88                 // Method lab1/typeparam/data/Result$Ok."<init>":(Ljava/lang/Object;)V
+       126: goto          138
+       129: aload         6
+       131: astore        10
+       133: aload         10
+       135: goto          138
+       138: astore        4
+       140: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       143: getstatic     #149                // Field lab1/app/Total$.MODULE$:Llab1/app/Total$;
+       146: iload_2
+       147: ldc2_w        #363                // long 100l
+       150: invokevirtual #152                // Method lab1/app/Total$.apply:(IJ)Llab1/app/Total;
+       153: getstatic     #149                // Field lab1/app/Total$.MODULE$:Llab1/app/Total$;
+       156: iconst_3
+       157: ldc2_w        #365                // long 200l
+       160: invokevirtual #152                // Method lab1/app/Total$.apply:(IJ)Llab1/app/Total;
+       163: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       166: invokevirtual #293                // Method lab1/app/Policy$.totals:()Llab1/typeparam/typeclass/Semigroup;
+       169: invokevirtual #370                // Method lab1/app/Policy$.merge:(Ljava/lang/Object;Ljava/lang/Object;Llab1/typeparam/typeclass/Semigroup;)Ljava/lang/Object;
+       172: checkcast     #244                // class lab1/app/Total
+       175: astore        11
+       177: getstatic     #308                // Field scala/Predef$.MODULE$:Lscala/Predef$;
+       180: getstatic     #375                // Field scala/Tuple5$.MODULE$:Lscala/Tuple5$;
+       183: aload         4
+       185: aload         11
+       187: aload_0
+       188: iload_2
+       189: bipush        125
+       191: bipush        8
+       193: invokevirtual #377                // Method validate:(III)Llab1/typeparam/data/Result;
+       196: aload_0
+       197: iconst_0
+       198: iconst_0
+       199: iconst_0
+       200: invokevirtual #377                // Method validate:(III)Llab1/typeparam/data/Result;
+       203: aload_0
+       204: new           #348                // class scala/collection/immutable/$colon$colon
+       207: dup
+       208: iconst_0
+       209: invokestatic  #85                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+       212: new           #348                // class scala/collection/immutable/$colon$colon
+       215: dup
+       216: iconst_m1
+       217: invokestatic  #85                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+       220: getstatic     #353                // Field scala/collection/immutable/Nil$.MODULE$:Lscala/collection/immutable/Nil$;
+       223: invokespecial #356                // Method scala/collection/immutable/$colon$colon."<init>":(Ljava/lang/Object;Lscala/collection/immutable/List;)V
+       226: invokespecial #356                // Method scala/collection/immutable/$colon$colon."<init>":(Ljava/lang/Object;Lscala/collection/immutable/List;)V
+       229: checkcast     #5                  // class java/lang/Object
+       232: checkcast     #358                // class scala/collection/immutable/List
+       235: invokevirtual #360                // Method batch:(Lscala/collection/immutable/List;)Llab1/typeparam/data/Result;
+       238: invokevirtual #380                // Method scala/Tuple5$.apply:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lscala/Tuple5;
+       241: invokevirtual #383                // Method scala/Predef$.println:(Ljava/lang/Object;)V
+       244: getstatic     #308                // Field scala/Predef$.MODULE$:Lscala/Predef$;
+       247: getstatic     #388                // Field scala/Tuple7$.MODULE$:Lscala/Tuple7$;
+       250: getstatic     #393                // Field lab1/app/OrderImport$.MODULE$:Llab1/app/OrderImport$;
+       253: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       256: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+       259: pop
+       260: getstatic     #221                // Field lab1/typeparam/data/Result$Ok$.MODULE$:Llab1/typeparam/data/Result$Ok$;
+       263: iload_2
+       264: invokestatic  #85                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+       267: invokevirtual #224                // Method lab1/typeparam/data/Result$Ok$.apply:(Ljava/lang/Object;)Llab1/typeparam/data/Result$Ok;
+       270: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       273: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+       276: pop
+       277: getstatic     #221                // Field lab1/typeparam/data/Result$Ok$.MODULE$:Llab1/typeparam/data/Result$Ok$;
+       280: iconst_5
+       281: invokestatic  #85                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+       284: invokevirtual #224                // Method lab1/typeparam/data/Result$Ok$.apply:(Ljava/lang/Object;)Llab1/typeparam/data/Result$Ok;
+       287: invokevirtual #397                // Method lab1/app/OrderImport$.combinedUnits:(Llab1/typeparam/data/Result;Llab1/typeparam/data/Result;)Ljava/lang/Object;
+       290: getstatic     #393                // Field lab1/app/OrderImport$.MODULE$:Llab1/app/OrderImport$;
+       293: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       296: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+       299: pop
+       300: getstatic     #400                // Field lab1/typeparam/data/Result$Err$.MODULE$:Llab1/typeparam/data/Result$Err$;
+       303: ldc_w         #402                // String first
+       306: invokevirtual #405                // Method lab1/typeparam/data/Result$Err$.apply:(Ljava/lang/Object;)Llab1/typeparam/data/Result$Err;
+       309: getstatic     #181                // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+       312: invokevirtual #185                // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+       315: pop
+       316: getstatic     #400                // Field lab1/typeparam/data/Result$Err$.MODULE$:Llab1/typeparam/data/Result$Err$;
+       319: ldc_w         #407                // String second
+       322: invokevirtual #405                // Method lab1/typeparam/data/Result$Err$.apply:(Ljava/lang/Object;)Llab1/typeparam/data/Result$Err;
+       325: invokevirtual #397                // Method lab1/app/OrderImport$.combinedUnits:(Llab1/typeparam/data/Result;Llab1/typeparam/data/Result;)Ljava/lang/Object;
+       328: getstatic     #393                // Field lab1/app/OrderImport$.MODULE$:Llab1/app/OrderImport$;
+       331: ldc_w         #409                // String Az
+       334: invokevirtual #413                // Method lab1/app/OrderImport$.skuCodes:(Ljava/lang/String;)Lscala/collection/immutable/Vector;
+       337: getstatic     #393                // Field lab1/app/OrderImport$.MODULE$:Llab1/app/OrderImport$;
+       340: getstatic     #93                 // Field scala/package$.MODULE$:Lscala/package$;
+       343: invokevirtual #97                 // Method scala/package$.Vector:()Lscala/collection/immutable/Vector$;
+       346: getstatic     #102                // Field scala/runtime/ScalaRunTime$.MODULE$:Lscala/runtime/ScalaRunTime$;
+       349: iconst_2
+       350: newarray       int
+       352: dup
+       353: iconst_0
+       354: iload_2
+       355: iastore
+       356: dup
+       357: iconst_1
+       358: iconst_5
+       359: iastore
+       360: invokevirtual #417                // Method scala/runtime/ScalaRunTime$.wrapIntArray:([I)Lscala/collection/immutable/ArraySeq;
+       363: invokevirtual #114                // Method scala/collection/immutable/Vector$.apply:(Lscala/collection/immutable/Seq;)Ljava/lang/Object;
+       366: checkcast     #419                // class scala/collection/immutable/Vector
+       369: iconst_3
+       370: invokevirtual #423                // Method lab1/app/OrderImport$.minimumOrder:(Lscala/collection/immutable/Vector;I)Lscala/collection/immutable/Vector;
+       373: getstatic     #393                // Field lab1/app/OrderImport$.MODULE$:Llab1/app/OrderImport$;
+       376: ldc_w         #425                // String 007
+       379: invokevirtual #429                // Method lab1/app/OrderImport$.quantity:(Ljava/lang/String;)Lscala/util/Either;
+       382: getstatic     #393                // Field lab1/app/OrderImport$.MODULE$:Llab1/app/OrderImport$;
+       385: ldc_w         #425                // String 007
+       388: ldc_w         #431                // String TRUE
+       391: invokevirtual #435                // Method lab1/app/OrderImport$.normalize:(Ljava/lang/String;Ljava/lang/String;)Lscala/collection/immutable/List;
+       394: getstatic     #393                // Field lab1/app/OrderImport$.MODULE$:Llab1/app/OrderImport$;
+       397: ldc_w         #437                // String x
+       400: ldc_w         #439                // String bad
+       403: invokevirtual #435                // Method lab1/app/OrderImport$.normalize:(Ljava/lang/String;Ljava/lang/String;)Lscala/collection/immutable/List;
+       406: invokevirtual #442                // Method scala/Tuple7$.apply:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lscala/Tuple7;
+       409: invokevirtual #383                // Method scala/Predef$.println:(Ljava/lang/Object;)V
+       412: getstatic     #308                // Field scala/Predef$.MODULE$:Lscala/Predef$;
+       415: getstatic     #375                // Field scala/Tuple5$.MODULE$:Lscala/Tuple5$;
+       418: getstatic     #447                // Field lab1/app/Catalog$.MODULE$:Llab1/app/Catalog$;
+       421: getstatic     #450                // Field lab1/app/Catalog$Row$.MODULE$:Llab1/app/Catalog$Row$;
+       424: ldc_w         #452                // String tea
+       427: iload_2
+       428: invokestatic  #85                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+       431: invokevirtual #458                // Method java/lang/Integer.toString:()Ljava/lang/String;
+       434: ldc_w         #460                // String true
+       437: invokevirtual #463                // Method lab1/app/Catalog$Row$.apply:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Llab1/app/Catalog$Row;
+       440: invokevirtual #467                // Method lab1/app/Catalog$.parse:(Llab1/app/Catalog$Row;)Lscala/Option;
+       443: getstatic     #447                // Field lab1/app/Catalog$.MODULE$:Llab1/app/Catalog$;
+       446: getstatic     #450                // Field lab1/app/Catalog$Row$.MODULE$:Llab1/app/Catalog$Row$;
+       449: ldc_w         #452                // String tea
+       452: ldc_w         #469                // String 0
+       455: ldc_w         #471                // String false
+       458: invokevirtual #463                // Method lab1/app/Catalog$Row$.apply:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Llab1/app/Catalog$Row;
+       461: invokevirtual #467                // Method lab1/app/Catalog$.parse:(Llab1/app/Catalog$Row;)Lscala/Option;
+       464: getstatic     #447                // Field lab1/app/Catalog$.MODULE$:Llab1/app/Catalog$;
+       467: ldc_w         #473                // String milk
+       470: invokevirtual #476                // Method lab1/app/Catalog$.price:(Ljava/lang/String;)Lscala/Option;
+       473: getstatic     #447                // Field lab1/app/Catalog$.MODULE$:Llab1/app/Catalog$;
+       476: getstatic     #479                // Field lab1/app/Catalog$Request$.MODULE$:Llab1/app/Catalog$Request$;
+       479: ldc_w         #452                // String tea
+       482: iload_2
+       483: invokevirtual #482                // Method lab1/app/Catalog$Request$.apply:(Ljava/lang/String;I)Llab1/app/Catalog$Request;
+       486: invokevirtual #486                // Method lab1/app/Catalog$.quote:(Llab1/app/Catalog$Request;)Lscala/Option;
+       489: getstatic     #447                // Field lab1/app/Catalog$.MODULE$:Llab1/app/Catalog$;
+       492: getstatic     #479                // Field lab1/app/Catalog$Request$.MODULE$:Llab1/app/Catalog$Request$;
+       495: ldc_w         #488                // String missing
+       498: iload_2
+       499: invokevirtual #482                // Method lab1/app/Catalog$Request$.apply:(Ljava/lang/String;I)Llab1/app/Catalog$Request;
+       502: invokevirtual #486                // Method lab1/app/Catalog$.quote:(Llab1/app/Catalog$Request;)Lscala/Option;
+       505: invokevirtual #380                // Method scala/Tuple5$.apply:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lscala/Tuple5;
+       508: invokevirtual #383                // Method scala/Predef$.println:(Ljava/lang/Object;)V
+       511: return
+
+  private static final lab1.typeparam.data.Result batch$$anonfun$1(int);
+    descriptor: (I)Llab1/typeparam/data/Result;
+    Code:
+         0: getstatic     #67                 // Field MODULE$:Llab1/app/Checkout$;
+         3: iload_0
+         4: bipush        125
+         6: invokevirtual #497                // Method line:(II)Llab1/typeparam/data/Result;
+         9: areturn
+
+  private static lab1.typeparam.data.Result batch$$anonfun$adapted$1(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Llab1/typeparam/data/Result;
+    Code:
+         0: aload_0
+         1: invokestatic  #144                // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+         4: invokestatic  #499                // Method batch$$anonfun$1:(I)Llab1/typeparam/data/Result;
+         7: areturn
+
+  private static final int $anonfun$1();
+    descriptor: ()I
+    Code:
+         0: iconst_2
+         1: ireturn
+
+  private static final int $anonfun$2(java.lang.String);
+    descriptor: (Ljava/lang/String;)I
+    Code:
+         0: getstatic     #505                // Field scala/collection/StringOps$.MODULE$:Lscala/collection/StringOps$;
+         3: getstatic     #308                // Field scala/Predef$.MODULE$:Lscala/Predef$;
+         6: aload_0
+         7: invokevirtual #509                // Method scala/Predef$.augmentString:(Ljava/lang/String;)Ljava/lang/String;
+        10: invokevirtual #512                // Method scala/collection/StringOps$.toInt$extension:(Ljava/lang/String;)I
+        13: ireturn
+
+  private static java.lang.Object $deserializeLambda$(java.lang.invoke.SerializedLambda);
+    descriptor: (Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: invokedynamic #524,  0            // InvokeDynamic #3:lambdaDeserialize:(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+         6: areturn
+}
+Compiled from "Checkout.scala"
+public final class lab1.app.Checkout {
+  public static lab1.typeparam.data.Result<scala.collection.immutable.List<lab1.app.Total>, scala.collection.immutable.Vector<java.lang.String>> batch(scala.collection.immutable.List<java.lang.Integer>);
+    descriptor: (Lscala/collection/immutable/List;)Llab1/typeparam/data/Result;
+    Code:
+         0: getstatic     #14                 // Field lab1/app/Checkout$.MODULE$:Llab1/app/Checkout$;
+         3: aload_0
+         4: invokevirtual #16                 // Method lab1/app/Checkout$.batch:(Lscala/collection/immutable/List;)Llab1/typeparam/data/Result;
+         7: areturn
+
+  public static lab1.typeparam.data.Result<lab1.app.Total, scala.collection.immutable.Vector<java.lang.String>> line(int, int);
+    descriptor: (II)Llab1/typeparam/data/Result;
+    Code:
+         0: getstatic     #14                 // Field lab1/app/Checkout$.MODULE$:Llab1/app/Checkout$;
+         3: iload_0
+         4: iload_1
+         5: invokevirtual #21                 // Method lab1/app/Checkout$.line:(II)Llab1/typeparam/data/Result;
+         8: areturn
+
+  public static void main(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    Code:
+         0: getstatic     #14                 // Field lab1/app/Checkout$.MODULE$:Llab1/app/Checkout$;
+         3: aload_0
+         4: invokevirtual #25                 // Method lab1/app/Checkout$.main:([Ljava/lang/String;)V
+         7: return
+
+  public static lab1.typeparam.data.Result<java.lang.Integer, scala.collection.immutable.Vector<java.lang.String>> positive(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Llab1/typeparam/data/Result;
+    Code:
+         0: getstatic     #14                 // Field lab1/app/Checkout$.MODULE$:Llab1/app/Checkout$;
+         3: aload_0
+         4: iload_1
+         5: invokevirtual #30                 // Method lab1/app/Checkout$.positive:(Ljava/lang/String;I)Llab1/typeparam/data/Result;
+         8: areturn
+
+  public static scala.Option<lab1.app.Total> subtotal(scala.collection.immutable.List<lab1.app.Total>);
+    descriptor: (Lscala/collection/immutable/List;)Lscala/Option;
+    Code:
+         0: getstatic     #14                 // Field lab1/app/Checkout$.MODULE$:Llab1/app/Checkout$;
+         3: aload_0
+         4: invokevirtual #35                 // Method lab1/app/Checkout$.subtotal:(Lscala/collection/immutable/List;)Lscala/Option;
+         7: areturn
+
+  public static lab1.typeparam.data.Result<lab1.app.Total, scala.collection.immutable.Vector<java.lang.String>> validate(int, int, int);
+    descriptor: (III)Llab1/typeparam/data/Result;
+    Code:
+         0: getstatic     #14                 // Field lab1/app/Checkout$.MODULE$:Llab1/app/Checkout$;
+         3: iload_0
+         4: iload_1
+         5: iload_2
+         6: invokevirtual #40                 // Method lab1/app/Checkout$.validate:(III)Llab1/typeparam/data/Result;
+         9: areturn
+}
+Compiled from "OrderImport.scala"
+public final class lab1.app.OrderImport$ {
+  public static final lab1.app.OrderImport$ MODULE$;
+    descriptor: Llab1/app/OrderImport$;
+
+  private lab1.app.OrderImport$();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #50                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class lab1/app/OrderImport$
+         3: dup
+         4: invokespecial #53                 // Method "<init>":()V
+         7: putstatic     #55                 // Field MODULE$:Llab1/app/OrderImport$;
+        10: return
+
+  private java.lang.Object writeReplace();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: new           #59                 // class scala/runtime/ModuleSerializationProxy
+         3: dup
+         4: ldc           #2                  // class lab1/app/OrderImport$
+         6: invokespecial #62                 // Method scala/runtime/ModuleSerializationProxy."<init>":(Ljava/lang/Class;)V
+         9: areturn
+
+  public java.lang.Object combinedUnits(lab1.typeparam.data.Result<java.lang.Integer, java.lang.String>, lab1.typeparam.data.Result<java.lang.Integer, java.lang.String>);
+    descriptor: (Llab1/typeparam/data/Result;Llab1/typeparam/data/Result;)Ljava/lang/Object;
+    Code:
+         0: new           #43                 // class scala/util/boundary$Label
+         3: dup
+         4: invokespecial #68                 // Method scala/util/boundary$Label."<init>":()V
+         7: astore_3
+         8: getstatic     #73                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+        11: invokevirtual #77                 // Method lab1/app/Policy$.Branch:()Llab1/typeparam/typeclass/Branch$;
+        14: aload_1
+        15: getstatic     #82                 // Field lab1/typeparam/typeclass/Branch$.MODULE$:Llab1/typeparam/typeclass/Branch$;
+        18: invokevirtual #85                 // Method lab1/typeparam/typeclass/Branch$.result:()Llab1/typeparam/typeclass/Branch$result;
+        21: aload_3
+        22: invokevirtual #89                 // Method lab1/typeparam/typeclass/Branch$.read:(Ljava/lang/Object;Llab1/typeparam/typeclass/Branch;Lscala/util/boundary$Label;)Ljava/lang/Object;
+        25: invokestatic  #95                 // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+        28: getstatic     #73                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+        31: invokevirtual #77                 // Method lab1/app/Policy$.Branch:()Llab1/typeparam/typeclass/Branch$;
+        34: aload_2
+        35: getstatic     #82                 // Field lab1/typeparam/typeclass/Branch$.MODULE$:Llab1/typeparam/typeclass/Branch$;
+        38: invokevirtual #85                 // Method lab1/typeparam/typeclass/Branch$.result:()Llab1/typeparam/typeclass/Branch$result;
+        41: aload_3
+        42: invokevirtual #89                 // Method lab1/typeparam/typeclass/Branch$.read:(Ljava/lang/Object;Llab1/typeparam/typeclass/Branch;Lscala/util/boundary$Label;)Ljava/lang/Object;
+        45: invokestatic  #95                 // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+        48: iadd
+        49: invokestatic  #99                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+        52: goto          80
+        55: astore        4
+        57: aload         4
+        59: aload_3
+        60: invokevirtual #103                // Method scala/util/boundary$Break.isSameLabelAs:(Lscala/util/boundary$Label;)Z
+        63: ifeq          74
+        66: aload         4
+        68: invokevirtual #106                // Method scala/util/boundary$Break.value:()Ljava/lang/Object;
+        71: goto          77
+        74: aload         4
+        76: athrow
+        77: goto          80
+        80: areturn
+      Exception table:
+         from    to  target type
+             8    52    55   Class scala/util/boundary$Break
+
+  public scala.collection.immutable.Vector<java.lang.Integer> skuCodes(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lscala/collection/immutable/Vector;
+    Code:
+         0: getstatic     #73                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #121                // Method lab1/app/Policy$.Rebuild:()Llab1/typeparam/typeclass/Rebuild$;
+         6: aload_1
+         7: getstatic     #124                // Field lab1/typeparam/typeclass/Rebuild$text$.MODULE$:Llab1/typeparam/typeclass/Rebuild$text$;
+        10: invokedynamic #145,  0            // InvokeDynamic #0:apply:()Lscala/Function1;
+        15: invokevirtual #151                // Method lab1/typeparam/typeclass/Rebuild$.map:(Ljava/lang/Object;Llab1/typeparam/typeclass/Rebuild;Lscala/Function1;)Ljava/lang/Object;
+        18: checkcast     #153                // class scala/collection/immutable/Vector
+        21: areturn
+
+  public scala.collection.immutable.Vector<java.lang.Integer> minimumOrder(scala.collection.immutable.Vector<java.lang.Integer>, int);
+    descriptor: (Lscala/collection/immutable/Vector;I)Lscala/collection/immutable/Vector;
+    Code:
+         0: getstatic     #73                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #121                // Method lab1/app/Policy$.Rebuild:()Llab1/typeparam/typeclass/Rebuild$;
+         6: aload_1
+         7: getstatic     #162                // Field lab1/typeparam/typeclass/Rebuild$.MODULE$:Llab1/typeparam/typeclass/Rebuild$;
+        10: invokevirtual #165                // Method lab1/typeparam/typeclass/Rebuild$.vector:()Llab1/typeparam/typeclass/Rebuild$vector;
+        13: iload_2
+        14: invokestatic  #99                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+        17: getstatic     #168                // Field scala/math/Ordering$Int$.MODULE$:Lscala/math/Ordering$Int$;
+        20: invokevirtual #172                // Method lab1/typeparam/typeclass/Rebuild$.atLeast:(Ljava/lang/Object;Llab1/typeparam/typeclass/Rebuild;Ljava/lang/Object;Lscala/math/Ordering;)Ljava/lang/Object;
+        23: checkcast     #153                // class scala/collection/immutable/Vector
+        26: areturn
+
+  public scala.util.Either<java.lang.String, java.lang.Integer> quantity(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lscala/util/Either;
+    Code:
+         0: getstatic     #73                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #181                // Method lab1/app/Policy$.Codec:()Llab1/typeparam/typeclass/Codec$;
+         6: getstatic     #184                // Field lab1/app/Policy$Count$.MODULE$:Llab1/app/Policy$Count$;
+         9: aload_1
+        10: invokevirtual #190                // Method lab1/typeparam/typeclass/Codec$.decode:(Llab1/typeparam/typeclass/Codec;Ljava/lang/String;)Lscala/util/Either;
+        13: areturn
+
+  public scala.collection.immutable.List<scala.util.Either<java.lang.Object, java.lang.String>> normalize(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Lscala/collection/immutable/List;
+    Code:
+         0: getstatic     #73                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #199                // Method lab1/app/Policy$.fields:()Lscala/collection/immutable/List;
+         6: new           #201                // class scala/collection/immutable/$colon$colon
+         9: dup
+        10: aload_1
+        11: new           #201                // class scala/collection/immutable/$colon$colon
+        14: dup
+        15: aload_2
+        16: getstatic     #206                // Field scala/collection/immutable/Nil$.MODULE$:Lscala/collection/immutable/Nil$;
+        19: invokespecial #209                // Method scala/collection/immutable/$colon$colon."<init>":(Ljava/lang/Object;Lscala/collection/immutable/List;)V
+        22: invokespecial #209                // Method scala/collection/immutable/$colon$colon."<init>":(Ljava/lang/Object;Lscala/collection/immutable/List;)V
+        25: checkcast     #5                  // class java/lang/Object
+        28: checkcast     #211                // class scala/collection/IterableOnce
+        31: invokevirtual #217                // Method scala/collection/immutable/List.zip:(Lscala/collection/IterableOnce;)Ljava/lang/Object;
+        34: checkcast     #213                // class scala/collection/immutable/List
+        37: invokedynamic #224,  0            // InvokeDynamic #1:apply:()Lscala/Function1;
+        42: invokevirtual #227                // Method scala/collection/immutable/List.map:(Lscala/Function1;)Lscala/collection/immutable/List;
+        45: areturn
+
+  private static final int skuCodes$$anonfun$1(char);
+    descriptor: (C)I
+    Code:
+         0: iload_0
+         1: ireturn
+
+  private static int skuCodes$$anonfun$adapted$1(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)I
+    Code:
+         0: aload_0
+         1: invokestatic  #235                // Method scala/runtime/BoxesRunTime.unboxToChar:(Ljava/lang/Object;)C
+         4: invokestatic  #237                // Method skuCodes$$anonfun$1:(C)I
+         7: ireturn
+
+  private static final scala.util.Either normalize$$anonfun$1(scala.Tuple2);
+    descriptor: (Lscala/Tuple2;)Lscala/util/Either;
+    Code:
+         0: aload_0
+         1: invokevirtual #243                // Method scala/Tuple2._1:()Ljava/lang/Object;
+         4: checkcast     #245                // class lab1/typeparam/typeclass/Codec
+         7: astore_1
+         8: aload_0
+         9: invokevirtual #248                // Method scala/Tuple2._2:()Ljava/lang/Object;
+        12: checkcast     #250                // class java/lang/String
+        15: astore_2
+        16: getstatic     #73                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+        19: invokevirtual #181                // Method lab1/app/Policy$.Codec:()Llab1/typeparam/typeclass/Codec$;
+        22: aload_1
+        23: aload_2
+        24: invokevirtual #252                // Method lab1/typeparam/typeclass/Codec$.normalize:(Llab1/typeparam/typeclass/Codec;Ljava/lang/String;)Lscala/util/Either;
+        27: areturn
+
+  private static java.lang.Object $deserializeLambda$(java.lang.invoke.SerializedLambda);
+    descriptor: (Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: invokedynamic #267,  0            // InvokeDynamic #2:lambdaDeserialize:(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+         6: areturn
+}
+Compiled from "OrderImport.scala"
+public final class lab1.app.OrderImport {
+  public static java.lang.Object combinedUnits(lab1.typeparam.data.Result<java.lang.Integer, java.lang.String>, lab1.typeparam.data.Result<java.lang.Integer, java.lang.String>);
+    descriptor: (Llab1/typeparam/data/Result;Llab1/typeparam/data/Result;)Ljava/lang/Object;
+    Code:
+         0: getstatic     #14                 // Field lab1/app/OrderImport$.MODULE$:Llab1/app/OrderImport$;
+         3: aload_0
+         4: aload_1
+         5: invokevirtual #16                 // Method lab1/app/OrderImport$.combinedUnits:(Llab1/typeparam/data/Result;Llab1/typeparam/data/Result;)Ljava/lang/Object;
+         8: areturn
+
+  public static scala.collection.immutable.Vector<java.lang.Integer> minimumOrder(scala.collection.immutable.Vector<java.lang.Integer>, int);
+    descriptor: (Lscala/collection/immutable/Vector;I)Lscala/collection/immutable/Vector;
+    Code:
+         0: getstatic     #14                 // Field lab1/app/OrderImport$.MODULE$:Llab1/app/OrderImport$;
+         3: aload_0
+         4: iload_1
+         5: invokevirtual #21                 // Method lab1/app/OrderImport$.minimumOrder:(Lscala/collection/immutable/Vector;I)Lscala/collection/immutable/Vector;
+         8: areturn
+
+  public static scala.collection.immutable.List<scala.util.Either<java.lang.Object, java.lang.String>> normalize(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Lscala/collection/immutable/List;
+    Code:
+         0: getstatic     #14                 // Field lab1/app/OrderImport$.MODULE$:Llab1/app/OrderImport$;
+         3: aload_0
+         4: aload_1
+         5: invokevirtual #26                 // Method lab1/app/OrderImport$.normalize:(Ljava/lang/String;Ljava/lang/String;)Lscala/collection/immutable/List;
+         8: areturn
+
+  public static scala.util.Either<java.lang.String, java.lang.Integer> quantity(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lscala/util/Either;
+    Code:
+         0: getstatic     #14                 // Field lab1/app/OrderImport$.MODULE$:Llab1/app/OrderImport$;
+         3: aload_0
+         4: invokevirtual #31                 // Method lab1/app/OrderImport$.quantity:(Ljava/lang/String;)Lscala/util/Either;
+         7: areturn
+
+  public static scala.collection.immutable.Vector<java.lang.Integer> skuCodes(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lscala/collection/immutable/Vector;
+    Code:
+         0: getstatic     #14                 // Field lab1/app/OrderImport$.MODULE$:Llab1/app/OrderImport$;
+         3: aload_0
+         4: invokevirtual #36                 // Method lab1/app/OrderImport$.skuCodes:(Ljava/lang/String;)Lscala/collection/immutable/Vector;
+         7: areturn
+}
+Compiled from "Policy.scala"
+public final class lab1.app.Policy$ {
+  public static final lab1.app.Policy$ MODULE$;
+    descriptor: Llab1/app/Policy$;
+
+  private static final java.lang.invoke.VarHandle totals$lzy1$lzyHandle;
+    descriptor: Ljava/lang/invoke/VarHandle;
+
+  private static final scala.collection.immutable.List<lab1.typeparam.typeclass.Codec<?>> fields;
+    descriptor: Lscala/collection/immutable/List;
+
+  private volatile java.lang.Object totals$lzy1;
+    descriptor: Ljava/lang/Object;
+
+  private lab1.app.Policy$();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #53                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  private static {};
+    descriptor: ()V
+    Code:
+         0: invokestatic  #59                 // Method java/lang/invoke/MethodHandles.lookup:()Ljava/lang/invoke/MethodHandles$Lookup;
+         3: ldc           #2                  // class lab1/app/Policy$
+         5: ldc           #60                 // String totals$lzy1
+         7: ldc           #5                  // class java/lang/Object
+         9: invokevirtual #64                 // Method java/lang/invoke/MethodHandles$Lookup.findVarHandle:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/invoke/VarHandle;
+        12: putstatic     #66                 // Field totals$lzy1$lzyHandle:Ljava/lang/invoke/VarHandle;
+        15: new           #2                  // class lab1/app/Policy$
+        18: dup
+        19: invokespecial #67                 // Method "<init>":()V
+        22: putstatic     #69                 // Field MODULE$:Llab1/app/Policy$;
+        25: new           #71                 // class scala/collection/immutable/$colon$colon
+        28: dup
+        29: getstatic     #74                 // Field lab1/app/Policy$Count$.MODULE$:Llab1/app/Policy$Count$;
+        32: new           #71                 // class scala/collection/immutable/$colon$colon
+        35: dup
+        36: getstatic     #77                 // Field lab1/app/Policy$Flag$.MODULE$:Llab1/app/Policy$Flag$;
+        39: getstatic     #82                 // Field scala/collection/immutable/Nil$.MODULE$:Lscala/collection/immutable/Nil$;
+        42: invokespecial #85                 // Method scala/collection/immutable/$colon$colon."<init>":(Ljava/lang/Object;Lscala/collection/immutable/List;)V
+        45: invokespecial #85                 // Method scala/collection/immutable/$colon$colon."<init>":(Ljava/lang/Object;Lscala/collection/immutable/List;)V
+        48: checkcast     #5                  // class java/lang/Object
+        51: checkcast     #87                 // class scala/collection/immutable/List
+        54: putstatic     #89                 // Field fields:Lscala/collection/immutable/List;
+        57: return
+
+  private java.lang.Object writeReplace();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: new           #93                 // class scala/runtime/ModuleSerializationProxy
+         3: dup
+         4: ldc           #2                  // class lab1/app/Policy$
+         6: invokespecial #96                 // Method scala/runtime/ModuleSerializationProxy."<init>":(Ljava/lang/Class;)V
+         9: areturn
+
+  public final lab1.typeparam.data.Result$ Result();
+    descriptor: ()Llab1/typeparam/data/Result$;
+    Code:
+         0: getstatic     #103                // Field lab1/typeparam/data/Result$.MODULE$:Llab1/typeparam/data/Result$;
+         3: areturn
+
+  public final lab1.typeparam.typeclass.Branch$ Branch();
+    descriptor: ()Llab1/typeparam/typeclass/Branch$;
+    Code:
+         0: getstatic     #110                // Field lab1/typeparam/typeclass/Branch$.MODULE$:Llab1/typeparam/typeclass/Branch$;
+         3: areturn
+
+  public final lab1.typeparam.typeclass.Codec$ Codec();
+    descriptor: ()Llab1/typeparam/typeclass/Codec$;
+    Code:
+         0: getstatic     #117                // Field lab1/typeparam/typeclass/Codec$.MODULE$:Llab1/typeparam/typeclass/Codec$;
+         3: areturn
+
+  public final lab1.typeparam.typeclass.Keyed$ Keyed();
+    descriptor: ()Llab1/typeparam/typeclass/Keyed$;
+    Code:
+         0: getstatic     #124                // Field lab1/typeparam/typeclass/Keyed$.MODULE$:Llab1/typeparam/typeclass/Keyed$;
+         3: areturn
+
+  public final lab1.typeparam.typeclass.Parser$ Parser();
+    descriptor: ()Llab1/typeparam/typeclass/Parser$;
+    Code:
+         0: getstatic     #131                // Field lab1/typeparam/typeclass/Parser$.MODULE$:Llab1/typeparam/typeclass/Parser$;
+         3: areturn
+
+  public final lab1.typeparam.typeclass.Rebuild$ Rebuild();
+    descriptor: ()Llab1/typeparam/typeclass/Rebuild$;
+    Code:
+         0: getstatic     #138                // Field lab1/typeparam/typeclass/Rebuild$.MODULE$:Llab1/typeparam/typeclass/Rebuild$;
+         3: areturn
+
+  public final lab1.typeparam.typeclass.Semigroup$ Semigroup();
+    descriptor: ()Llab1/typeparam/typeclass/Semigroup$;
+    Code:
+         0: getstatic     #145                // Field lab1/typeparam/typeclass/Semigroup$.MODULE$:Llab1/typeparam/typeclass/Semigroup$;
+         3: areturn
+
+  public scala.collection.immutable.List<lab1.typeparam.typeclass.Codec<?>> fields();
+    descriptor: ()Lscala/collection/immutable/List;
+    Code:
+         0: getstatic     #89                 // Field fields:Lscala/collection/immutable/List;
+         3: areturn
+
+  public final lab1.typeparam.typeclass.Semigroup<lab1.app.Total> totals();
+    descriptor: ()Llab1/typeparam/typeclass/Semigroup;
+    Code:
+         0: aload_0
+         1: getfield      #152                // Field totals$lzy1:Ljava/lang/Object;
+         4: astore_1
+         5: aload_1
+         6: instanceof    #154                // class lab1/typeparam/typeclass/Semigroup
+         9: ifeq          17
+        12: aload_1
+        13: checkcast     #154                // class lab1/typeparam/typeclass/Semigroup
+        16: areturn
+        17: aload_1
+        18: getstatic     #157                // Field scala/runtime/LazyVals$NullValue$.MODULE$:Lscala/runtime/LazyVals$NullValue$;
+        21: if_acmpne     26
+        24: aconst_null
+        25: areturn
+        26: aload_0
+        27: invokespecial #160                // Method totals$lzyINIT1:()Ljava/lang/Object;
+        30: checkcast     #154                // class lab1/typeparam/typeclass/Semigroup
+        33: areturn
+
+  private java.lang.Object totals$lzyINIT1();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: getfield      #152                // Field totals$lzy1:Ljava/lang/Object;
+         4: astore_1
+         5: aload_1
+         6: ifnonnull     144
+         9: getstatic     #66                 // Field totals$lzy1$lzyHandle:Ljava/lang/invoke/VarHandle;
+        12: aload_0
+        13: aconst_null
+        14: getstatic     #163                // Field scala/runtime/LazyVals$Evaluating$.MODULE$:Lscala/runtime/LazyVals$Evaluating$;
+        17: invokevirtual #169                // Method java/lang/invoke/VarHandle.compareAndSet:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
+        20: ifeq          141
+        23: aconst_null
+        24: astore_2
+        25: aconst_null
+        26: astore_3
+        27: aload_0
+        28: invokevirtual #171                // Method Semigroup:()Llab1/typeparam/typeclass/Semigroup$;
+        31: invokedynamic #192,  0            // InvokeDynamic #0:apply:()Lscala/Function2;
+        36: invokevirtual #196                // Method lab1/typeparam/typeclass/Semigroup$.instance:(Lscala/Function2;)Llab1/typeparam/typeclass/Semigroup;
+        39: astore_3
+        40: aload_3
+        41: ifnonnull     51
+        44: getstatic     #157                // Field scala/runtime/LazyVals$NullValue$.MODULE$:Lscala/runtime/LazyVals$NullValue$;
+        47: astore_2
+        48: goto          53
+        51: aload_3
+        52: astore_2
+        53: goto          100
+        56: astore        4
+        58: getstatic     #66                 // Field totals$lzy1$lzyHandle:Ljava/lang/invoke/VarHandle;
+        61: aload_0
+        62: getstatic     #163                // Field scala/runtime/LazyVals$Evaluating$.MODULE$:Lscala/runtime/LazyVals$Evaluating$;
+        65: aload_2
+        66: invokevirtual #169                // Method java/lang/invoke/VarHandle.compareAndSet:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
+        69: ifne          97
+        72: aload_0
+        73: getfield      #152                // Field totals$lzy1:Ljava/lang/Object;
+        76: checkcast     #40                 // class scala/runtime/LazyVals$Waiting
+        79: astore        5
+        81: getstatic     #66                 // Field totals$lzy1$lzyHandle:Ljava/lang/invoke/VarHandle;
+        84: aload_0
+        85: aload         5
+        87: aload_2
+        88: invokevirtual #169                // Method java/lang/invoke/VarHandle.compareAndSet:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
+        91: pop
+        92: aload         5
+        94: invokevirtual #199                // Method scala/runtime/LazyVals$Waiting.countDown:()V
+        97: aload         4
+        99: athrow
+       100: getstatic     #66                 // Field totals$lzy1$lzyHandle:Ljava/lang/invoke/VarHandle;
+       103: aload_0
+       104: getstatic     #163                // Field scala/runtime/LazyVals$Evaluating$.MODULE$:Lscala/runtime/LazyVals$Evaluating$;
+       107: aload_2
+       108: invokevirtual #169                // Method java/lang/invoke/VarHandle.compareAndSet:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
+       111: ifne          139
+       114: aload_0
+       115: getfield      #152                // Field totals$lzy1:Ljava/lang/Object;
+       118: checkcast     #40                 // class scala/runtime/LazyVals$Waiting
+       121: astore        5
+       123: getstatic     #66                 // Field totals$lzy1$lzyHandle:Ljava/lang/invoke/VarHandle;
+       126: aload_0
+       127: aload         5
+       129: aload_2
+       130: invokevirtual #169                // Method java/lang/invoke/VarHandle.compareAndSet:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
+       133: pop
+       134: aload         5
+       136: invokevirtual #199                // Method scala/runtime/LazyVals$Waiting.countDown:()V
+       139: aload_3
+       140: areturn
+       141: goto          0
+       144: aload_1
+       145: instanceof    #34                 // class scala/runtime/LazyVals$LazyValControlState
+       148: ifeq          196
+       151: aload_1
+       152: getstatic     #163                // Field scala/runtime/LazyVals$Evaluating$.MODULE$:Lscala/runtime/LazyVals$Evaluating$;
+       155: if_acmpne     177
+       158: getstatic     #66                 // Field totals$lzy1$lzyHandle:Ljava/lang/invoke/VarHandle;
+       161: aload_0
+       162: aload_1
+       163: new           #40                 // class scala/runtime/LazyVals$Waiting
+       166: dup
+       167: invokespecial #200                // Method scala/runtime/LazyVals$Waiting."<init>":()V
+       170: invokevirtual #169                // Method java/lang/invoke/VarHandle.compareAndSet:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
+       173: pop
+       174: goto          0
+       177: aload_1
+       178: instanceof    #40                 // class scala/runtime/LazyVals$Waiting
+       181: ifeq          194
+       184: aload_1
+       185: checkcast     #40                 // class scala/runtime/LazyVals$Waiting
+       188: invokevirtual #203                // Method scala/runtime/LazyVals$Waiting.await:()V
+       191: goto          0
+       194: aconst_null
+       195: areturn
+       196: aload_1
+       197: areturn
+      Exception table:
+         from    to  target type
+            27    56    56   any
+
+  public <A> A merge(A, A, lab1.typeparam.typeclass.Semigroup<A>);
+    descriptor: (Ljava/lang/Object;Ljava/lang/Object;Llab1/typeparam/typeclass/Semigroup;)Ljava/lang/Object;
+    Code:
+         0: aload_3
+         1: aload_1
+         2: aload_2
+         3: invokeinterface #214,  3          // InterfaceMethod lab1/typeparam/typeclass/Semigroup.combine:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+         8: areturn
+
+  public static final java.lang.String lab1$app$Policy$Count$$$_$parse$$anonfun$1();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #219                // String invalid count
+         2: areturn
+
+  public static final int lab1$app$Policy$Flag$$$_$parse$$anonfun$2(java.lang.String);
+    descriptor: (Ljava/lang/String;)I
+    Code:
+         0: aload_0
+         1: invokevirtual #228                // Method java/lang/String.length:()I
+         4: ireturn
+
+  private static final lab1.app.Total totals$lzyINIT1$$anonfun$1(lab1.app.Total, lab1.app.Total);
+    descriptor: (Llab1/app/Total;Llab1/app/Total;)Llab1/app/Total;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #237                // Method lab1/app/Total.$plus:(Llab1/app/Total;)Llab1/app/Total;
+         5: areturn
+
+  private static java.lang.Object $deserializeLambda$(java.lang.invoke.SerializedLambda);
+    descriptor: (Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: invokedynamic #250,  0            // InvokeDynamic #1:lambdaDeserialize:(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+         6: areturn
+}
+Compiled from "Policy.scala"
+public final class lab1.app.Policy$Count$ implements lab1.typeparam.typeclass.Codec<java.lang.Integer> {
+  public static final lab1.app.Policy$Count$ MODULE$;
+    descriptor: Llab1/app/Policy$Count$;
+
+  public lab1.app.Policy$Count$();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #24                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class lab1/app/Policy$Count$
+         3: dup
+         4: invokespecial #27                 // Method "<init>":()V
+         7: putstatic     #29                 // Field MODULE$:Llab1/app/Policy$Count$;
+        10: return
+
+  private java.lang.Object writeReplace();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: new           #33                 // class scala/runtime/ModuleSerializationProxy
+         3: dup
+         4: ldc           #2                  // class lab1/app/Policy$Count$
+         6: invokespecial #36                 // Method scala/runtime/ModuleSerializationProxy."<init>":(Ljava/lang/Class;)V
+         9: areturn
+
+  public scala.util.Either<java.lang.String, java.lang.Integer> parse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lscala/util/Either;
+    Code:
+         0: getstatic     #45                 // Field scala/collection/StringOps$.MODULE$:Lscala/collection/StringOps$;
+         3: getstatic     #50                 // Field scala/Predef$.MODULE$:Lscala/Predef$;
+         6: aload_1
+         7: invokevirtual #54                 // Method scala/Predef$.augmentString:(Ljava/lang/String;)Ljava/lang/String;
+        10: invokevirtual #58                 // Method scala/collection/StringOps$.toIntOption$extension:(Ljava/lang/String;)Lscala/Option;
+        13: invokedynamic #80,  0             // InvokeDynamic #0:apply:()Lscala/Function0;
+        18: invokevirtual #86                 // Method scala/Option.toRight:(Lscala/Function0;)Lscala/util/Either;
+        21: areturn
+
+  public java.lang.String render(int);
+    descriptor: (I)Ljava/lang/String;
+    Code:
+         0: iload_1
+         1: invokestatic  #96                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+         4: invokevirtual #101                // Method java/lang/Integer.toString:()Ljava/lang/String;
+         7: areturn
+
+  public java.lang.String render(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #107                // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+         5: invokevirtual #109                // Method render:(I)Ljava/lang/String;
+         8: areturn
+
+  private static java.lang.Object $deserializeLambda$(java.lang.invoke.SerializedLambda);
+    descriptor: (Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: invokedynamic #122,  0            // InvokeDynamic #1:lambdaDeserialize:(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+         6: areturn
+}
+Compiled from "Policy.scala"
+public final class lab1.app.Policy$Flag$ implements lab1.typeparam.typeclass.Codec<java.lang.Boolean> {
+  public static final lab1.app.Policy$Flag$ MODULE$;
+    descriptor: Llab1/app/Policy$Flag$;
+
+  public lab1.app.Policy$Flag$();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #24                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class lab1/app/Policy$Flag$
+         3: dup
+         4: invokespecial #27                 // Method "<init>":()V
+         7: putstatic     #29                 // Field MODULE$:Llab1/app/Policy$Flag$;
+        10: return
+
+  private java.lang.Object writeReplace();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: new           #33                 // class scala/runtime/ModuleSerializationProxy
+         3: dup
+         4: ldc           #2                  // class lab1/app/Policy$Flag$
+         6: invokespecial #36                 // Method scala/runtime/ModuleSerializationProxy."<init>":(Ljava/lang/Class;)V
+         9: areturn
+
+  public scala.util.Either<java.lang.Integer, java.lang.Boolean> parse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lscala/util/Either;
+    Code:
+         0: getstatic     #45                 // Field scala/collection/StringOps$.MODULE$:Lscala/collection/StringOps$;
+         3: getstatic     #50                 // Field scala/Predef$.MODULE$:Lscala/Predef$;
+         6: aload_1
+         7: invokevirtual #54                 // Method scala/Predef$.augmentString:(Ljava/lang/String;)Ljava/lang/String;
+        10: invokevirtual #58                 // Method scala/collection/StringOps$.toBooleanOption$extension:(Ljava/lang/String;)Lscala/Option;
+        13: aload_1
+        14: invokedynamic #81,  0             // InvokeDynamic #0:apply:(Ljava/lang/String;)Lscala/Function0;
+        19: invokevirtual #87                 // Method scala/Option.toRight:(Lscala/Function0;)Lscala/util/Either;
+        22: areturn
+
+  public java.lang.String render(boolean);
+    descriptor: (Z)Ljava/lang/String;
+    Code:
+         0: iload_1
+         1: invokestatic  #97                 // Method scala/runtime/BoxesRunTime.boxToBoolean:(Z)Ljava/lang/Boolean;
+         4: invokevirtual #103                // Method java/lang/Boolean.toString:()Ljava/lang/String;
+         7: areturn
+
+  public java.lang.String render(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #109                // Method scala/runtime/BoxesRunTime.unboxToBoolean:(Ljava/lang/Object;)Z
+         5: invokevirtual #111                // Method render:(Z)Ljava/lang/String;
+         8: areturn
+
+  private static java.lang.Object $deserializeLambda$(java.lang.invoke.SerializedLambda);
+    descriptor: (Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: invokedynamic #124,  0            // InvokeDynamic #1:lambdaDeserialize:(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+         6: areturn
+}
+Compiled from "Policy.scala"
+public final class lab1.app.Policy$products$ implements lab1.typeparam.typeclass.Keyed<lab1.app.Catalog$Product> {
+  public static final lab1.app.Policy$products$ MODULE$;
+    descriptor: Llab1/app/Policy$products$;
+
+  public lab1.app.Policy$products$();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #24                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class lab1/app/Policy$products$
+         3: dup
+         4: invokespecial #27                 // Method "<init>":()V
+         7: putstatic     #29                 // Field MODULE$:Llab1/app/Policy$products$;
+        10: return
+
+  private java.lang.Object writeReplace();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: new           #33                 // class scala/runtime/ModuleSerializationProxy
+         3: dup
+         4: ldc           #2                  // class lab1/app/Policy$products$
+         6: invokespecial #36                 // Method scala/runtime/ModuleSerializationProxy."<init>":(Ljava/lang/Class;)V
+         9: areturn
+
+  public java.lang.String key(lab1.app.Catalog$Product);
+    descriptor: (Llab1/app/Catalog$Product;)Ljava/lang/String;
+    Code:
+         0: aload_1
+         1: invokevirtual #43                 // Method lab1/app/Catalog$Product.sku:()Ljava/lang/String;
+         4: areturn
+
+  public java.lang.Object key(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #12                 // class lab1/app/Catalog$Product
+         5: invokevirtual #48                 // Method key:(Llab1/app/Catalog$Product;)Ljava/lang/String;
+         8: areturn
+}
+Compiled from "Policy.scala"
+public final class lab1.app.Policy$requests$ implements lab1.typeparam.typeclass.Keyed<lab1.app.Catalog$Request> {
+  public static final lab1.app.Policy$requests$ MODULE$;
+    descriptor: Llab1/app/Policy$requests$;
+
+  public lab1.app.Policy$requests$();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #24                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class lab1/app/Policy$requests$
+         3: dup
+         4: invokespecial #27                 // Method "<init>":()V
+         7: putstatic     #29                 // Field MODULE$:Llab1/app/Policy$requests$;
+        10: return
+
+  private java.lang.Object writeReplace();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: new           #33                 // class scala/runtime/ModuleSerializationProxy
+         3: dup
+         4: ldc           #2                  // class lab1/app/Policy$requests$
+         6: invokespecial #36                 // Method scala/runtime/ModuleSerializationProxy."<init>":(Ljava/lang/Class;)V
+         9: areturn
+
+  public java.lang.String key(lab1.app.Catalog$Request);
+    descriptor: (Llab1/app/Catalog$Request;)Ljava/lang/String;
+    Code:
+         0: aload_1
+         1: invokevirtual #43                 // Method lab1/app/Catalog$Request.sku:()Ljava/lang/String;
+         4: areturn
+
+  public java.lang.Object key(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #12                 // class lab1/app/Catalog$Request
+         5: invokevirtual #48                 // Method key:(Llab1/app/Catalog$Request;)Ljava/lang/String;
+         8: areturn
+}
+Compiled from "Policy.scala"
+public final class lab1.app.Policy {
+  public static lab1.typeparam.typeclass.Branch$ Branch();
+    descriptor: ()Llab1/typeparam/typeclass/Branch$;
+    Code:
+         0: getstatic     #25                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #27                 // Method lab1/app/Policy$.Branch:()Llab1/typeparam/typeclass/Branch$;
+         6: areturn
+
+  public static lab1.typeparam.typeclass.Codec$ Codec();
+    descriptor: ()Llab1/typeparam/typeclass/Codec$;
+    Code:
+         0: getstatic     #25                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #31                 // Method lab1/app/Policy$.Codec:()Llab1/typeparam/typeclass/Codec$;
+         6: areturn
+
+  public static lab1.typeparam.typeclass.Keyed$ Keyed();
+    descriptor: ()Llab1/typeparam/typeclass/Keyed$;
+    Code:
+         0: getstatic     #25                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #35                 // Method lab1/app/Policy$.Keyed:()Llab1/typeparam/typeclass/Keyed$;
+         6: areturn
+
+  public static lab1.typeparam.typeclass.Parser$ Parser();
+    descriptor: ()Llab1/typeparam/typeclass/Parser$;
+    Code:
+         0: getstatic     #25                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #39                 // Method lab1/app/Policy$.Parser:()Llab1/typeparam/typeclass/Parser$;
+         6: areturn
+
+  public static lab1.typeparam.typeclass.Rebuild$ Rebuild();
+    descriptor: ()Llab1/typeparam/typeclass/Rebuild$;
+    Code:
+         0: getstatic     #25                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #43                 // Method lab1/app/Policy$.Rebuild:()Llab1/typeparam/typeclass/Rebuild$;
+         6: areturn
+
+  public static lab1.typeparam.data.Result$ Result();
+    descriptor: ()Llab1/typeparam/data/Result$;
+    Code:
+         0: getstatic     #25                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #47                 // Method lab1/app/Policy$.Result:()Llab1/typeparam/data/Result$;
+         6: areturn
+
+  public static lab1.typeparam.typeclass.Semigroup$ Semigroup();
+    descriptor: ()Llab1/typeparam/typeclass/Semigroup$;
+    Code:
+         0: getstatic     #25                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #51                 // Method lab1/app/Policy$.Semigroup:()Llab1/typeparam/typeclass/Semigroup$;
+         6: areturn
+
+  public static scala.collection.immutable.List<lab1.typeparam.typeclass.Codec<?>> fields();
+    descriptor: ()Lscala/collection/immutable/List;
+    Code:
+         0: getstatic     #25                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #56                 // Method lab1/app/Policy$.fields:()Lscala/collection/immutable/List;
+         6: areturn
+
+  public static <A> A merge(A, A, lab1.typeparam.typeclass.Semigroup<A>);
+    descriptor: (Ljava/lang/Object;Ljava/lang/Object;Llab1/typeparam/typeclass/Semigroup;)Ljava/lang/Object;
+    Code:
+         0: getstatic     #25                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #61                 // Method lab1/app/Policy$.merge:(Ljava/lang/Object;Ljava/lang/Object;Llab1/typeparam/typeclass/Semigroup;)Ljava/lang/Object;
+         9: areturn
+
+  public static lab1.typeparam.typeclass.Semigroup<lab1.app.Total> totals();
+    descriptor: ()Llab1/typeparam/typeclass/Semigroup;
+    Code:
+         0: getstatic     #25                 // Field lab1/app/Policy$.MODULE$:Llab1/app/Policy$;
+         3: invokevirtual #66                 // Method lab1/app/Policy$.totals:()Llab1/typeparam/typeclass/Semigroup;
+         6: areturn
+}
+Compiled from "Checkout.scala"
+public final class lab1.app.Total$ implements scala.deriving.Mirror$Product {
+  public static final lab1.app.Total$ MODULE$;
+    descriptor: Llab1/app/Total$;
+
+  private lab1.app.Total$();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #19                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+         0: new           #2                  // class lab1/app/Total$
+         3: dup
+         4: invokespecial #22                 // Method "<init>":()V
+         7: putstatic     #24                 // Field MODULE$:Llab1/app/Total$;
+        10: return
+
+  private java.lang.Object writeReplace();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: new           #28                 // class scala/runtime/ModuleSerializationProxy
+         3: dup
+         4: ldc           #2                  // class lab1/app/Total$
+         6: invokespecial #31                 // Method scala/runtime/ModuleSerializationProxy."<init>":(Ljava/lang/Class;)V
+         9: areturn
+
+  public lab1.app.Total apply(int, long);
+    descriptor: (IJ)Llab1/app/Total;
+    Code:
+         0: new           #37                 // class lab1/app/Total
+         3: dup
+         4: iload_1
+         5: lload_2
+         6: invokespecial #40                 // Method lab1/app/Total."<init>":(IJ)V
+         9: areturn
+
+  public lab1.app.Total unapply(lab1.app.Total);
+    descriptor: (Llab1/app/Total;)Llab1/app/Total;
+    Code:
+         0: aload_1
+         1: areturn
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #50                 // String Total
+         2: areturn
+
+  public lab1.app.Total fromProduct(scala.Product);
+    descriptor: (Lscala/Product;)Llab1/app/Total;
+    Code:
+         0: aload_1
+         1: iconst_0
+         2: invokeinterface #59,  2           // InterfaceMethod scala/Product.productElement:(I)Ljava/lang/Object;
+         7: invokestatic  #65                 // Method scala/runtime/BoxesRunTime.unboxToInt:(Ljava/lang/Object;)I
+        10: istore_2
+        11: aload_1
+        12: iconst_1
+        13: invokeinterface #59,  2           // InterfaceMethod scala/Product.productElement:(I)Ljava/lang/Object;
+        18: invokestatic  #69                 // Method scala/runtime/BoxesRunTime.unboxToLong:(Ljava/lang/Object;)J
+        21: lstore_3
+        22: new           #37                 // class lab1/app/Total
+        25: dup
+        26: iload_2
+        27: lload_3
+        28: invokespecial #40                 // Method lab1/app/Total."<init>":(IJ)V
+        31: areturn
+
+  public java.lang.Object fromProduct(scala.Product);
+    descriptor: (Lscala/Product;)Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #74                 // Method fromProduct:(Lscala/Product;)Llab1/app/Total;
+         5: areturn
+}
+Compiled from "Checkout.scala"
+public final class lab1.app.Total implements scala.Product, java.io.Serializable {
+  private final int units;
+    descriptor: I
+
+  private final long cents;
+    descriptor: J
+
+  public lab1.app.Total(int, long);
+    descriptor: (IJ)V
+    Code:
+         0: aload_0
+         1: iload_1
+         2: putfield      #18                 // Field units:I
+         5: aload_0
+         6: lload_2
+         7: putfield      #20                 // Field cents:J
+        10: aload_0
+        11: invokespecial #23                 // Method java/lang/Object."<init>":()V
+        14: return
+
+  public scala.collection.Iterator<java.lang.Object> productIterator();
+    descriptor: ()Lscala/collection/Iterator;
+    Code:
+         0: aload_0
+         1: invokestatic  #32                 // InterfaceMethod scala/Product.productIterator$:(Lscala/Product;)Lscala/collection/Iterator;
+         4: areturn
+
+  public scala.collection.Iterator<java.lang.String> productElementNames();
+    descriptor: ()Lscala/collection/Iterator;
+    Code:
+         0: aload_0
+         1: invokestatic  #37                 // InterfaceMethod scala/Product.productElementNames$:(Lscala/Product;)Lscala/collection/Iterator;
+         4: areturn
+
+  public int hashCode();
+    descriptor: ()I
+    Code:
+         0: ldc           #40                 // int -889275714
+         2: istore_1
+         3: iload_1
+         4: ldc           #41                 // int 80997156
+         6: invokestatic  #47                 // Method scala/runtime/Statics.mix:(II)I
+         9: istore_1
+        10: iload_1
+        11: aload_0
+        12: invokevirtual #49                 // Method units:()I
+        15: invokestatic  #47                 // Method scala/runtime/Statics.mix:(II)I
+        18: istore_1
+        19: iload_1
+        20: aload_0
+        21: invokevirtual #52                 // Method cents:()J
+        24: invokestatic  #56                 // Method scala/runtime/Statics.longHash:(J)I
+        27: invokestatic  #47                 // Method scala/runtime/Statics.mix:(II)I
+        30: istore_1
+        31: iload_1
+        32: iconst_2
+        33: invokestatic  #59                 // Method scala/runtime/Statics.finalizeHash:(II)I
+        36: ireturn
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: if_acmpeq     62
+         5: aload_1
+         6: astore_2
+         7: aload_2
+         8: instanceof    #2                  // class lab1/app/Total
+        11: ifeq          55
+        14: aload_2
+        15: checkcast     #2                  // class lab1/app/Total
+        18: astore_3
+        19: aload_3
+        20: astore        4
+        22: aload_0
+        23: invokevirtual #49                 // Method units:()I
+        26: aload         4
+        28: invokevirtual #49                 // Method units:()I
+        31: if_icmpne     51
+        34: aload_0
+        35: invokevirtual #52                 // Method cents:()J
+        38: aload         4
+        40: invokevirtual #52                 // Method cents:()J
+        43: lcmp
+        44: ifne          51
+        47: iconst_1
+        48: goto          52
+        51: iconst_0
+        52: goto          59
+        55: iconst_0
+        56: goto          59
+        59: ifeq          66
+        62: iconst_1
+        63: goto          67
+        66: iconst_0
+        67: ireturn
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: getstatic     #71                 // Field scala/runtime/ScalaRunTime$.MODULE$:Lscala/runtime/ScalaRunTime$;
+         3: aload_0
+         4: invokevirtual #75                 // Method scala/runtime/ScalaRunTime$._toString:(Lscala/Product;)Ljava/lang/String;
+         7: areturn
+
+  public boolean canEqual(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+         0: aload_1
+         1: instanceof    #2                  // class lab1/app/Total
+         4: ireturn
+
+  public int productArity();
+    descriptor: ()I
+    Code:
+         0: iconst_2
+         1: ireturn
+
+  public java.lang.String productPrefix();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: ldc           #81                 // String Total
+         2: areturn
+
+  public java.lang.Object productElement(int);
+    descriptor: (I)Ljava/lang/Object;
+    Code:
+         0: iload_1
+         1: istore_2
+         2: iconst_0
+         3: iload_2
+         4: if_icmpne     15
+         7: aload_0
+         8: invokevirtual #87                 // Method _1:()I
+        11: invokestatic  #93                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+        14: areturn
+        15: iconst_1
+        16: iload_2
+        17: if_icmpne     28
+        20: aload_0
+        21: invokevirtual #96                 // Method _2:()J
+        24: invokestatic  #100                // Method scala/runtime/BoxesRunTime.boxToLong:(J)Ljava/lang/Long;
+        27: areturn
+        28: new           #102                // class java/lang/IndexOutOfBoundsException
+        31: dup
+        32: iload_1
+        33: invokespecial #105                // Method java/lang/IndexOutOfBoundsException."<init>":(I)V
+        36: athrow
+
+  public java.lang.String productElementName(int);
+    descriptor: (I)Ljava/lang/String;
+    Code:
+         0: iload_1
+         1: istore_2
+         2: iconst_0
+         3: iload_2
+         4: if_icmpne     10
+         7: ldc           #108                // String units
+         9: areturn
+        10: iconst_1
+        11: iload_2
+        12: if_icmpne     18
+        15: ldc           #109                // String cents
+        17: areturn
+        18: new           #102                // class java/lang/IndexOutOfBoundsException
+        21: dup
+        22: iload_1
+        23: invokespecial #105                // Method java/lang/IndexOutOfBoundsException."<init>":(I)V
+        26: athrow
+
+  public int units();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: getfield      #18                 // Field units:I
+         4: ireturn
+
+  public long cents();
+    descriptor: ()J
+    Code:
+         0: aload_0
+         1: getfield      #20                 // Field cents:J
+         4: lreturn
+
+  public lab1.app.Total $plus(lab1.app.Total);
+    descriptor: (Llab1/app/Total;)Llab1/app/Total;
+    Code:
+         0: getstatic     #117                // Field lab1/app/Total$.MODULE$:Llab1/app/Total$;
+         3: aload_0
+         4: invokevirtual #49                 // Method units:()I
+         7: aload_1
+         8: invokevirtual #49                 // Method units:()I
+        11: iadd
+        12: aload_0
+        13: invokevirtual #52                 // Method cents:()J
+        16: aload_1
+        17: invokevirtual #52                 // Method cents:()J
+        20: ladd
+        21: invokevirtual #121                // Method lab1/app/Total$.apply:(IJ)Llab1/app/Total;
+        24: areturn
+
+  public lab1.app.Total copy(int, long);
+    descriptor: (IJ)Llab1/app/Total;
+    Code:
+         0: new           #2                  // class lab1/app/Total
+         3: dup
+         4: iload_1
+         5: lload_2
+         6: invokespecial #124                // Method "<init>":(IJ)V
+         9: areturn
+
+  public int copy$default$1();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: invokevirtual #49                 // Method units:()I
+         4: ireturn
+
+  public long copy$default$2();
+    descriptor: ()J
+    Code:
+         0: aload_0
+         1: invokevirtual #52                 // Method cents:()J
+         4: lreturn
+
+  public int _1();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: invokevirtual #49                 // Method units:()I
+         4: ireturn
+
+  public long _2();
+    descriptor: ()J
+    Code:
+         0: aload_0
+         1: invokevirtual #52                 // Method cents:()J
+         4: lreturn
+
+  public static lab1.app.Total apply(int, long);
+    descriptor: (IJ)Llab1/app/Total;
+    Code:
+         0: getstatic     #117                // Field lab1/app/Total$.MODULE$:Llab1/app/Total$;
+         3: iload_0
+         4: lload_1
+         5: invokevirtual #121                // Method lab1/app/Total$.apply:(IJ)Llab1/app/Total;
+         8: areturn
+
+  public static lab1.app.Total fromProduct(scala.Product);
+    descriptor: (Lscala/Product;)Llab1/app/Total;
+    Code:
+         0: getstatic     #117                // Field lab1/app/Total$.MODULE$:Llab1/app/Total$;
+         3: aload_0
+         4: invokevirtual #130                // Method lab1/app/Total$.fromProduct:(Lscala/Product;)Llab1/app/Total;
+         7: areturn
+
+  public static lab1.app.Total unapply(lab1.app.Total);
+    descriptor: (Llab1/app/Total;)Llab1/app/Total;
+    Code:
+         0: getstatic     #117                // Field lab1/app/Total$.MODULE$:Llab1/app/Total$;
+         3: aload_0
+         4: invokevirtual #133                // Method lab1/app/Total$.unapply:(Llab1/app/Total;)Llab1/app/Total;
+         7: areturn
+}

@@ -1,0 +1,8 @@
+-- [E007] Type Mismatch Error: test/negative/trackedparam/WidenedCodec.scala:7:54 
+7 |val count: Either[String, Int] = Codec.decode(widened)("007")
+  |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |       Found:    Either[lab1.probe.widened.Error, lab1.probe.widened.Self]
+  |       Required: Either[String, Int]
+  |
+  | longer explanation available when compiling with `-explain`
+1 error found

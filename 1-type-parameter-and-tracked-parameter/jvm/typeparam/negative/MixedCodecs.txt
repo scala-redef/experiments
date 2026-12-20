@@ -1,0 +1,8 @@
+-- [E007] Type Mismatch Error: test/negative/typeparam/MixedCodecs.scala:7:38 --
+7 |  left.parse(s).map(a => right.render(a))
+  |                                      ^
+  |                                      Found:    (a : A)
+  |                                      Required: B
+  |
+  | longer explanation available when compiling with `-explain`
+1 error found

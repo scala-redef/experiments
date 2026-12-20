@@ -1,0 +1,174 @@
+Compiled from "Dispatch.scala"
+public final class lab1.probe.Dispatch$ {
+  public static final lab1.probe.Dispatch$ MODULE$;
+
+  private lab1.probe.Dispatch$();
+    Code:
+         0: aload_0
+         1: invokespecial #32                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static {};
+    Code:
+         0: new           #2                  // class lab1/probe/Dispatch$
+         3: dup
+         4: invokespecial #35                 // Method "<init>":()V
+         7: putstatic     #37                 // Field MODULE$:Llab1/probe/Dispatch$;
+        10: return
+
+  private java.lang.Object writeReplace();
+    Code:
+         0: new           #41                 // class scala/runtime/ModuleSerializationProxy
+         3: dup
+         4: ldc           #2                  // class lab1/probe/Dispatch$
+         6: invokespecial #44                 // Method scala/runtime/ModuleSerializationProxy."<init>":(Ljava/lang/Class;)V
+         9: areturn
+
+  public lab1.typeparam.typeclass.Semigroup<scala.collection.immutable.Vector<java.lang.String>> widened();
+    Code:
+         0: getstatic     #50                 // Field lab1/probe/Dispatch$concrete$.MODULE$:Llab1/probe/Dispatch$concrete$;
+         3: areturn
+
+  public lab1.typeparam.data.Result<java.lang.String, scala.collection.immutable.Vector<java.lang.String>> named(lab1.typeparam.data.Result<java.lang.String, scala.collection.immutable.Vector<java.lang.String>>, lab1.typeparam.data.Result<java.lang.String, scala.collection.immutable.Vector<java.lang.String>>);
+    Code:
+         0: aload_1
+         1: astore_3
+         2: aload_3
+         3: astore        4
+         5: aload         4
+         7: instanceof    #25                 // class lab1/typeparam/data/Result$Ok
+        10: ifeq          90
+        13: aload         4
+        15: checkcast     #25                 // class lab1/typeparam/data/Result$Ok
+        18: astore        5
+        20: aload         5
+        22: astore        6
+        24: aload_2
+        25: astore        7
+        27: aload         7
+        29: instanceof    #25                 // class lab1/typeparam/data/Result$Ok
+        32: ifeq          83
+        35: aload         7
+        37: checkcast     #25                 // class lab1/typeparam/data/Result$Ok
+        40: astore        8
+        42: aload         8
+        44: astore        9
+        46: new           #25                 // class lab1/typeparam/data/Result$Ok
+        49: dup
+        50: aload         6
+        52: invokevirtual #58                 // Method lab1/typeparam/data/Result$Ok.value:()Ljava/lang/Object;
+        55: checkcast     #60                 // class java/lang/String
+        58: astore        10
+        60: aload         9
+        62: invokevirtual #58                 // Method lab1/typeparam/data/Result$Ok.value:()Ljava/lang/Object;
+        65: checkcast     #60                 // class java/lang/String
+        68: astore        11
+        70: aload         10
+        72: aload         11
+        74: invokedynamic #72,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        79: invokespecial #75                 // Method lab1/typeparam/data/Result$Ok."<init>":(Ljava/lang/Object;)V
+        82: areturn
+        83: aload         7
+        85: astore        12
+        87: aload         12
+        89: areturn
+        90: aload         4
+        92: astore        13
+        94: aload_2
+        95: astore        14
+        97: aload         14
+        99: instanceof    #20                 // class lab1/typeparam/data/Result$Err
+       102: ifeq          149
+       105: aload         14
+       107: checkcast     #20                 // class lab1/typeparam/data/Result$Err
+       110: astore        15
+       112: aload         15
+       114: astore        16
+       116: new           #20                 // class lab1/typeparam/data/Result$Err
+       119: dup
+       120: getstatic     #50                 // Field lab1/probe/Dispatch$concrete$.MODULE$:Llab1/probe/Dispatch$concrete$;
+       123: aload         13
+       125: checkcast     #20                 // class lab1/typeparam/data/Result$Err
+       128: invokevirtual #78                 // Method lab1/typeparam/data/Result$Err.err:()Ljava/lang/Object;
+       131: checkcast     #80                 // class scala/collection/immutable/Vector
+       134: aload         16
+       136: invokevirtual #78                 // Method lab1/typeparam/data/Result$Err.err:()Ljava/lang/Object;
+       139: checkcast     #80                 // class scala/collection/immutable/Vector
+       142: invokevirtual #84                 // Method lab1/probe/Dispatch$concrete$.combine:(Lscala/collection/immutable/Vector;Lscala/collection/immutable/Vector;)Lscala/collection/immutable/Vector;
+       145: invokespecial #85                 // Method lab1/typeparam/data/Result$Err."<init>":(Ljava/lang/Object;)V
+       148: areturn
+       149: aload         13
+       151: areturn
+
+  public lab1.typeparam.data.Result<java.lang.String, scala.collection.immutable.Vector<java.lang.String>> abstracted(lab1.typeparam.data.Result<java.lang.String, scala.collection.immutable.Vector<java.lang.String>>, lab1.typeparam.data.Result<java.lang.String, scala.collection.immutable.Vector<java.lang.String>>);
+    Code:
+         0: aload_1
+         1: astore_3
+         2: aload_0
+         3: invokevirtual #96                 // Method widened:()Llab1/typeparam/typeclass/Semigroup;
+         6: astore        4
+         8: aload_3
+         9: astore        5
+        11: aload         5
+        13: instanceof    #25                 // class lab1/typeparam/data/Result$Ok
+        16: ifeq          96
+        19: aload         5
+        21: checkcast     #25                 // class lab1/typeparam/data/Result$Ok
+        24: astore        6
+        26: aload         6
+        28: astore        7
+        30: aload_2
+        31: astore        8
+        33: aload         8
+        35: instanceof    #25                 // class lab1/typeparam/data/Result$Ok
+        38: ifeq          89
+        41: aload         8
+        43: checkcast     #25                 // class lab1/typeparam/data/Result$Ok
+        46: astore        9
+        48: aload         9
+        50: astore        10
+        52: new           #25                 // class lab1/typeparam/data/Result$Ok
+        55: dup
+        56: aload         7
+        58: invokevirtual #58                 // Method lab1/typeparam/data/Result$Ok.value:()Ljava/lang/Object;
+        61: checkcast     #60                 // class java/lang/String
+        64: astore        11
+        66: aload         10
+        68: invokevirtual #58                 // Method lab1/typeparam/data/Result$Ok.value:()Ljava/lang/Object;
+        71: checkcast     #60                 // class java/lang/String
+        74: astore        12
+        76: aload         11
+        78: aload         12
+        80: invokedynamic #72,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        85: invokespecial #75                 // Method lab1/typeparam/data/Result$Ok."<init>":(Ljava/lang/Object;)V
+        88: areturn
+        89: aload         8
+        91: astore        13
+        93: aload         13
+        95: areturn
+        96: aload         5
+        98: astore        14
+       100: aload_2
+       101: astore        15
+       103: aload         15
+       105: instanceof    #20                 // class lab1/typeparam/data/Result$Err
+       108: ifeq          150
+       111: aload         15
+       113: checkcast     #20                 // class lab1/typeparam/data/Result$Err
+       116: astore        16
+       118: aload         16
+       120: astore        17
+       122: new           #20                 // class lab1/typeparam/data/Result$Err
+       125: dup
+       126: aload         4
+       128: aload         14
+       130: checkcast     #20                 // class lab1/typeparam/data/Result$Err
+       133: invokevirtual #78                 // Method lab1/typeparam/data/Result$Err.err:()Ljava/lang/Object;
+       136: aload         17
+       138: invokevirtual #78                 // Method lab1/typeparam/data/Result$Err.err:()Ljava/lang/Object;
+       141: invokeinterface #101,  3          // InterfaceMethod lab1/typeparam/typeclass/Semigroup.combine:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       146: invokespecial #85                 // Method lab1/typeparam/data/Result$Err."<init>":(Ljava/lang/Object;)V
+       149: areturn
+       150: aload         14
+       152: areturn
+}

@@ -1,4 +1,4 @@
-package redef.experimental.typeclass
+package lab1.trackedparam.typeclass
 
 import scala.collection.immutable.Seq
 

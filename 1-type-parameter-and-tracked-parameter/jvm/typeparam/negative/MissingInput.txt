@@ -1,0 +1,8 @@
+-- [E007] Type Mismatch Error: test/negative/MissingInput.scala:6:70 -----------
+6 |def unproved[A: Parser, B: Parser](b: B)(input: A.Input) = B.parse(b, input)
+  |                                                                      ^^^^^
+  |                                      Found:    (input : evidence$1.Input)
+  |                                      Required: evidence$2.Input
+  |
+  | longer explanation available when compiling with `-explain`
+1 error found

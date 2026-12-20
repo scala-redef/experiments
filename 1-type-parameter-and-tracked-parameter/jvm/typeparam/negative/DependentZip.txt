@@ -1,0 +1,32 @@
+-- [E172] Type Error: test/negative/typeparam/DependentZip.scala:15:85 ---------
+15 |  val nested: Option[((Int, Int), Int)] = Parser.run(Both(Both(field, field), field))("7")
+   |                                                                                     ^
+   |No given instance of type lab1.typeparam.typeclass.Parser[
+   |  lab1.probe.DependentZip.Both[
+   |    lab1.probe.DependentZip.Both[
+   |      lab1.typeparam.typeclass.Parser.Field[String, Int],
+   |      lab1.typeparam.typeclass.Parser.Field[String, Int]],
+   |    lab1.typeparam.typeclass.Parser.Field[String, Int]]
+   |] was found for a context parameter of method run in object Parser.
+   |I found:
+   |
+   |    lab1.probe.DependentZip.bothParser[
+   |      lab1.probe.DependentZip.Both[
+   |        lab1.typeparam.typeclass.Parser.Field[String, Int],
+   |        lab1.typeparam.typeclass.Parser.Field[String, Int]],
+   |      lab1.typeparam.typeclass.Parser.Field[String, Int]](
+   |      lab1.probe.DependentZip.bothParser[
+   |        lab1.typeparam.typeclass.Parser.Field[String, Int],
+   |        lab1.typeparam.typeclass.Parser.Field[String, Int]](
+   |        lab1.typeparam.typeclass.Parser.fieldParser[String, Int],
+   |        lab1.typeparam.typeclass.Parser.fieldParser[String, Int]),
+   |      lab1.typeparam.typeclass.Parser.fieldParser[I, O])
+   |
+   |But given instance fieldParser in object Parser does not match type lab1.typeparam.typeclass.Parser[
+   |  lab1.typeparam.typeclass.Parser.Field[String, Int]]{type Input = ?1.Input}
+   |
+   |where:    ?1 is an unknown value of type lab1.probe.DependentZip.bothParser[
+   |  lab1.typeparam.typeclass.Parser.Field[String, Int],
+   |  lab1.typeparam.typeclass.Parser.Field[String, Int]]
+   |.
+1 error found

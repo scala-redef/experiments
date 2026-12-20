@@ -1,0 +1,2453 @@
+[[syntax trees at end of                   erasure]] // app/src/Catalog.scala
+package lab1.app {
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final lazy module val Catalog: lab1.app.Catalog = new lab1.app.Catalog()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final module class Catalog() extends Object() {
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(classOf[lab1.app.Catalog])
+    final case class Product(sku: String, cents: Int) extends Object(),
+      Product, java.io.Serializable {
+      override def hashCode(): Int =
+        {
+          var acc: Int = -889275714
+          acc = scala.runtime.Statics.mix(acc, 1355179215)
+          acc =
+            scala.runtime.Statics.mix(acc,
+              scala.runtime.Statics.anyHash(Product.this.sku()))
+          acc = scala.runtime.Statics.mix(acc, Product.this.cents())
+          scala.runtime.Statics.finalizeHash(acc, 2)
+        }
+      override def equals(x$0: Object): Boolean =
+        (this eq x$0:Object) ||
+          (matchResult1[Boolean]:
+            {
+              case val x1: Object = x$0
+              if x1.isInstanceOf[lab1.app.Catalog.Product] then
+                {
+                  case val x2: lab1.app.Catalog.Product =
+                    x1.asInstanceOf[lab1.app.Catalog.Product]
+                  case val x$0: lab1.app.Catalog.Product = x2
+                  return[matchResult1]
+                    this.cents() == x$0.cents() && this.sku() == x$0.sku()
+                }
+               else ()
+              return[matchResult1] false
+            }
+          )
+      override def toString(): String =
+        scala.runtime.ScalaRunTime._toString(this)
+      override def canEqual(that: Object): Boolean =
+        that.isInstanceOf[lab1.app.Catalog.Product]
+      override def productArity(): Int = 2
+      override def productPrefix(): String = "Product"
+      override def productElement(n: Int): Object =
+        matchResult2[Object]:
+          {
+            case val x3: Int = n
+            if 0 == x3 then return[matchResult2] this._1() else ()
+            if 1 == x3 then return[matchResult2] Int.box(this._2()) else ()
+            throw new IndexOutOfBoundsException(n)
+          }
+      override def productElementName(n: Int): String =
+        matchResult3[String]:
+          {
+            case val x4: Int = n
+            if 0 == x4 then return[matchResult3] "sku" else ()
+            if 1 == x4 then return[matchResult3] "cents" else ()
+            throw new IndexOutOfBoundsException(n)
+          }
+      def sku(): String
+      def cents(): Int
+      def copy(sku: String, cents: Int): lab1.app.Catalog.Product =
+        new lab1.app.Catalog.Product(sku, cents)
+      def copy$default$1(): String = Product.this.sku()
+      def copy$default$2(): Int = Product.this.cents()
+      def _1(): String = this.sku()
+      def _2(): Int = this.cents()
+    }
+    final lazy module val Product: lab1.app.Catalog.Product =
+      new lab1.app.Catalog.Product()
+    final module class Product() extends Object(), scala.deriving.Mirror.Product
+       {
+      private def writeReplace(): Object =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.app.Catalog.Product])
+      def apply(sku: String, cents: Int): lab1.app.Catalog.Product =
+        new lab1.app.Catalog.Product(sku, cents)
+      def unapply(x$1: lab1.app.Catalog.Product): lab1.app.Catalog.Product = x$1
+      override def toString(): String = "Product"
+      def fromProduct(x$0: Product): lab1.app.Catalog.Product =
+        {
+          val sku$1: String = x$0.productElement(0).asInstanceOf[String]
+          val cents$1: Int = Int.unbox(x$0.productElement(1):Object)
+          new lab1.app.Catalog.Product(sku$1, cents$1)
+        }
+      def fromProduct(p: Product): Object = this.fromProduct(p)
+    }
+    final case class Request(sku: String, units: Int) extends Object(),
+      Product, java.io.Serializable {
+      override def hashCode(): Int =
+        {
+          var acc: Int = -889275714
+          acc = scala.runtime.Statics.mix(acc, -1534621073)
+          acc =
+            scala.runtime.Statics.mix(acc,
+              scala.runtime.Statics.anyHash(Request.this.sku()))
+          acc = scala.runtime.Statics.mix(acc, Request.this.units())
+          scala.runtime.Statics.finalizeHash(acc, 2)
+        }
+      override def equals(x$0: Object): Boolean =
+        (this eq x$0:Object) ||
+          (matchResult4[Boolean]:
+            {
+              case val x5: Object = x$0
+              if x5.isInstanceOf[lab1.app.Catalog.Request] then
+                {
+                  case val x6: lab1.app.Catalog.Request =
+                    x5.asInstanceOf[lab1.app.Catalog.Request]
+                  case val x$0: lab1.app.Catalog.Request = x6
+                  return[matchResult4]
+                    this.units() == x$0.units() && this.sku() == x$0.sku()
+                }
+               else ()
+              return[matchResult4] false
+            }
+          )
+      override def toString(): String =
+        scala.runtime.ScalaRunTime._toString(this)
+      override def canEqual(that: Object): Boolean =
+        that.isInstanceOf[lab1.app.Catalog.Request]
+      override def productArity(): Int = 2
+      override def productPrefix(): String = "Request"
+      override def productElement(n: Int): Object =
+        matchResult5[Object]:
+          {
+            case val x7: Int = n
+            if 0 == x7 then return[matchResult5] this._1() else ()
+            if 1 == x7 then return[matchResult5] Int.box(this._2()) else ()
+            throw new IndexOutOfBoundsException(n)
+          }
+      override def productElementName(n: Int): String =
+        matchResult6[String]:
+          {
+            case val x8: Int = n
+            if 0 == x8 then return[matchResult6] "sku" else ()
+            if 1 == x8 then return[matchResult6] "units" else ()
+            throw new IndexOutOfBoundsException(n)
+          }
+      def sku(): String
+      def units(): Int
+      def copy(sku: String, units: Int): lab1.app.Catalog.Request =
+        new lab1.app.Catalog.Request(sku, units)
+      def copy$default$1(): String = Request.this.sku()
+      def copy$default$2(): Int = Request.this.units()
+      def _1(): String = this.sku()
+      def _2(): Int = this.units()
+    }
+    final lazy module val Request: lab1.app.Catalog.Request =
+      new lab1.app.Catalog.Request()
+    final module class Request() extends Object(), scala.deriving.Mirror.Product
+       {
+      private def writeReplace(): Object =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.app.Catalog.Request])
+      def apply(sku: String, units: Int): lab1.app.Catalog.Request =
+        new lab1.app.Catalog.Request(sku, units)
+      def unapply(x$1: lab1.app.Catalog.Request): lab1.app.Catalog.Request = x$1
+      override def toString(): String = "Request"
+      def fromProduct(x$0: Product): lab1.app.Catalog.Request =
+        {
+          val sku$2: String = x$0.productElement(0).asInstanceOf[String]
+          val units$1: Int = Int.unbox(x$0.productElement(1):Object)
+          new lab1.app.Catalog.Request(sku$2, units$1)
+        }
+      def fromProduct(p: Product): Object = this.fromProduct(p)
+    }
+    final case class Row(sku: String, units: String, express: String) extends
+      Object(), Product, java.io.Serializable {
+      override def hashCode(): Int =
+        scala.util.hashing.MurmurHash3.productHash(this, -245068840, true)
+      override def equals(x$0: Object): Boolean =
+        (this eq x$0:Object) ||
+          (matchResult7[Boolean]:
+            {
+              case val x9: Object = x$0
+              if x9.isInstanceOf[lab1.app.Catalog.Row] then
+                {
+                  case val x10: lab1.app.Catalog.Row =
+                    x9.asInstanceOf[lab1.app.Catalog.Row]
+                  case val x$0: lab1.app.Catalog.Row = x10
+                  return[matchResult7]
+                    this.sku() == x$0.sku() && this.units() == x$0.units() &&
+                      this.express() == x$0.express()
+                }
+               else ()
+              return[matchResult7] false
+            }
+          )
+      override def toString(): String =
+        scala.runtime.ScalaRunTime._toString(this)
+      override def canEqual(that: Object): Boolean =
+        that.isInstanceOf[lab1.app.Catalog.Row]
+      override def productArity(): Int = 3
+      override def productPrefix(): String = "Row"
+      override def productElement(n: Int): Object =
+        matchResult8[String]:
+          {
+            case val x11: Int = n
+            x11 match
+              {
+                case 0 => return[matchResult8] this._1()
+                case 1 => return[matchResult8] this._2()
+                case 2 => return[matchResult8] this._3()
+                case _ => throw new IndexOutOfBoundsException(n)
+              }
+          }
+      override def productElementName(n: Int): String =
+        matchResult9[String]:
+          {
+            case val x12: Int = n
+            x12 match
+              {
+                case 0 => return[matchResult9] "sku"
+                case 1 => return[matchResult9] "units"
+                case 2 => return[matchResult9] "express"
+                case _ => throw new IndexOutOfBoundsException(n)
+              }
+          }
+      def sku(): String
+      def units(): String
+      def express(): String
+      def copy(sku: String, units: String, express: String):
+        lab1.app.Catalog.Row = new lab1.app.Catalog.Row(sku, units, express)
+      def copy$default$1(): String = Row.this.sku()
+      def copy$default$2(): String = Row.this.units()
+      def copy$default$3(): String = Row.this.express()
+      def _1(): String = this.sku()
+      def _2(): String = this.units()
+      def _3(): String = this.express()
+    }
+    final lazy module val Row: lab1.app.Catalog.Row = new lab1.app.Catalog.Row()
+    final module class Row() extends Object(), scala.deriving.Mirror.Product {
+      private def writeReplace(): Object =
+        new scala.runtime.ModuleSerializationProxy(classOf[lab1.app.Catalog.Row]
+          )
+      def apply(sku: String, units: String, express: String):
+        lab1.app.Catalog.Row = new lab1.app.Catalog.Row(sku, units, express)
+      def unapply(x$1: lab1.app.Catalog.Row): lab1.app.Catalog.Row = x$1
+      override def toString(): String = "Row"
+      def fromProduct(x$0: Product): lab1.app.Catalog.Row =
+        {
+          val sku$3: String = x$0.productElement(0).asInstanceOf[String]
+          val units$2: String = x$0.productElement(1).asInstanceOf[String]
+          val express$1: String = x$0.productElement(2).asInstanceOf[String]
+          new lab1.app.Catalog.Row(sku$3, units$2, express$1)
+        }
+      def fromProduct(p: Product): Object = this.fromProduct(p)
+    }
+    private val sku: lab1.typeparam.typeclass.Parser.Field =
+      lab1.app.Policy.Parser().Field.apply((r: lab1.app.Catalog.Row) =>
+        Option.when(
+          scala.collection.StringOps.nonEmpty$extension(augmentString(r.sku())):
+            Boolean,
+        () => r.sku())
+      )
+    private val units: lab1.typeparam.typeclass.Parser.Field =
+      lab1.app.Policy.Parser().Field.apply((_$1: lab1.app.Catalog.Row) =>
+        scala.collection.StringOps.toIntOption$extension(
+          augmentString(_$1.units())):Option.filter((_$2: Int) => _$2 > 0)
+      )
+    private val express: lab1.typeparam.typeclass.Parser.Field =
+      lab1.app.Policy.Parser().Field.apply((_$3: lab1.app.Catalog.Row) =>
+        scala.collection.StringOps.toBooleanOption$extension(
+          augmentString(_$3.express())):Option
+      )
+    private val order: lab1.typeparam.typeclass.Parser.Zip =
+      lab1.app.Policy.Parser().Zip.apply(
+        lab1.app.Policy.Parser().Zip.apply(lab1.app.Catalog.sku,
+          lab1.app.Catalog.units),
+      lab1.app.Catalog.express)
+    def parse(row: lab1.app.Catalog.Row): Option =
+      lab1.app.Policy.Parser().run(lab1.app.Catalog.order,
+        lab1.typeparam.typeclass.Parser.zipParser(
+          lab1.typeparam.typeclass.Parser.zipParser(
+            lab1.typeparam.typeclass.Parser.fieldParser(),
+            lab1.typeparam.typeclass.Parser.fieldParser()),
+          lab1.typeparam.typeclass.Parser.fieldParser()),
+      row)
+    def index(rows: scala.collection.immutable.Vector):
+      lab1.typeparam.typeclass.Keyed.Index =
+      new lab1.typeparam.typeclass.Keyed.Index(lab1.app.Policy.products, rows)
+    private val prices: lab1.typeparam.typeclass.Keyed.Index =
+      lab1.app.Catalog.index(
+        Vector().apply(
+          scala.runtime.ScalaRunTime.wrapRefArray(
+            [lab1.app.Catalog.Product.apply("tea", 125),
+              lab1.app.Catalog.Product.apply("milk", 200) :
+              lab1.app.Catalog.Product]
+          )
+        ).asInstanceOf[scala.collection.immutable.Vector]
+      )
+    def price(sku: String): Option = lab1.app.Catalog.prices.get(sku)
+    def quote(request: lab1.app.Catalog.Request): Option =
+      lab1.app.Catalog.prices.join(request, lab1.app.Policy.requests).map((
+        _$4: lab1.app.Catalog.Product) => _$4.cents().toLong() * request.units()
+        )
+  }
+}
+
+[[syntax trees at end of                   erasure]] // app/src/Checkout.scala
+package lab1.app {
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final case class Total(units: Int, cents: Long) extends Object(),
+    Product, java.io.Serializable {
+    override def hashCode(): Int =
+      {
+        var acc: Int = -889275714
+        acc = scala.runtime.Statics.mix(acc, 80997156)
+        acc = scala.runtime.Statics.mix(acc, Total.this.units())
+        acc =
+          scala.runtime.Statics.mix(acc,
+            scala.runtime.Statics.longHash(Total.this.cents()))
+        scala.runtime.Statics.finalizeHash(acc, 2)
+      }
+    override def equals(x$0: Object): Boolean =
+      (this eq x$0:Object) ||
+        (matchResult1[Boolean]:
+          {
+            case val x1: Object = x$0
+            if x1.isInstanceOf[lab1.app.Total] then
+              {
+                case val x2: lab1.app.Total = x1.asInstanceOf[lab1.app.Total]
+                case val x$0: lab1.app.Total = x2
+                return[matchResult1]
+                  this.units() == x$0.units() && this.cents() == x$0.cents()
+              }
+             else ()
+            return[matchResult1] false
+          }
+        )
+    override def toString(): String = scala.runtime.ScalaRunTime._toString(this)
+    override def canEqual(that: Object): Boolean =
+      that.isInstanceOf[lab1.app.Total]
+    override def productArity(): Int = 2
+    override def productPrefix(): String = "Total"
+    override def productElement(n: Int): Object =
+      matchResult2[Object]:
+        {
+          case val x3: Int = n
+          if 0 == x3 then return[matchResult2] Int.box(this._1()) else ()
+          if 1 == x3 then return[matchResult2] Long.box(this._2()) else ()
+          throw new IndexOutOfBoundsException(n)
+        }
+    override def productElementName(n: Int): String =
+      matchResult3[String]:
+        {
+          case val x4: Int = n
+          if 0 == x4 then return[matchResult3] "units" else ()
+          if 1 == x4 then return[matchResult3] "cents" else ()
+          throw new IndexOutOfBoundsException(n)
+        }
+    def units(): Int
+    def cents(): Long
+    def +(other: lab1.app.Total): lab1.app.Total =
+      lab1.app.Total.apply(Total.this.units() + other.units(),
+        Total.this.cents() + other.cents())
+    def copy(units: Int, cents: Long): lab1.app.Total =
+      new lab1.app.Total(units, cents)
+    def copy$default$1(): Int = Total.this.units()
+    def copy$default$2(): Long = Total.this.cents()
+    def _1(): Int = this.units()
+    def _2(): Long = this.cents()
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    lazy module val Total: lab1.app.Total = new lab1.app.Total()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    module class Total() extends Object(), scala.deriving.Mirror.Product {
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(classOf[lab1.app.Total])
+    def apply(units: Int, cents: Long): lab1.app.Total =
+      new lab1.app.Total(units, cents)
+    def unapply(x$1: lab1.app.Total): lab1.app.Total = x$1
+    override def toString(): String = "Total"
+    def fromProduct(x$0: Product): lab1.app.Total =
+      {
+        val units$1: Int = Int.unbox(x$0.productElement(0):Object)
+        val cents$1: Long = Long.unbox(x$0.productElement(1):Object)
+        new lab1.app.Total(units$1, cents$1)
+      }
+    def fromProduct(p: Product): Object = this.fromProduct(p)
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final lazy module val Checkout: lab1.app.Checkout =
+    new lab1.app.Checkout()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final module class Checkout() extends Object() {
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(classOf[lab1.app.Checkout])
+    def positive(field: String, n: Int): lab1.typeparam.data.Result =
+      {
+        val test$proxy1: Boolean = n > 0
+        (if test$proxy1 then new lab1.typeparam.data.Result.Ok(Int.box(n)) else
+          new lab1.typeparam.data.Result.Err(
+            Vector().apply(
+              scala.runtime.ScalaRunTime.wrapRefArray([field : String]))
+          )
+        ):lab1.typeparam.data.Result
+      }
+    def line(units: Int, price: Int): lab1.typeparam.data.Result =
+      {
+        val Result_this: lab1.typeparam.data.Result =
+          lab1.app.Checkout.positive("units", units)
+        val other$proxy1: lab1.typeparam.data.Result =
+          lab1.app.Checkout.positive("price", price)
+        val F$proxy1: lab1.typeparam.typeclass.Semigroup =
+          lab1.typeparam.typeclass.Semigroup.vectorSemigroup()
+        (matchResult6[lab1.typeparam.data.Result]:
+          {
+            case val x9: lab1.typeparam.data.Result = Result_this
+            if x9.isInstanceOf[lab1.typeparam.data.Result.Ok] then
+              {
+                case val x10: lab1.typeparam.data.Result.Ok =
+                  x9.asInstanceOf[lab1.typeparam.data.Result.Ok]
+                case val o1: lab1.typeparam.data.Result.Ok = x10
+                return[matchResult6]
+                  matchResult4[lab1.typeparam.data.Result]:
+                    {
+                      case val x5: lab1.typeparam.data.Result = other$proxy1
+                      if x5.isInstanceOf[lab1.typeparam.data.Result.Ok] then
+                        {
+                          case val x6: lab1.typeparam.data.Result.Ok =
+                            x5.asInstanceOf[lab1.typeparam.data.Result.Ok]
+                          case val o2: lab1.typeparam.data.Result.Ok = x6
+                          return[matchResult4]
+                            new lab1.typeparam.data.Result.Ok(
+                              {
+                                val n: Int = Int.unbox(o1.value())
+                                val p: Int = Int.unbox(o2.value())
+                                lab1.app.Total.apply(n, n.toLong() * p)
+                              }
+                            )
+                        }
+                       else ()
+                      case val e2: lab1.typeparam.data.Result = x5
+                      return[matchResult4] e2:lab1.typeparam.data.Result
+                    }
+              }
+             else ()
+            case val e1: lab1.typeparam.data.Result = x9
+            return[matchResult6]
+              matchResult5[lab1.typeparam.data.Result]:
+                {
+                  case val x7: lab1.typeparam.data.Result = other$proxy1
+                  if x7.isInstanceOf[lab1.typeparam.data.Result.Err] then
+                    {
+                      case val x8: lab1.typeparam.data.Result.Err =
+                        x7.asInstanceOf[lab1.typeparam.data.Result.Err]
+                      case val e2: lab1.typeparam.data.Result.Err = x8
+                      return[matchResult5]
+                        new lab1.typeparam.data.Result.Err(
+                          F$proxy1.combine(
+                            e1.asInstanceOf[lab1.typeparam.data.Result.Err].err(
+                              ),
+                          e2.err())
+                        )
+                    }
+                   else ()
+                  return[matchResult5] e1:lab1.typeparam.data.Result
+                }
+          }
+        ):lab1.typeparam.data.Result
+      }
+    def validate(units: Int, price: Int, stock: Int): lab1.typeparam.data.Result
+       =
+      {
+        val $proxy13: lab1.typeparam.data.Result.accumulate =
+          lab1.app.Policy.Result().accumulate:
+            lab1.typeparam.data.Result.accumulate
+        val accumulate$_this: lab1.typeparam.data.Result.accumulate = $proxy13
+        val E$proxy1: lab1.typeparam.typeclass.Semigroup =
+          lab1.typeparam.typeclass.Semigroup.vectorSemigroup()
+        (boundary1[lab1.typeparam.data.Result]:
+          {
+            val acc: lab1.typeparam.data.Result.accumulate.Accumulator =
+              new lab1.typeparam.data.Result.accumulate.Accumulator(E$proxy1)
+            val result: lab1.app.Total =
+              {
+                val n: Object =
+                  {
+                    val Accumulator_this:
+                      lab1.typeparam.data.Result.accumulate.Accumulator = acc
+                    val $proxy1: lab1.typeparam.data.Result.accumulate =
+                      lab1.app.Policy.Result().accumulate:
+                        lab1.typeparam.data.Result.accumulate
+                    val accumulate$_this: lab1.typeparam.data.Result.accumulate
+                       = $proxy1
+                    (matchResult7[Object]:
+                      {
+                        case val x11: lab1.typeparam.data.Result =
+                          lab1.app.Checkout.positive("units", units)
+                        if x11.isInstanceOf[lab1.typeparam.data.Result.Ok] then
+                          {
+                            case val x13: lab1.typeparam.data.Result.Ok =
+                              x11.asInstanceOf[lab1.typeparam.data.Result.Ok]
+                            case val o: lab1.typeparam.data.Result.Ok = x13
+                            return[matchResult7]
+                              {
+                                val $proxy2:
+                                  lab1.typeparam.data.Result.accumulate =
+                                  accumulate$_this:
+                                    lab1.typeparam.data.Result.accumulate
+                                val accumulate$_this:
+                                  lab1.typeparam.data.Result.accumulate =
+                                  lab1.typeparam.data.Result.accumulate
+                                o.value():Object
+                              }
+                          }
+                         else ()
+                        if x11.isInstanceOf[lab1.typeparam.data.Result.Err] then
+
+                          {
+                            case val x12: lab1.typeparam.data.Result.Err =
+                              x11.asInstanceOf[lab1.typeparam.data.Result.Err]
+                            case val e: lab1.typeparam.data.Result.Err = x12
+                            return[matchResult7]
+                              {
+                                Accumulator_this.recordExisting(e)
+                                accumulate$_this.Acc.none()
+                              }
+                          }
+                         else ()
+                        throw new MatchError(x11)
+                      }
+                    ):Object
+                  }:Object
+                val p: Object =
+                  {
+                    val Accumulator_this:
+                      lab1.typeparam.data.Result.accumulate.Accumulator = acc
+                    val $proxy3: lab1.typeparam.data.Result.accumulate =
+                      lab1.app.Policy.Result().accumulate:
+                        lab1.typeparam.data.Result.accumulate
+                    val accumulate$_this: lab1.typeparam.data.Result.accumulate
+                       = $proxy3
+                    (matchResult8[Object]:
+                      {
+                        case val x14: lab1.typeparam.data.Result =
+                          lab1.app.Checkout.positive("price", price)
+                        if x14.isInstanceOf[lab1.typeparam.data.Result.Ok] then
+                          {
+                            case val x16: lab1.typeparam.data.Result.Ok =
+                              x14.asInstanceOf[lab1.typeparam.data.Result.Ok]
+                            case val o: lab1.typeparam.data.Result.Ok = x16
+                            return[matchResult8]
+                              {
+                                val $proxy4:
+                                  lab1.typeparam.data.Result.accumulate =
+                                  accumulate$_this:
+                                    lab1.typeparam.data.Result.accumulate
+                                val accumulate$_this:
+                                  lab1.typeparam.data.Result.accumulate =
+                                  lab1.typeparam.data.Result.accumulate
+                                o.value():Object
+                              }
+                          }
+                         else ()
+                        if x14.isInstanceOf[lab1.typeparam.data.Result.Err] then
+
+                          {
+                            case val x15: lab1.typeparam.data.Result.Err =
+                              x14.asInstanceOf[lab1.typeparam.data.Result.Err]
+                            case val e: lab1.typeparam.data.Result.Err = x15
+                            return[matchResult8]
+                              {
+                                Accumulator_this.recordExisting(e)
+                                accumulate$_this.Acc.none()
+                              }
+                          }
+                         else ()
+                        throw new MatchError(x14)
+                      }
+                    ):Object
+                  }:Object
+                val available: Object =
+                  {
+                    val Accumulator_this:
+                      lab1.typeparam.data.Result.accumulate.Accumulator = acc
+                    val $proxy5: lab1.typeparam.data.Result.accumulate =
+                      lab1.app.Policy.Result().accumulate:
+                        lab1.typeparam.data.Result.accumulate
+                    val accumulate$_this: lab1.typeparam.data.Result.accumulate
+                       = $proxy5
+                    (matchResult9[Object]:
+                      {
+                        case val x17: lab1.typeparam.data.Result =
+                          lab1.app.Checkout.positive("stock", stock)
+                        if x17.isInstanceOf[lab1.typeparam.data.Result.Ok] then
+                          {
+                            case val x19: lab1.typeparam.data.Result.Ok =
+                              x17.asInstanceOf[lab1.typeparam.data.Result.Ok]
+                            case val o: lab1.typeparam.data.Result.Ok = x19
+                            return[matchResult9]
+                              {
+                                val $proxy6:
+                                  lab1.typeparam.data.Result.accumulate =
+                                  accumulate$_this:
+                                    lab1.typeparam.data.Result.accumulate
+                                val accumulate$_this:
+                                  lab1.typeparam.data.Result.accumulate =
+                                  lab1.typeparam.data.Result.accumulate
+                                o.value():Object
+                              }
+                          }
+                         else ()
+                        if x17.isInstanceOf[lab1.typeparam.data.Result.Err] then
+
+                          {
+                            case val x18: lab1.typeparam.data.Result.Err =
+                              x17.asInstanceOf[lab1.typeparam.data.Result.Err]
+                            case val e: lab1.typeparam.data.Result.Err = x18
+                            return[matchResult9]
+                              {
+                                Accumulator_this.recordExisting(e)
+                                accumulate$_this.Acc.none()
+                              }
+                          }
+                         else ()
+                        throw new MatchError(x17)
+                      }
+                    ):Object
+                  }:Object
+                {
+                  val $proxy9: lab1.typeparam.data.Result.accumulate =
+                    lab1.app.Policy.Result().accumulate:
+                      lab1.typeparam.data.Result.accumulate
+                  val test$proxy2: Boolean =
+                    {
+                      val $proxy7: lab1.typeparam.data.Result.accumulate =
+                        lab1.app.Policy.Result().accumulate:
+                          lab1.typeparam.data.Result.accumulate
+                      val self$proxy1: Object = n:Object
+                      {
+                        (if
+                          acc:lab1.typeparam.data.Result.accumulate.Accumulator.
+                            hasErrors()
+                         then
+                          return[boundary1]
+                            acc:
+                              lab1.typeparam.data.Result.accumulate.Accumulator.
+                              buildErr()
+                         else ())
+                        Int.unbox(self$proxy1:Object)
+                      }:Int
+                    } <=
+                      {
+                        val $proxy8: lab1.typeparam.data.Result.accumulate =
+                          lab1.app.Policy.Result().accumulate:
+                            lab1.typeparam.data.Result.accumulate
+                        val self$proxy2: Object = available:Object
+                        {
+                          (if
+                            acc:
+                              lab1.typeparam.data.Result.accumulate.Accumulator.
+                              hasErrors()
+                           then
+                            return[boundary1]
+                              acc:
+                                lab1.typeparam.data.Result.accumulate.
+                                  Accumulator
+                              .buildErr()
+                           else ())
+                          Int.unbox(self$proxy2:Object)
+                        }:Int
+                      }
+                  val acc$proxy3:
+                    lab1.typeparam.data.Result.accumulate.Accumulator =
+                    acc:lab1.typeparam.data.Result.accumulate.Accumulator
+                  {
+                    val Accumulator_this:
+                      lab1.typeparam.data.Result.accumulate.Accumulator =
+                      acc$proxy3
+                    if test$proxy2.unary_!() then
+                      Accumulator_this.record(
+                        Vector().apply(
+                          scala.runtime.ScalaRunTime.wrapRefArray(
+                            ["insufficient stock" : String])
+                        )
+                      )
+                     else ()
+                  }
+                }
+                lab1.app.Total.apply(
+                  {
+                    val $proxy10: lab1.typeparam.data.Result.accumulate =
+                      lab1.app.Policy.Result().accumulate:
+                        lab1.typeparam.data.Result.accumulate
+                    val self$proxy3: Object = n:Object
+                    {
+                      (if
+                        acc:lab1.typeparam.data.Result.accumulate.Accumulator.
+                          hasErrors()
+                       then
+                        return[boundary1]
+                          acc:lab1.typeparam.data.Result.accumulate.Accumulator.
+                            buildErr()
+                       else ())
+                      Int.unbox(self$proxy3:Object)
+                    }:Int
+                  },
+                  {
+                    val $proxy11: lab1.typeparam.data.Result.accumulate =
+                      lab1.app.Policy.Result().accumulate:
+                        lab1.typeparam.data.Result.accumulate
+                    val self$proxy4: Object = n:Object
+                    {
+                      (if
+                        acc:lab1.typeparam.data.Result.accumulate.Accumulator.
+                          hasErrors()
+                       then
+                        return[boundary1]
+                          acc:lab1.typeparam.data.Result.accumulate.Accumulator.
+                            buildErr()
+                       else ())
+                      Int.unbox(self$proxy4:Object)
+                    }:Int
+                  }.toLong() *
+                    {
+                      val $proxy12: lab1.typeparam.data.Result.accumulate =
+                        lab1.app.Policy.Result().accumulate:
+                          lab1.typeparam.data.Result.accumulate
+                      val self$proxy5: Object = p:Object
+                      {
+                        (if
+                          acc:lab1.typeparam.data.Result.accumulate.Accumulator.
+                            hasErrors()
+                         then
+                          return[boundary1]
+                            acc:
+                              lab1.typeparam.data.Result.accumulate.Accumulator.
+                              buildErr()
+                         else ())
+                        Int.unbox(self$proxy5:Object)
+                      }:Int
+                    }
+                )
+              }
+            if acc.hasErrors() then acc.buildErr() else
+              lab1.typeparam.data.Result.Ok.apply(result):
+                lab1.typeparam.data.Result
+          }
+        ):lab1.typeparam.data.Result:lab1.typeparam.data.Result
+      }
+    def batch(quantities: scala.collection.immutable.List):
+      lab1.typeparam.data.Result =
+      lab1.app.Policy.Result().traverse(quantities,
+        {
+          def $anonfun(_$1: Int): lab1.typeparam.data.Result =
+            lab1.app.Checkout.line(_$1, 125)
+          (_$1: Object) => $anonfun(Int.unbox(_$1))
+        },
+      lab1.typeparam.data.Result.TraverseBuilder.listBuilder(),
+        lab1.typeparam.typeclass.Semigroup.vectorSemigroup())
+    def subtotal(lines: scala.collection.immutable.List): Option =
+      lab1.app.Policy.Semigroup().apply(lab1.app.Policy.totals()).
+        combineAllOption(lines)
+    def main(args: String[]): Unit =
+      {
+        val n: Int =
+          Int.unbox(
+            {
+              val ev$1: ErasedValueType(scala.collection.ArrayOps, Object) =
+                refArrayOps(args)
+              scala.collection.ArrayOps.headOption$extension(ev$1)
+            }:Option.fold(() => 2, (_$2: String) =>
+              scala.collection.StringOps.toInt$extension(augmentString(_$2)):Int
+              )
+          )
+        val order: lab1.typeparam.data.Result =
+          {
+            val Result_this: lab1.typeparam.data.Result =
+              lab1.app.Checkout.batch(
+                List().apply(
+                  scala.runtime.ScalaRunTime.wrapIntArray([n,3,4 : Int])).
+                  asInstanceOf[scala.collection.immutable.List]
+              )
+            (matchResult10[lab1.typeparam.data.Result]:
+              {
+                case val x20: lab1.typeparam.data.Result = Result_this
+                if x20.isInstanceOf[lab1.typeparam.data.Result.Ok] then
+                  {
+                    case val x21: lab1.typeparam.data.Result.Ok =
+                      x20.asInstanceOf[lab1.typeparam.data.Result.Ok]
+                    case val o: lab1.typeparam.data.Result.Ok = x21
+                    return[matchResult10]
+                      new lab1.typeparam.data.Result.Ok(
+                        {
+                          val lines: scala.collection.immutable.List =
+                            o.value().asInstanceOf[
+                              scala.collection.immutable.List]
+                          lab1.app.Checkout.subtotal(lines)
+                        }
+                      )
+                  }
+                 else ()
+                case val e: lab1.typeparam.data.Result = x20
+                return[matchResult10] e:lab1.typeparam.data.Result
+              }
+            ):lab1.typeparam.data.Result
+          }
+        val merged: lab1.app.Total =
+          lab1.app.Policy.merge(lab1.app.Total.apply(n, 100L),
+            lab1.app.Total.apply(3, 200L), lab1.app.Policy.totals()).
+            asInstanceOf[lab1.app.Total]
+        println(
+          Tuple5.apply(order, merged, lab1.app.Checkout.validate(n, 125, 8),
+            lab1.app.Checkout.validate(0, 0, 0),
+            lab1.app.Checkout.batch(
+              List().apply(scala.runtime.ScalaRunTime.wrapIntArray([0,-1 : Int])
+                ).asInstanceOf[scala.collection.immutable.List]
+            )
+          )
+        )
+        println(
+          Tuple7.apply(
+            lab1.app.OrderImport.combinedUnits(
+              lab1.app.Policy.Result().Ok.apply(Int.box(n)):
+                lab1.typeparam.data.Result,
+              lab1.app.Policy.Result().Ok.apply(Int.box(5)):
+                lab1.typeparam.data.Result
+            ),
+            lab1.app.OrderImport.combinedUnits(
+              lab1.app.Policy.Result().Err.apply("first"):
+                lab1.typeparam.data.Result,
+              lab1.app.Policy.Result().Err.apply("second"):
+                lab1.typeparam.data.Result
+            ),
+          lab1.app.OrderImport.skuCodes("Az"),
+            lab1.app.OrderImport.minimumOrder(
+              Vector().apply(
+                scala.runtime.ScalaRunTime.wrapIntArray([n,5 : Int])).
+                asInstanceOf[scala.collection.immutable.Vector],
+            3),
+          lab1.app.OrderImport.quantity("007"),
+            lab1.app.OrderImport.normalize("007", "TRUE"),
+            lab1.app.OrderImport.normalize("x", "bad"))
+        )
+        println(
+          Tuple5.apply(
+            lab1.app.Catalog.parse(
+              lab1.app.Catalog.Row.apply("tea", Int.box(n).toString(), "true"))
+              ,
+            lab1.app.Catalog.parse(
+              lab1.app.Catalog.Row.apply("tea", "0", "false")),
+            lab1.app.Catalog.price("milk"),
+            lab1.app.Catalog.quote(lab1.app.Catalog.Request.apply("tea", n)),
+            lab1.app.Catalog.quote(lab1.app.Catalog.Request.apply("missing", n))
+            )
+        )
+      }
+  }
+}
+
+[[syntax trees at end of                   erasure]] // app/src/OrderImport.scala
+package lab1.app {
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final lazy module val OrderImport: lab1.app.OrderImport =
+    new lab1.app.OrderImport()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final module class OrderImport() extends Object() {
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(classOf[lab1.app.OrderImport])
+    def combinedUnits(a: lab1.typeparam.data.Result,
+      b: lab1.typeparam.data.Result): Object =
+      {
+        val local: scala.util.boundary.Label = new scala.util.boundary.Label()
+        (try
+          Int.box(
+            Int.unbox(
+              lab1.app.Policy.Branch().read(a,
+                lab1.typeparam.typeclass.Branch.result(), local)
+            ) +
+              Int.unbox(
+                lab1.app.Policy.Branch().read(b,
+                  lab1.typeparam.typeclass.Branch.result(), local)
+              )
+          )
+         catch
+          {
+            case ex @ _:scala.util.boundary.Break =>
+              (if ex.isSameLabelAs(local) then ex.value() else throw ex):Object
+          }
+        )
+      }:Object
+    def skuCodes(s: String): scala.collection.immutable.Vector =
+      lab1.app.Policy.Rebuild().map(s, lab1.typeparam.typeclass.Rebuild.text,
+        {
+          def $anonfun(_$1: Char): Int = _$1.toInt()
+          (_$1: Object) => $anonfun(Char.unbox(_$1))
+        }
+      ).asInstanceOf[scala.collection.immutable.Vector]
+    def minimumOrder(units: scala.collection.immutable.Vector, minimum: Int):
+      scala.collection.immutable.Vector =
+      lab1.app.Policy.Rebuild().atLeast(units,
+        lab1.typeparam.typeclass.Rebuild.vector(), Int.box(minimum),
+        scala.math.Ordering.Int).asInstanceOf[scala.collection.immutable.Vector]
+    def quantity(s: String): scala.util.Either =
+      lab1.app.Policy.Codec().decode(lab1.app.Policy.Count, s)
+    def normalize(count: String, express: String):
+      scala.collection.immutable.List =
+      lab1.app.Policy.fields().zip(
+        List().apply(
+          scala.runtime.ScalaRunTime.wrapRefArray([count,express : String])).
+          asInstanceOf[scala.collection.IterableOnce]
+      ).asInstanceOf[scala.collection.immutable.List].map((x$1: Tuple2) =>
+        {
+          val c: lab1.typeparam.typeclass.Codec =
+            x$1._1().asInstanceOf[lab1.typeparam.typeclass.Codec]
+          val s: String = x$1._2().asInstanceOf[String]
+          lab1.app.Policy.Codec().normalize(c, s):scala.util.Either
+        }
+      )
+  }
+}
+
+[[syntax trees at end of                   erasure]] // app/typeparam/Policy.scala
+package lab1.app {
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final lazy module val Policy: lab1.app.Policy = new lab1.app.Policy()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final module class Policy() extends Object() {
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(classOf[lab1.app.Policy])
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Result(): lab1.typeparam.data.Result = lab1.typeparam.data.Result
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Branch(): lab1.typeparam.typeclass.Branch =
+      lab1.typeparam.typeclass.Branch
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Codec(): lab1.typeparam.typeclass.Codec =
+      lab1.typeparam.typeclass.Codec
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Keyed(): lab1.typeparam.typeclass.Keyed =
+      lab1.typeparam.typeclass.Keyed
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Parser(): lab1.typeparam.typeclass.Parser =
+      lab1.typeparam.typeclass.Parser
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Rebuild(): lab1.typeparam.typeclass.Rebuild =
+      lab1.typeparam.typeclass.Rebuild
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Semigroup(): lab1.typeparam.typeclass.Semigroup =
+      lab1.typeparam.typeclass.Semigroup
+    final lazy module given val products: lab1.app.Policy.products =
+      new lab1.app.Policy.products()
+    final module class products() extends Object(), lab1.typeparam.typeclass.
+      Keyed {
+      private def writeReplace(): Object =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.app.Policy.products])
+      def key(p: lab1.app.Catalog.Product): String = p.sku()
+      def key(value: Object): Object =
+        this.key(value.asInstanceOf[lab1.app.Catalog.Product])
+    }
+    final lazy module given val requests: lab1.app.Policy.requests =
+      new lab1.app.Policy.requests()
+    final module class requests() extends Object(), lab1.typeparam.typeclass.
+      Keyed {
+      private def writeReplace(): Object =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.app.Policy.requests])
+      def key(r: lab1.app.Catalog.Request): String = r.sku()
+      def key(value: Object): Object =
+        this.key(value.asInstanceOf[lab1.app.Catalog.Request])
+    }
+    final lazy module val Count: lab1.app.Policy.Count =
+      new lab1.app.Policy.Count()
+    final module class Count() extends Object(), lab1.typeparam.typeclass.Codec
+       {
+      private def writeReplace(): Object =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.app.Policy.Count])
+      def parse(s: String): scala.util.Either =
+        scala.collection.StringOps.toIntOption$extension(augmentString(s)):
+          Option.toRight(() => "invalid count")
+      def render(a: Int): String = Int.box(a).toString()
+      def render(a: Object): String = this.render(Int.unbox(a))
+    }
+    final lazy module val Flag: lab1.app.Policy.Flag =
+      new lab1.app.Policy.Flag()
+    final module class Flag() extends Object(), lab1.typeparam.typeclass.Codec {
+      private def writeReplace(): Object =
+        new scala.runtime.ModuleSerializationProxy(classOf[lab1.app.Policy.Flag]
+          )
+      def parse(s: String): scala.util.Either =
+        scala.collection.StringOps.toBooleanOption$extension(augmentString(s)):
+          Option.toRight(() => s.length())
+      def render(a: Boolean): String = Boolean.box(a).toString()
+      def render(a: Object): String = this.render(Boolean.unbox(a))
+    }
+    def fields(): scala.collection.immutable.List =
+      List().apply(
+        scala.runtime.ScalaRunTime.wrapRefArray(
+          [lab1.app.Policy.Count,lab1.app.Policy.Flag :
+            lab1.typeparam.typeclass.Codec]
+        )
+      ).asInstanceOf[scala.collection.immutable.List]
+    final lazy given def totals(): lab1.typeparam.typeclass.Semigroup =
+      lab1.app.Policy.Semigroup().instance((_$1: lab1.app.Total,
+        _$2: lab1.app.Total) => _$1 + _$2)
+    def merge(a: Object, b: Object, sg: lab1.typeparam.typeclass.Semigroup):
+      Object = sg.combine(a, b)
+  }
+}
+
+[[syntax trees at end of                  genBCode]] // app/src/Catalog.scala
+package lab1.app {
+  final case class Catalog$Row extends Object, Product, java.io.Serializable {
+    def <init>(sku: String, units: String, express: String): Unit =
+      {
+        this.sku = sku
+        this.units = units
+        this.express = express
+        super()
+        ()
+      }
+    def productIterator(): scala.collection.Iterator =
+      super[Product].productIterator()
+    def productElementNames(): scala.collection.Iterator =
+      super[Product].productElementNames()
+    override def hashCode(): Int =
+      scala.util.hashing.MurmurHash3.productHash(this, -245068840, true)
+    override def equals(x$0: Object): Boolean =
+      (this eq x$0:Object) ||
+        (matchResult7[Boolean]:
+          {
+            case val x9: Object = x$0
+            if x9.isInstanceOf[lab1.app.Catalog.Catalog$Row] then
+              {
+                case val x10: lab1.app.Catalog.Catalog$Row =
+                  x9.asInstanceOf[lab1.app.Catalog.Catalog$Row]
+                case val x$0: lab1.app.Catalog.Catalog$Row = x10
+                return[matchResult7]
+                  this.sku() == x$0.sku() && this.units() == x$0.units() &&
+                    this.express() == x$0.express()
+              }
+             else ()
+            return[matchResult7] false
+          }
+        )
+    override def toString(): String = scala.runtime.ScalaRunTime._toString(this)
+    override def canEqual(that: Object): Boolean =
+      that.isInstanceOf[lab1.app.Catalog.Catalog$Row]
+    override def productArity(): Int = 3
+    override def productPrefix(): String = "Row"
+    override def productElement(n: Int): Object =
+      matchResult8[String]:
+        {
+          case val x11: Int = n
+          x11 match
+            {
+              case 0 => return[matchResult8] this._1()
+              case 1 => return[matchResult8] this._2()
+              case 2 => return[matchResult8] this._3()
+              case _ => throw new IndexOutOfBoundsException(n)
+            }
+        }
+    override def productElementName(n: Int): String =
+      matchResult9[String]:
+        {
+          case val x12: Int = n
+          x12 match
+            {
+              case 0 => return[matchResult9] "sku"
+              case 1 => return[matchResult9] "units"
+              case 2 => return[matchResult9] "express"
+              case _ => throw new IndexOutOfBoundsException(n)
+            }
+        }
+    private val sku: String
+    def sku(): String = this.sku
+    private val units: String
+    def units(): String = this.units
+    private val express: String
+    def express(): String = this.express
+    def copy(sku: String, units: String, express: String):
+      lab1.app.Catalog.Catalog$Row =
+      new lab1.app.Catalog.Catalog$Row(sku, units, express)
+    def copy$default$1(): String = Catalog$Row.this.sku()
+    def copy$default$2(): String = Catalog$Row.this.units()
+    def copy$default$3(): String = Catalog$Row.this.express()
+    def _1(): String = this.sku()
+    def _2(): String = this.units()
+    def _3(): String = this.express()
+  }
+  final module class Catalog$Row extends Object, scala.deriving.Mirror.
+    Mirror$Product {
+    def <init>(): Unit =
+      {
+        super()
+        ()
+      }
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.app.Catalog.Catalog$Row])
+    def apply(sku: String, units: String, express: String):
+      lab1.app.Catalog.Catalog$Row =
+      new lab1.app.Catalog.Catalog$Row(sku, units, express)
+    def unapply(x$1: lab1.app.Catalog.Catalog$Row): lab1.app.Catalog.Catalog$Row
+       = x$1
+    override def toString(): String = "Row"
+    def fromProduct(x$0: Product): lab1.app.Catalog.Catalog$Row =
+      {
+        val sku$3: String = x$0.productElement(0).asInstanceOf[String]
+        val units$2: String = x$0.productElement(1).asInstanceOf[String]
+        val express$1: String = x$0.productElement(2).asInstanceOf[String]
+        new lab1.app.Catalog.Catalog$Row(sku$3, units$2, express$1)
+      }
+    def fromProduct(p: Product): Object = this.fromProduct(p)
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final module class Catalog extends Object {
+    def <init>(): Unit =
+      {
+        super()
+        val sku: lab1.typeparam.typeclass.Parser.Parser$Field =
+          {
+            lab1.app.Policy.Parser()
+            lab1.typeparam.typeclass.Parser.Field
+          }.apply(
+            {
+              closure(this.$init$$$anonfun$1)
+            }
+          )
+        val units: lab1.typeparam.typeclass.Parser.Parser$Field =
+          {
+            lab1.app.Policy.Parser()
+            lab1.typeparam.typeclass.Parser.Field
+          }.apply(
+            {
+              closure(this.$init$$$anonfun$2)
+            }
+          )
+        val express: lab1.typeparam.typeclass.Parser.Parser$Field =
+          {
+            lab1.app.Policy.Parser()
+            lab1.typeparam.typeclass.Parser.Field
+          }.apply(
+            {
+              closure(this.$init$$$anonfun$3)
+            }
+          )
+        lab1.app.Catalog.order =
+          {
+            lab1.app.Policy.Parser()
+            lab1.typeparam.typeclass.Parser.Zip
+          }.apply(
+            {
+              lab1.app.Policy.Parser()
+              lab1.typeparam.typeclass.Parser.Zip
+            }.apply(sku, units),
+          express)
+        lab1.app.Catalog.prices =
+          lab1.app.Catalog.index(
+            Vector().apply(
+              scala.runtime.ScalaRunTime.wrapRefArray(
+                [lab1.app.Catalog.Product.apply("tea", 125),
+                  lab1.app.Catalog.Product.apply("milk", 200) :
+                  lab1.app.Catalog.Catalog$Product]
+              )
+            ).asInstanceOf[scala.collection.immutable.Vector]
+          )
+        ()
+      }
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(classOf[lab1.app.Catalog])
+    final lazy module <static> val Product: lab1.app.Catalog.Catalog$Product =
+      new lab1.app.Catalog.Catalog$Product()
+    final lazy module <static> val Request: lab1.app.Catalog.Catalog$Request =
+      new lab1.app.Catalog.Catalog$Request()
+    final lazy module <static> val Row: lab1.app.Catalog.Catalog$Row =
+      new lab1.app.Catalog.Catalog$Row()
+    private <static> val order: lab1.typeparam.typeclass.Parser.Parser$Zip
+    def parse(row: lab1.app.Catalog.Catalog$Row): Option =
+      lab1.app.Policy.Parser().run(lab1.app.Catalog.order,
+        lab1.typeparam.typeclass.Parser.zipParser(
+          lab1.typeparam.typeclass.Parser.zipParser(
+            lab1.typeparam.typeclass.Parser.fieldParser(),
+            lab1.typeparam.typeclass.Parser.fieldParser()),
+          lab1.typeparam.typeclass.Parser.fieldParser()),
+      row)
+    def index(rows: scala.collection.immutable.Vector):
+      lab1.typeparam.typeclass.Keyed.Keyed$Index =
+      new lab1.typeparam.typeclass.Keyed.Keyed$Index(lab1.app.Policy.products,
+        rows)
+    private <static> val prices: lab1.typeparam.typeclass.Keyed.Keyed$Index
+    def price(sku: String): Option = lab1.app.Catalog.prices.get(sku)
+    def quote(request: lab1.app.Catalog.Catalog$Request): Option =
+      lab1.app.Catalog.prices.join(request, lab1.app.Policy.requests).map(
+        {
+          closure(request | app.this.quote$$anonfun$1)
+        }
+      )
+    private final def $init$$$anonfun$1$$anonfun$1(
+      r$1: lab1.app.Catalog.Catalog$Row): String = r$1.sku()
+    private final def $init$$$anonfun$1(r: lab1.app.Catalog.Catalog$Row): Option
+       =
+      Option.when(
+        scala.collection.StringOps.nonEmpty$extension(augmentString(r.sku())):
+          Boolean,
+        {
+          closure(r | this.$init$$$anonfun$1$$anonfun$1:Function0)
+        }
+      )
+    private final def $init$$$anonfun$2$$anonfun$1(_$2: Int): Boolean = _$2 > 0
+    private final def $init$$$anonfun$2(_$1: lab1.app.Catalog.Catalog$Row):
+      Option =
+      scala.collection.StringOps.toIntOption$extension(
+        augmentString(_$1.units())):Option.filter(
+        {
+          closure(this.$init$$$anonfun$2$$anonfun$1:
+            scala.runtime.java8.JFunction1$mcZI$sp)
+        }
+      )
+    private final def $init$$$anonfun$3(_$3: lab1.app.Catalog.Catalog$Row):
+      Option =
+      scala.collection.StringOps.toBooleanOption$extension(
+        augmentString(_$3.express())):Option
+    private final <static> def quote$$anonfun$1(
+      request$1: lab1.app.Catalog.Catalog$Request,
+      _$4: lab1.app.Catalog.Catalog$Product): Long =
+      _$4.cents().toLong() * request$1.units()
+  }
+  final case class Catalog$Request extends Object, Product, java.io.Serializable
+     {
+    def <init>(sku: String, units: Int): Unit =
+      {
+        this.sku = sku
+        this.units = units
+        super()
+        ()
+      }
+    def productIterator(): scala.collection.Iterator =
+      super[Product].productIterator()
+    def productElementNames(): scala.collection.Iterator =
+      super[Product].productElementNames()
+    override def hashCode(): Int =
+      {
+        var acc: Int = -889275714
+        acc = scala.runtime.Statics.mix(acc, -1534621073)
+        acc =
+          scala.runtime.Statics.mix(acc,
+            scala.runtime.Statics.anyHash(Catalog$Request.this.sku()))
+        acc = scala.runtime.Statics.mix(acc, Catalog$Request.this.units())
+        scala.runtime.Statics.finalizeHash(acc, 2)
+      }
+    override def equals(x$0: Object): Boolean =
+      (this eq x$0:Object) ||
+        (matchResult4[Boolean]:
+          {
+            case val x5: Object = x$0
+            if x5.isInstanceOf[lab1.app.Catalog.Catalog$Request] then
+              {
+                case val x6: lab1.app.Catalog.Catalog$Request =
+                  x5.asInstanceOf[lab1.app.Catalog.Catalog$Request]
+                case val x$0: lab1.app.Catalog.Catalog$Request = x6
+                return[matchResult4]
+                  this.units() == x$0.units() && this.sku() == x$0.sku()
+              }
+             else ()
+            return[matchResult4] false
+          }
+        )
+    override def toString(): String = scala.runtime.ScalaRunTime._toString(this)
+    override def canEqual(that: Object): Boolean =
+      that.isInstanceOf[lab1.app.Catalog.Catalog$Request]
+    override def productArity(): Int = 2
+    override def productPrefix(): String = "Request"
+    override def productElement(n: Int): Object =
+      matchResult5[Object]:
+        {
+          case val x7: Int = n
+          if 0 == x7 then return[matchResult5] this._1() else ()
+          if 1 == x7 then return[matchResult5] Int.box(this._2()) else ()
+          throw new IndexOutOfBoundsException(n)
+        }
+    override def productElementName(n: Int): String =
+      matchResult6[String]:
+        {
+          case val x8: Int = n
+          if 0 == x8 then return[matchResult6] "sku" else ()
+          if 1 == x8 then return[matchResult6] "units" else ()
+          throw new IndexOutOfBoundsException(n)
+        }
+    private val sku: String
+    def sku(): String = this.sku
+    private val units: Int
+    def units(): Int = this.units
+    def copy(sku: String, units: Int): lab1.app.Catalog.Catalog$Request =
+      new lab1.app.Catalog.Catalog$Request(sku, units)
+    def copy$default$1(): String = Catalog$Request.this.sku()
+    def copy$default$2(): Int = Catalog$Request.this.units()
+    def _1(): String = this.sku()
+    def _2(): Int = this.units()
+  }
+  final module class Catalog$Request extends Object, scala.deriving.Mirror.
+    Mirror$Product {
+    def <init>(): Unit =
+      {
+        super()
+        ()
+      }
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.app.Catalog.Catalog$Request])
+    def apply(sku: String, units: Int): lab1.app.Catalog.Catalog$Request =
+      new lab1.app.Catalog.Catalog$Request(sku, units)
+    def unapply(x$1: lab1.app.Catalog.Catalog$Request):
+      lab1.app.Catalog.Catalog$Request = x$1
+    override def toString(): String = "Request"
+    def fromProduct(x$0: Product): lab1.app.Catalog.Catalog$Request =
+      {
+        val sku$2: String = x$0.productElement(0).asInstanceOf[String]
+        val units$1: Int = Int.unbox(x$0.productElement(1):Object)
+        new lab1.app.Catalog.Catalog$Request(sku$2, units$1)
+      }
+    def fromProduct(p: Product): Object = this.fromProduct(p)
+  }
+  final case class Catalog$Product extends Object, Product, java.io.Serializable
+     {
+    def <init>(sku: String, cents: Int): Unit =
+      {
+        this.sku = sku
+        this.cents = cents
+        super()
+        ()
+      }
+    def productIterator(): scala.collection.Iterator =
+      super[Product].productIterator()
+    def productElementNames(): scala.collection.Iterator =
+      super[Product].productElementNames()
+    override def hashCode(): Int =
+      {
+        var acc: Int = -889275714
+        acc = scala.runtime.Statics.mix(acc, 1355179215)
+        acc =
+          scala.runtime.Statics.mix(acc,
+            scala.runtime.Statics.anyHash(Catalog$Product.this.sku()))
+        acc = scala.runtime.Statics.mix(acc, Catalog$Product.this.cents())
+        scala.runtime.Statics.finalizeHash(acc, 2)
+      }
+    override def equals(x$0: Object): Boolean =
+      (this eq x$0:Object) ||
+        (matchResult1[Boolean]:
+          {
+            case val x1: Object = x$0
+            if x1.isInstanceOf[lab1.app.Catalog.Catalog$Product] then
+              {
+                case val x2: lab1.app.Catalog.Catalog$Product =
+                  x1.asInstanceOf[lab1.app.Catalog.Catalog$Product]
+                case val x$0: lab1.app.Catalog.Catalog$Product = x2
+                return[matchResult1]
+                  this.cents() == x$0.cents() && this.sku() == x$0.sku()
+              }
+             else ()
+            return[matchResult1] false
+          }
+        )
+    override def toString(): String = scala.runtime.ScalaRunTime._toString(this)
+    override def canEqual(that: Object): Boolean =
+      that.isInstanceOf[lab1.app.Catalog.Catalog$Product]
+    override def productArity(): Int = 2
+    override def productPrefix(): String = "Product"
+    override def productElement(n: Int): Object =
+      matchResult2[Object]:
+        {
+          case val x3: Int = n
+          if 0 == x3 then return[matchResult2] this._1() else ()
+          if 1 == x3 then return[matchResult2] Int.box(this._2()) else ()
+          throw new IndexOutOfBoundsException(n)
+        }
+    override def productElementName(n: Int): String =
+      matchResult3[String]:
+        {
+          case val x4: Int = n
+          if 0 == x4 then return[matchResult3] "sku" else ()
+          if 1 == x4 then return[matchResult3] "cents" else ()
+          throw new IndexOutOfBoundsException(n)
+        }
+    private val sku: String
+    def sku(): String = this.sku
+    private val cents: Int
+    def cents(): Int = this.cents
+    def copy(sku: String, cents: Int): lab1.app.Catalog.Catalog$Product =
+      new lab1.app.Catalog.Catalog$Product(sku, cents)
+    def copy$default$1(): String = Catalog$Product.this.sku()
+    def copy$default$2(): Int = Catalog$Product.this.cents()
+    def _1(): String = this.sku()
+    def _2(): Int = this.cents()
+  }
+  final module class Catalog$Product extends Object, scala.deriving.Mirror.
+    Mirror$Product {
+    def <init>(): Unit =
+      {
+        super()
+        ()
+      }
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.app.Catalog.Catalog$Product])
+    def apply(sku: String, cents: Int): lab1.app.Catalog.Catalog$Product =
+      new lab1.app.Catalog.Catalog$Product(sku, cents)
+    def unapply(x$1: lab1.app.Catalog.Catalog$Product):
+      lab1.app.Catalog.Catalog$Product = x$1
+    override def toString(): String = "Product"
+    def fromProduct(x$0: Product): lab1.app.Catalog.Catalog$Product =
+      {
+        val sku$1: String = x$0.productElement(0).asInstanceOf[String]
+        val cents$1: Int = Int.unbox(x$0.productElement(1):Object)
+        new lab1.app.Catalog.Catalog$Product(sku$1, cents$1)
+      }
+    def fromProduct(p: Product): Object = this.fromProduct(p)
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final lazy module val Catalog: lab1.app.Catalog = new lab1.app.Catalog()
+}
+
+[[syntax trees at end of                  genBCode]] // app/src/Checkout.scala
+package lab1.app {
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final case class Total extends Object, Product, java.io.Serializable {
+    def <init>(units: Int, cents: Long): Unit =
+      {
+        this.units = units
+        this.cents = cents
+        super()
+        ()
+      }
+    def productIterator(): scala.collection.Iterator =
+      super[Product].productIterator()
+    def productElementNames(): scala.collection.Iterator =
+      super[Product].productElementNames()
+    override def hashCode(): Int =
+      {
+        var acc: Int = -889275714
+        acc = scala.runtime.Statics.mix(acc, 80997156)
+        acc = scala.runtime.Statics.mix(acc, Total.this.units())
+        acc =
+          scala.runtime.Statics.mix(acc,
+            scala.runtime.Statics.longHash(Total.this.cents()))
+        scala.runtime.Statics.finalizeHash(acc, 2)
+      }
+    override def equals(x$0: Object): Boolean =
+      (this eq x$0:Object) ||
+        (matchResult1[Boolean]:
+          {
+            case val x1: Object = x$0
+            if x1.isInstanceOf[lab1.app.Total] then
+              {
+                case val x2: lab1.app.Total = x1.asInstanceOf[lab1.app.Total]
+                case val x$0: lab1.app.Total = x2
+                return[matchResult1]
+                  this.units() == x$0.units() && this.cents() == x$0.cents()
+              }
+             else ()
+            return[matchResult1] false
+          }
+        )
+    override def toString(): String = scala.runtime.ScalaRunTime._toString(this)
+    override def canEqual(that: Object): Boolean =
+      that.isInstanceOf[lab1.app.Total]
+    override def productArity(): Int = 2
+    override def productPrefix(): String = "Total"
+    override def productElement(n: Int): Object =
+      matchResult2[Object]:
+        {
+          case val x3: Int = n
+          if 0 == x3 then return[matchResult2] Int.box(this._1()) else ()
+          if 1 == x3 then return[matchResult2] Long.box(this._2()) else ()
+          throw new IndexOutOfBoundsException(n)
+        }
+    override def productElementName(n: Int): String =
+      matchResult3[String]:
+        {
+          case val x4: Int = n
+          if 0 == x4 then return[matchResult3] "units" else ()
+          if 1 == x4 then return[matchResult3] "cents" else ()
+          throw new IndexOutOfBoundsException(n)
+        }
+    private val units: Int
+    def units(): Int = this.units
+    private val cents: Long
+    def cents(): Long = this.cents
+    def +(other: lab1.app.Total): lab1.app.Total =
+      lab1.app.Total.apply(Total.this.units() + other.units(),
+        Total.this.cents() + other.cents())
+    def copy(units: Int, cents: Long): lab1.app.Total =
+      new lab1.app.Total(units, cents)
+    def copy$default$1(): Int = Total.this.units()
+    def copy$default$2(): Long = Total.this.cents()
+    def _1(): Int = this.units()
+    def _2(): Long = this.cents()
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    module class Total extends Object, scala.deriving.Mirror.Mirror$Product {
+    def <init>(): Unit =
+      {
+        super()
+        ()
+      }
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(classOf[lab1.app.Total])
+    def apply(units: Int, cents: Long): lab1.app.Total =
+      new lab1.app.Total(units, cents)
+    def unapply(x$1: lab1.app.Total): lab1.app.Total = x$1
+    override def toString(): String = "Total"
+    def fromProduct(x$0: Product): lab1.app.Total =
+      {
+        val units$1: Int = Int.unbox(x$0.productElement(0):Object)
+        val cents$1: Long = Long.unbox(x$0.productElement(1):Object)
+        new lab1.app.Total(units$1, cents$1)
+      }
+    def fromProduct(p: Product): Object = this.fromProduct(p)
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final module class Checkout extends Object {
+    def <init>(): Unit =
+      {
+        super()
+        ()
+      }
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(classOf[lab1.app.Checkout])
+    def positive(field: String, n: Int): lab1.typeparam.data.Result =
+      {
+        val test$proxy1: Boolean = n > 0
+        (if test$proxy1 then
+          new lab1.typeparam.data.Result.Result$Ok(Int.box(n)) else
+          new lab1.typeparam.data.Result.Result$Err(
+            Vector().apply(
+              scala.runtime.ScalaRunTime.wrapRefArray([field : String]))
+          )
+        ):lab1.typeparam.data.Result
+      }
+    def line(units: Int, price: Int): lab1.typeparam.data.Result =
+      {
+        val Result_this: lab1.typeparam.data.Result =
+          lab1.app.Checkout.positive("units", units)
+        val other$proxy1: lab1.typeparam.data.Result =
+          lab1.app.Checkout.positive("price", price)
+        val F$proxy1: lab1.typeparam.typeclass.Semigroup =
+          lab1.typeparam.typeclass.Semigroup.vectorSemigroup()
+        (matchResult6[lab1.typeparam.data.Result]:
+          {
+            case val x9: lab1.typeparam.data.Result = Result_this
+            if x9.isInstanceOf[lab1.typeparam.data.Result.Result$Ok] then
+              {
+                case val x10: lab1.typeparam.data.Result.Result$Ok =
+                  x9.asInstanceOf[lab1.typeparam.data.Result.Result$Ok]
+                case val o1: lab1.typeparam.data.Result.Result$Ok = x10
+                return[matchResult6]
+                  matchResult4[lab1.typeparam.data.Result]:
+                    {
+                      case val x5: lab1.typeparam.data.Result = other$proxy1
+                      if x5.isInstanceOf[lab1.typeparam.data.Result.Result$Ok]
+                         then
+                        {
+                          case val x6: lab1.typeparam.data.Result.Result$Ok =
+                            x5.asInstanceOf[lab1.typeparam.data.Result.Result$Ok
+                              ]
+                          case val o2: lab1.typeparam.data.Result.Result$Ok = x6
+                          return[matchResult4]
+                            new lab1.typeparam.data.Result.Result$Ok(
+                              {
+                                val n: Int = Int.unbox(o1.value())
+                                val p: Int = Int.unbox(o2.value())
+                                lab1.app.Total.apply(n, n.toLong() * p)
+                              }
+                            )
+                        }
+                       else ()
+                      case val e2: lab1.typeparam.data.Result = x5
+                      return[matchResult4] e2:lab1.typeparam.data.Result
+                    }
+              }
+             else ()
+            case val e1: lab1.typeparam.data.Result = x9
+            return[matchResult6]
+              matchResult5[lab1.typeparam.data.Result]:
+                {
+                  case val x7: lab1.typeparam.data.Result = other$proxy1
+                  if x7.isInstanceOf[lab1.typeparam.data.Result.Result$Err] then
+
+                    {
+                      case val x8: lab1.typeparam.data.Result.Result$Err =
+                        x7.asInstanceOf[lab1.typeparam.data.Result.Result$Err]
+                      case val e2: lab1.typeparam.data.Result.Result$Err = x8
+                      return[matchResult5]
+                        new lab1.typeparam.data.Result.Result$Err(
+                          F$proxy1.combine(
+                            e1.asInstanceOf[
+                              lab1.typeparam.data.Result.Result$Err].err(),
+                            e2.err())
+                        )
+                    }
+                   else ()
+                  return[matchResult5] e1:lab1.typeparam.data.Result
+                }
+          }
+        ):lab1.typeparam.data.Result
+      }
+    def validate(units: Int, price: Int, stock: Int): lab1.typeparam.data.Result
+       =
+      {
+        val $proxy13: lab1.typeparam.data.Result.Result$accumulate =
+          {
+            lab1.app.Policy.Result()
+            lab1.typeparam.data.Result.accumulate
+          }:lab1.typeparam.data.Result.Result$accumulate
+        val accumulate$_this: lab1.typeparam.data.Result.Result$accumulate =
+          $proxy13
+        val E$proxy1: lab1.typeparam.typeclass.Semigroup =
+          lab1.typeparam.typeclass.Semigroup.vectorSemigroup()
+        (boundary1[lab1.typeparam.data.Result]:
+          {
+            val acc:
+              lab1.typeparam.data.Result.accumulate.
+                Result$accumulate$Accumulator
+             =
+              new
+                lab1.typeparam.data.Result.accumulate.
+                  Result$accumulate$Accumulator
+              (E$proxy1)
+            val result: lab1.app.Total =
+              {
+                val n: Object =
+                  {
+                    val Accumulator_this:
+                      lab1.typeparam.data.Result.accumulate.
+                        Result$accumulate$Accumulator
+                     = acc
+                    val $proxy1: lab1.typeparam.data.Result.Result$accumulate =
+                      {
+                        lab1.app.Policy.Result()
+                        lab1.typeparam.data.Result.accumulate
+                      }:lab1.typeparam.data.Result.Result$accumulate
+                    val accumulate$_this:
+                      lab1.typeparam.data.Result.Result$accumulate = $proxy1
+                    (matchResult7[Object]:
+                      {
+                        case val x11: lab1.typeparam.data.Result =
+                          lab1.app.Checkout.positive("units", units)
+                        if
+                          x11.isInstanceOf[lab1.typeparam.data.Result.Result$Ok]
+                           then
+                          {
+                            case val x13: lab1.typeparam.data.Result.Result$Ok
+                               =
+                              x11.asInstanceOf[
+                                lab1.typeparam.data.Result.Result$Ok]
+                            case val o: lab1.typeparam.data.Result.Result$Ok =
+                              x13
+                            {
+                              val $proxy2:
+                                lab1.typeparam.data.Result.Result$accumulate =
+                                accumulate$_this:
+                                  lab1.typeparam.data.Result.Result$accumulate
+                              val accumulate$_this:
+                                lab1.typeparam.data.Result.Result$accumulate =
+                                lab1.typeparam.data.Result.accumulate
+                              return[matchResult7] o.value():Object
+                            }
+                          }
+                         else ()
+                        if
+                          x11.isInstanceOf[lab1.typeparam.data.Result.Result$Err
+                            ]
+                         then
+                          {
+                            case val x12: lab1.typeparam.data.Result.Result$Err
+                               =
+                              x11.asInstanceOf[
+                                lab1.typeparam.data.Result.Result$Err]
+                            case val e: lab1.typeparam.data.Result.Result$Err =
+                              x12
+                            {
+                              Accumulator_this.recordExisting(e)
+                              return[matchResult7]
+                                {
+                                  accumulate$_this
+                                  lab1.typeparam.data.Result.accumulate.Acc
+                                }.none()
+                            }
+                          }
+                         else ()
+                        throw new MatchError(x11)
+                      }
+                    ):Object
+                  }:Object
+                val p: Object =
+                  {
+                    val Accumulator_this:
+                      lab1.typeparam.data.Result.accumulate.
+                        Result$accumulate$Accumulator
+                     = acc
+                    val $proxy3: lab1.typeparam.data.Result.Result$accumulate =
+                      {
+                        lab1.app.Policy.Result()
+                        lab1.typeparam.data.Result.accumulate
+                      }:lab1.typeparam.data.Result.Result$accumulate
+                    val accumulate$_this:
+                      lab1.typeparam.data.Result.Result$accumulate = $proxy3
+                    (matchResult8[Object]:
+                      {
+                        case val x14: lab1.typeparam.data.Result =
+                          lab1.app.Checkout.positive("price", price)
+                        if
+                          x14.isInstanceOf[lab1.typeparam.data.Result.Result$Ok]
+                           then
+                          {
+                            case val x16: lab1.typeparam.data.Result.Result$Ok
+                               =
+                              x14.asInstanceOf[
+                                lab1.typeparam.data.Result.Result$Ok]
+                            case val o: lab1.typeparam.data.Result.Result$Ok =
+                              x16
+                            {
+                              val $proxy4:
+                                lab1.typeparam.data.Result.Result$accumulate =
+                                accumulate$_this:
+                                  lab1.typeparam.data.Result.Result$accumulate
+                              val accumulate$_this:
+                                lab1.typeparam.data.Result.Result$accumulate =
+                                lab1.typeparam.data.Result.accumulate
+                              return[matchResult8] o.value():Object
+                            }
+                          }
+                         else ()
+                        if
+                          x14.isInstanceOf[lab1.typeparam.data.Result.Result$Err
+                            ]
+                         then
+                          {
+                            case val x15: lab1.typeparam.data.Result.Result$Err
+                               =
+                              x14.asInstanceOf[
+                                lab1.typeparam.data.Result.Result$Err]
+                            case val e: lab1.typeparam.data.Result.Result$Err =
+                              x15
+                            {
+                              Accumulator_this.recordExisting(e)
+                              return[matchResult8]
+                                {
+                                  accumulate$_this
+                                  lab1.typeparam.data.Result.accumulate.Acc
+                                }.none()
+                            }
+                          }
+                         else ()
+                        throw new MatchError(x14)
+                      }
+                    ):Object
+                  }:Object
+                val available: Object =
+                  {
+                    val Accumulator_this:
+                      lab1.typeparam.data.Result.accumulate.
+                        Result$accumulate$Accumulator
+                     = acc
+                    val $proxy5: lab1.typeparam.data.Result.Result$accumulate =
+                      {
+                        lab1.app.Policy.Result()
+                        lab1.typeparam.data.Result.accumulate
+                      }:lab1.typeparam.data.Result.Result$accumulate
+                    val accumulate$_this:
+                      lab1.typeparam.data.Result.Result$accumulate = $proxy5
+                    (matchResult9[Object]:
+                      {
+                        case val x17: lab1.typeparam.data.Result =
+                          lab1.app.Checkout.positive("stock", stock)
+                        if
+                          x17.isInstanceOf[lab1.typeparam.data.Result.Result$Ok]
+                           then
+                          {
+                            case val x19: lab1.typeparam.data.Result.Result$Ok
+                               =
+                              x17.asInstanceOf[
+                                lab1.typeparam.data.Result.Result$Ok]
+                            case val o: lab1.typeparam.data.Result.Result$Ok =
+                              x19
+                            {
+                              val $proxy6:
+                                lab1.typeparam.data.Result.Result$accumulate =
+                                accumulate$_this:
+                                  lab1.typeparam.data.Result.Result$accumulate
+                              val accumulate$_this:
+                                lab1.typeparam.data.Result.Result$accumulate =
+                                lab1.typeparam.data.Result.accumulate
+                              return[matchResult9] o.value():Object
+                            }
+                          }
+                         else ()
+                        if
+                          x17.isInstanceOf[lab1.typeparam.data.Result.Result$Err
+                            ]
+                         then
+                          {
+                            case val x18: lab1.typeparam.data.Result.Result$Err
+                               =
+                              x17.asInstanceOf[
+                                lab1.typeparam.data.Result.Result$Err]
+                            case val e: lab1.typeparam.data.Result.Result$Err =
+                              x18
+                            {
+                              Accumulator_this.recordExisting(e)
+                              return[matchResult9]
+                                {
+                                  accumulate$_this
+                                  lab1.typeparam.data.Result.accumulate.Acc
+                                }.none()
+                            }
+                          }
+                         else ()
+                        throw new MatchError(x17)
+                      }
+                    ):Object
+                  }:Object
+                {
+                  val $proxy9: lab1.typeparam.data.Result.Result$accumulate =
+                    {
+                      lab1.app.Policy.Result()
+                      lab1.typeparam.data.Result.accumulate
+                    }:lab1.typeparam.data.Result.Result$accumulate
+                  val test$proxy2: Boolean =
+                    {
+                      val $proxy7: lab1.typeparam.data.Result.Result$accumulate
+                         =
+                        {
+                          lab1.app.Policy.Result()
+                          lab1.typeparam.data.Result.accumulate
+                        }:lab1.typeparam.data.Result.Result$accumulate
+                      val self$proxy1: Object = n:Object
+                      {
+                        (if
+                          acc:
+                            lab1.typeparam.data.Result.accumulate.
+                              Result$accumulate$Accumulator
+                          .hasErrors()
+                         then
+                          return[boundary1]
+                            acc:
+                              lab1.typeparam.data.Result.accumulate.
+                                Result$accumulate$Accumulator
+                            .buildErr()
+                         else ())
+                        Int.unbox(self$proxy1:Object)
+                      }:Int
+                    } <=
+                      {
+                        val $proxy8:
+                          lab1.typeparam.data.Result.Result$accumulate =
+                          {
+                            lab1.app.Policy.Result()
+                            lab1.typeparam.data.Result.accumulate
+                          }:lab1.typeparam.data.Result.Result$accumulate
+                        val self$proxy2: Object = available:Object
+                        {
+                          (if
+                            acc:
+                              lab1.typeparam.data.Result.accumulate.
+                                Result$accumulate$Accumulator
+                            .hasErrors()
+                           then
+                            return[boundary1]
+                              acc:
+                                lab1.typeparam.data.Result.accumulate.
+                                  Result$accumulate$Accumulator
+                              .buildErr()
+                           else ())
+                          Int.unbox(self$proxy2:Object)
+                        }:Int
+                      }
+                  val acc$proxy3:
+                    lab1.typeparam.data.Result.accumulate.
+                      Result$accumulate$Accumulator
+                   =
+                    acc:
+                      lab1.typeparam.data.Result.accumulate.
+                        Result$accumulate$Accumulator
+                  {
+                    val Accumulator_this:
+                      lab1.typeparam.data.Result.accumulate.
+                        Result$accumulate$Accumulator
+                     = acc$proxy3
+                    if test$proxy2.unary_!() then
+                      Accumulator_this.record(
+                        Vector().apply(
+                          scala.runtime.ScalaRunTime.wrapRefArray(
+                            ["insufficient stock" : String])
+                        )
+                      )
+                     else ()
+                  }
+                }
+                lab1.app.Total.apply(
+                  {
+                    val $proxy10: lab1.typeparam.data.Result.Result$accumulate
+                       =
+                      {
+                        lab1.app.Policy.Result()
+                        lab1.typeparam.data.Result.accumulate
+                      }:lab1.typeparam.data.Result.Result$accumulate
+                    val self$proxy3: Object = n:Object
+                    {
+                      (if
+                        acc:
+                          lab1.typeparam.data.Result.accumulate.
+                            Result$accumulate$Accumulator
+                        .hasErrors()
+                       then
+                        return[boundary1]
+                          acc:
+                            lab1.typeparam.data.Result.accumulate.
+                              Result$accumulate$Accumulator
+                          .buildErr()
+                       else ())
+                      Int.unbox(self$proxy3:Object)
+                    }:Int
+                  },
+                  {
+                    val $proxy11: lab1.typeparam.data.Result.Result$accumulate
+                       =
+                      {
+                        lab1.app.Policy.Result()
+                        lab1.typeparam.data.Result.accumulate
+                      }:lab1.typeparam.data.Result.Result$accumulate
+                    val self$proxy4: Object = n:Object
+                    {
+                      (if
+                        acc:
+                          lab1.typeparam.data.Result.accumulate.
+                            Result$accumulate$Accumulator
+                        .hasErrors()
+                       then
+                        return[boundary1]
+                          acc:
+                            lab1.typeparam.data.Result.accumulate.
+                              Result$accumulate$Accumulator
+                          .buildErr()
+                       else ())
+                      Int.unbox(self$proxy4:Object)
+                    }:Int
+                  }.toLong() *
+                    {
+                      val $proxy12: lab1.typeparam.data.Result.Result$accumulate
+                         =
+                        {
+                          lab1.app.Policy.Result()
+                          lab1.typeparam.data.Result.accumulate
+                        }:lab1.typeparam.data.Result.Result$accumulate
+                      val self$proxy5: Object = p:Object
+                      {
+                        (if
+                          acc:
+                            lab1.typeparam.data.Result.accumulate.
+                              Result$accumulate$Accumulator
+                          .hasErrors()
+                         then
+                          return[boundary1]
+                            acc:
+                              lab1.typeparam.data.Result.accumulate.
+                                Result$accumulate$Accumulator
+                            .buildErr()
+                         else ())
+                        Int.unbox(self$proxy5:Object)
+                      }:Int
+                    }
+                )
+              }
+            if acc.hasErrors() then acc.buildErr() else
+              lab1.typeparam.data.Result.Ok.apply(result):
+                lab1.typeparam.data.Result
+          }
+        ):lab1.typeparam.data.Result:lab1.typeparam.data.Result
+      }
+    def batch(quantities: scala.collection.immutable.List):
+      lab1.typeparam.data.Result =
+      lab1.app.Policy.Result().traverse(quantities,
+        {
+          {
+            closure(app.this.batch$$anonfun$adapted$1)
+          }
+        },
+      lab1.typeparam.data.Result.TraverseBuilder.listBuilder(),
+        lab1.typeparam.typeclass.Semigroup.vectorSemigroup())
+    def subtotal(lines: scala.collection.immutable.List): Option =
+      lab1.app.Policy.Semigroup().apply(lab1.app.Policy.totals()).
+        combineAllOption(lines)
+    def main(args: String[]): Unit =
+      {
+        val n: Int =
+          Int.unbox(
+            {
+              val ev$1: Object = refArrayOps(args)
+              scala.collection.ArrayOps.headOption$extension(ev$1)
+            }:Option.fold(
+              {
+                closure(app.this.$anonfun$1:Function0)
+              },
+              {
+                closure(app.this.$anonfun$2)
+              }
+            )
+          )
+        val order: lab1.typeparam.data.Result =
+          {
+            val Result_this: lab1.typeparam.data.Result =
+              lab1.app.Checkout.batch(
+                new scala.collection.immutable.::(Int.box(n),
+                  new scala.collection.immutable.::(Int.box(3),
+                    new scala.collection.immutable.::(Int.box(4),
+                      scala.collection.immutable.Nil)
+                  )
+                ).asInstanceOf[Object].asInstanceOf[
+                  scala.collection.immutable.List]
+              )
+            (matchResult10[lab1.typeparam.data.Result]:
+              {
+                case val x20: lab1.typeparam.data.Result = Result_this
+                if x20.isInstanceOf[lab1.typeparam.data.Result.Result$Ok] then
+                  {
+                    case val x21: lab1.typeparam.data.Result.Result$Ok =
+                      x20.asInstanceOf[lab1.typeparam.data.Result.Result$Ok]
+                    case val o: lab1.typeparam.data.Result.Result$Ok = x21
+                    return[matchResult10]
+                      new lab1.typeparam.data.Result.Result$Ok(
+                        {
+                          val lines: scala.collection.immutable.List =
+                            o.value().asInstanceOf[
+                              scala.collection.immutable.List]
+                          lab1.app.Checkout.subtotal(lines)
+                        }
+                      )
+                  }
+                 else ()
+                case val e: lab1.typeparam.data.Result = x20
+                return[matchResult10] e:lab1.typeparam.data.Result
+              }
+            ):lab1.typeparam.data.Result
+          }
+        val merged: lab1.app.Total =
+          lab1.app.Policy.merge(lab1.app.Total.apply(n, 100L),
+            lab1.app.Total.apply(3, 200L), lab1.app.Policy.totals()).
+            asInstanceOf[lab1.app.Total]
+        println(
+          Tuple5.apply(order, merged, lab1.app.Checkout.validate(n, 125, 8),
+            lab1.app.Checkout.validate(0, 0, 0),
+            lab1.app.Checkout.batch(
+              new scala.collection.immutable.::(Int.box(0),
+                new scala.collection.immutable.::(Int.box(-1),
+                  scala.collection.immutable.Nil)
+              ).asInstanceOf[Object].asInstanceOf[
+                scala.collection.immutable.List]
+            )
+          )
+        )
+        println(
+          Tuple7.apply(
+            lab1.app.OrderImport.combinedUnits(
+              {
+                lab1.app.Policy.Result()
+                lab1.typeparam.data.Result.Ok
+              }.apply(Int.box(n)):lab1.typeparam.data.Result,
+              {
+                lab1.app.Policy.Result()
+                lab1.typeparam.data.Result.Ok
+              }.apply(Int.box(5)):lab1.typeparam.data.Result
+            ),
+            lab1.app.OrderImport.combinedUnits(
+              {
+                lab1.app.Policy.Result()
+                lab1.typeparam.data.Result.Err
+              }.apply("first"):lab1.typeparam.data.Result,
+              {
+                lab1.app.Policy.Result()
+                lab1.typeparam.data.Result.Err
+              }.apply("second"):lab1.typeparam.data.Result
+            ),
+          lab1.app.OrderImport.skuCodes("Az"),
+            lab1.app.OrderImport.minimumOrder(
+              Vector().apply(
+                scala.runtime.ScalaRunTime.wrapIntArray([n,5 : Int])).
+                asInstanceOf[scala.collection.immutable.Vector],
+            3),
+          lab1.app.OrderImport.quantity("007"),
+            lab1.app.OrderImport.normalize("007", "TRUE"),
+            lab1.app.OrderImport.normalize("x", "bad"))
+        )
+        println(
+          Tuple5.apply(
+            lab1.app.Catalog.parse(
+              lab1.app.Catalog.Row.apply("tea", Int.box(n).toString(), "true"))
+              ,
+            lab1.app.Catalog.parse(
+              lab1.app.Catalog.Row.apply("tea", "0", "false")),
+            lab1.app.Catalog.price("milk"),
+            lab1.app.Catalog.quote(lab1.app.Catalog.Request.apply("tea", n)),
+            lab1.app.Catalog.quote(lab1.app.Catalog.Request.apply("missing", n))
+            )
+        )
+      }
+    private final <static> def batch$$anonfun$1(_$1: Int):
+      lab1.typeparam.data.Result = lab1.app.Checkout.line(_$1, 125)
+    private final <static> def batch$$anonfun$adapted$1(_$1: Object):
+      lab1.typeparam.data.Result = this.batch$$anonfun$1(Int.unbox(_$1))
+    private final <static> def $anonfun$1(): Int = 2
+    private final <static> def $anonfun$2(_$2: String): Int =
+      scala.collection.StringOps.toInt$extension(augmentString(_$2)):Int
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    lazy module val Total: lab1.app.Total = new lab1.app.Total()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final lazy module val Checkout: lab1.app.Checkout =
+    new lab1.app.Checkout()
+}
+
+[[syntax trees at end of                  genBCode]] // app/src/OrderImport.scala
+package lab1.app {
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final module class OrderImport extends Object {
+    def <init>(): Unit =
+      {
+        super()
+        ()
+      }
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(classOf[lab1.app.OrderImport])
+    def combinedUnits(a: lab1.typeparam.data.Result,
+      b: lab1.typeparam.data.Result): Object =
+      {
+        val local: scala.util.boundary.boundary$Label =
+          new scala.util.boundary.boundary$Label()
+        (try
+          Int.box(
+            Int.unbox(
+              lab1.app.Policy.Branch().read(a,
+                lab1.typeparam.typeclass.Branch.result(), local)
+            ) +
+              Int.unbox(
+                lab1.app.Policy.Branch().read(b,
+                  lab1.typeparam.typeclass.Branch.result(), local)
+              )
+          )
+         catch
+          {
+            case ex @ _:scala.util.boundary.boundary$Break =>
+              (if ex.isSameLabelAs(local) then ex.value() else throw ex):Object
+          }
+        )
+      }:Object
+    def skuCodes(s: String): scala.collection.immutable.Vector =
+      lab1.app.Policy.Rebuild().map(s, lab1.typeparam.typeclass.Rebuild.text,
+        {
+          {
+            closure(app.this.skuCodes$$anonfun$adapted$1)
+          }
+        }
+      ).asInstanceOf[scala.collection.immutable.Vector]
+    def minimumOrder(units: scala.collection.immutable.Vector, minimum: Int):
+      scala.collection.immutable.Vector =
+      lab1.app.Policy.Rebuild().atLeast(units,
+        lab1.typeparam.typeclass.Rebuild.vector(), Int.box(minimum),
+        scala.math.Ordering.Int).asInstanceOf[scala.collection.immutable.Vector]
+    def quantity(s: String): scala.util.Either =
+      lab1.app.Policy.Codec().decode(lab1.app.Policy.Count, s)
+    def normalize(count: String, express: String):
+      scala.collection.immutable.List =
+      lab1.app.Policy.fields().zip(
+        new scala.collection.immutable.::(count,
+          new scala.collection.immutable.::(express,
+            scala.collection.immutable.Nil)
+        ).asInstanceOf[Object].asInstanceOf[scala.collection.IterableOnce]
+      ).asInstanceOf[scala.collection.immutable.List].map(
+        {
+          closure(app.this.normalize$$anonfun$1)
+        }
+      )
+    private final <static> def skuCodes$$anonfun$1(_$1: Char): Int = _$1.toInt()
+    private final <static> def skuCodes$$anonfun$adapted$1(_$1: Object): Int =
+      this.skuCodes$$anonfun$1(Char.unbox(_$1))
+    private final <static> def normalize$$anonfun$1(x$1: Tuple2):
+      scala.util.Either =
+      {
+        val c: lab1.typeparam.typeclass.Codec =
+          x$1._1().asInstanceOf[lab1.typeparam.typeclass.Codec]
+        val s: String = x$1._2().asInstanceOf[String]
+        lab1.app.Policy.Codec().normalize(c, s):scala.util.Either
+      }
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final lazy module val OrderImport: lab1.app.OrderImport =
+    new lab1.app.OrderImport()
+}
+
+[[syntax trees at end of                  genBCode]] // app/typeparam/Policy.scala
+package lab1.app {
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final module class Policy extends Object {
+    def <init>(): Unit =
+      {
+        super()
+        lab1.app.Policy.fields =
+          new scala.collection.immutable.::(lab1.app.Policy.Count,
+            new scala.collection.immutable.::(lab1.app.Policy.Flag,
+              scala.collection.immutable.Nil)
+          ).asInstanceOf[Object].asInstanceOf[scala.collection.immutable.List]
+        ()
+      }
+    @static private def <clinit>(): Unit =
+      {
+        lab1.app.Policy.totals$lzy1$lzyHandle =
+          java.lang.invoke.MethodHandles.lookup().findVarHandle(
+            classOf[Object {...}], "totals$lzy1", classOf[Object])
+        ()
+      }
+    @static private val totals$lzy1$lzyHandle: java.lang.invoke.VarHandle =
+      java.lang.invoke.MethodHandles.lookup().findVarHandle(
+        classOf[Object {...}], "totals$lzy1", classOf[Object])
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(classOf[lab1.app.Policy])
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Result(): lab1.typeparam.data.Result = lab1.typeparam.data.Result
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Branch(): lab1.typeparam.typeclass.Branch =
+      lab1.typeparam.typeclass.Branch
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Codec(): lab1.typeparam.typeclass.Codec =
+      lab1.typeparam.typeclass.Codec
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Keyed(): lab1.typeparam.typeclass.Keyed =
+      lab1.typeparam.typeclass.Keyed
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Parser(): lab1.typeparam.typeclass.Parser =
+      lab1.typeparam.typeclass.Parser
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Rebuild(): lab1.typeparam.typeclass.Rebuild =
+      lab1.typeparam.typeclass.Rebuild
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions")
+      @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Semigroup(): lab1.typeparam.typeclass.Semigroup =
+      lab1.typeparam.typeclass.Semigroup
+    final lazy module given <static> val products:
+      lab1.app.Policy.Policy$products = new lab1.app.Policy.Policy$products()
+    final lazy module given <static> val requests:
+      lab1.app.Policy.Policy$requests = new lab1.app.Policy.Policy$requests()
+    final lazy module <static> val Count: lab1.app.Policy.Policy$Count =
+      new lab1.app.Policy.Policy$Count()
+    final lazy module <static> val Flag: lab1.app.Policy.Policy$Flag =
+      new lab1.app.Policy.Policy$Flag()
+    private <static> val fields: scala.collection.immutable.List
+    def fields(): scala.collection.immutable.List = lab1.app.Policy.fields
+    @volatile private final lazy given var totals$lzy1: Object =
+      null.asInstanceOf[Object]
+    final lazy given def totals(): lab1.typeparam.typeclass.Semigroup =
+      {
+        val result: Object = lab1.app.Policy.totals$lzy1
+        if result.isInstanceOf[lab1.typeparam.typeclass.Semigroup] then
+          result.asInstanceOf[lab1.typeparam.typeclass.Semigroup] else
+          if result eq scala.runtime.LazyVals.NullValue then null else
+            lab1.app.Policy.totals$lzyINIT1().asInstanceOf[
+              lab1.typeparam.typeclass.Semigroup]
+      }
+    private def totals$lzyINIT1(): Object =
+      while <empty> do
+        {
+          val current: Object = lab1.app.Policy.totals$lzy1
+          if current eq null then
+            if
+              lab1.app.Policy.totals$lzy1$lzyHandle.compareAndSet(this, null,
+                scala.runtime.LazyVals.Evaluating)
+             then
+              {
+                var result: Object = null
+                var resultNullable: Object = null
+                try
+                  {
+                    resultNullable =
+                      lab1.app.Policy.Semigroup().instance(
+                        {
+                          closure(app.this.totals$lzyINIT1$$anonfun$1)
+                        }
+                      )
+                    if resultNullable eq null then
+                      result = scala.runtime.LazyVals.NullValue else
+                      result = resultNullable
+                    ()
+                  }
+                 finally
+                  if
+                    lab1.app.Policy.totals$lzy1$lzyHandle.compareAndSet(this,
+                      scala.runtime.LazyVals.Evaluating, result).unary_!()
+                   then
+                    {
+                      val lock: scala.runtime.LazyVals.LazyVals$Waiting =
+                        lab1.app.Policy.totals$lzy1.asInstanceOf[
+                          scala.runtime.LazyVals.LazyVals$Waiting]
+                      lab1.app.Policy.totals$lzy1$lzyHandle.compareAndSet(this,
+                        lock, result)
+                      lock.countDown()
+                    }
+                   else ()
+                return resultNullable
+              }
+             else ()
+           else
+            if
+              current.isInstanceOf[
+                scala.runtime.LazyVals.LazyVals$LazyValControlState]
+             then
+              if current eq scala.runtime.LazyVals.Evaluating then
+                {
+                  lab1.app.Policy.totals$lzy1$lzyHandle.compareAndSet(this,
+                    current, new scala.runtime.LazyVals.LazyVals$Waiting())
+                  ()
+                }
+               else
+                if current.isInstanceOf[scala.runtime.LazyVals.LazyVals$Waiting]
+                   then
+                  current.asInstanceOf[scala.runtime.LazyVals.LazyVals$Waiting].
+                    await()
+                 else return null
+             else return current
+        }
+    def merge(a: Object, b: Object, sg: lab1.typeparam.typeclass.Semigroup):
+      Object = sg.combine(a, b)
+    final <static> def lab1$app$Policy$Count$$$_$parse$$anonfun$1(): String =
+      "invalid count"
+    final <static> def lab1$app$Policy$Flag$$$_$parse$$anonfun$2(s$1: String):
+      Int = s$1.length()
+    private final <static> def totals$lzyINIT1$$anonfun$1(_$1: lab1.app.Total,
+      _$2: lab1.app.Total): lab1.app.Total = _$1 + _$2
+  }
+  final module class Policy$requests extends Object, lab1.typeparam.typeclass.
+    Keyed {
+    def <init>(): Unit =
+      {
+        super()
+        ()
+      }
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.app.Policy.Policy$requests])
+    def key(r: lab1.app.Catalog.Catalog$Request): String = r.sku()
+    def key(value: Object): Object =
+      this.key(value.asInstanceOf[lab1.app.Catalog.Catalog$Request])
+  }
+  final module class Policy$products extends Object, lab1.typeparam.typeclass.
+    Keyed {
+    def <init>(): Unit =
+      {
+        super()
+        ()
+      }
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.app.Policy.Policy$products])
+    def key(p: lab1.app.Catalog.Catalog$Product): String = p.sku()
+    def key(value: Object): Object =
+      this.key(value.asInstanceOf[lab1.app.Catalog.Catalog$Product])
+  }
+  final module class Policy$Count extends Object, lab1.typeparam.typeclass.Codec
+     {
+    def <init>(): Unit =
+      {
+        super()
+        ()
+      }
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.app.Policy.Policy$Count])
+    def parse(s: String): scala.util.Either =
+      scala.collection.StringOps.toIntOption$extension(augmentString(s)):Option.
+        toRight(
+        {
+          closure(app.this.lab1$app$Policy$Count$$$_$parse$$anonfun$1:Function0)
+          }
+      )
+    def render(a: Int): String = Int.box(a).toString()
+    def render(a: Object): String = this.render(Int.unbox(a))
+  }
+  final module class Policy$Flag extends Object, lab1.typeparam.typeclass.Codec
+     {
+    def <init>(): Unit =
+      {
+        super()
+        ()
+      }
+    private def writeReplace(): Object =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.app.Policy.Policy$Flag])
+    def parse(s: String): scala.util.Either =
+      scala.collection.StringOps.toBooleanOption$extension(augmentString(s)):
+        Option.toRight(
+        {
+          closure(s | app.this.lab1$app$Policy$Flag$$$_$parse$$anonfun$2:
+            Function0)
+        }
+      )
+    def render(a: Boolean): String = Boolean.box(a).toString()
+    def render(a: Object): String = this.render(Boolean.unbox(a))
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final lazy module val Policy: lab1.app.Policy = new lab1.app.Policy()
+}
+

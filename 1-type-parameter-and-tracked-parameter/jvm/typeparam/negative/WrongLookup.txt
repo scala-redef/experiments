@@ -1,0 +1,8 @@
+-- [E007] Type Mismatch Error: test/negative/WrongLookup.scala:6:44 ------------
+6 |val wrong = Catalog.index(Vector.empty).get(42)
+  |                                            ^^
+  |                                            Found:    (42 : Int)
+  |                                            Required: String
+  |
+  | longer explanation available when compiling with `-explain`
+1 error found

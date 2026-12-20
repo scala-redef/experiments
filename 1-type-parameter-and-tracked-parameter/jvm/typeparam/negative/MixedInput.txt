@@ -1,0 +1,23 @@
+-- [E172] Type Error: test/negative/MixedInput.scala:8:50 ----------------------
+8 |val invalid = Parser.run(Parser.Zip(text, number))("7")
+  |                                                  ^
+  |No given instance of type lab1.typeparam.typeclass.Parser[
+  |  lab1.typeparam.typeclass.Parser.Zip[
+  |    lab1.typeparam.typeclass.Parser.Field[String, Int],
+  |    lab1.typeparam.typeclass.Parser.Field[Int, String]]
+  |] was found for a context parameter of method run in object Parser.
+  |I found:
+  |
+  |    lab1.typeparam.typeclass.Parser.zipParser[
+  |      lab1.typeparam.typeclass.Parser.Field[String, Int],
+  |      lab1.typeparam.typeclass.Parser.Field[Int, String], I, X, Y](
+  |      lab1.typeparam.typeclass.Parser.fieldParser[String, Int],
+  |      lab1.typeparam.typeclass.Parser.fieldParser[I², O])
+  |
+  |But given instance fieldParser in object Parser does not match type lab1.typeparam.typeclass.Parser.Aux[
+  |  lab1.typeparam.typeclass.Parser.Field[Int, String], I, Y]
+  |
+  |where:    I  is a type variable
+  |          I² is a type variable
+  |.
+1 error found

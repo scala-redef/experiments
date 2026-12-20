@@ -1,4 +1,4 @@
-package redef.base.typeclass
+package lab1.typeparam.typeclass
 
 import scala.collection.immutable.Seq
 import scala.collection.mutable

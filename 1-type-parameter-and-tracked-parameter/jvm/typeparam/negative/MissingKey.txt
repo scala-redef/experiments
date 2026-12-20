@@ -1,0 +1,8 @@
+-- [E007] Type Mismatch Error: test/negative/MissingKey.scala:6:53 -------------
+6 |def unproved[A: Keyed, B: Keyed](b: B): A.Key = B.key(b)
+  |                                                ^^^^^^^^
+  |                                                Found:    evidence$2.Key
+  |                                                Required: evidence$1.Key
+  |
+  | longer explanation available when compiling with `-explain`
+1 error found

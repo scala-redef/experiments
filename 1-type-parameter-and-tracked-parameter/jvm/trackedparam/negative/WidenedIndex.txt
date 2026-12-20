@@ -1,0 +1,8 @@
+-- [E007] Type Mismatch Error: test/negative/trackedparam/WidenedIndex.scala:8:34 
+8 |val missingRefinement = index.get("tea")
+  |                                  ^^^^^
+  |                                  Found:    ("tea" : String)
+  |                                  Required: lab1.probe.index.keys.Key
+  |
+  | longer explanation available when compiling with `-explain`
+1 error found

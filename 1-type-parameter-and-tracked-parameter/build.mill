@@ -1,0 +1,65 @@
+//| mill-version: 1.4.1
+//| mvnDeps: ["com.lihaoyi::mill-contrib-jmh:$MILL_VERSION"]
+package build
+
+import mill.*, scalalib.*
+import mill.scalajslib.ScalaJSModule
+import mill.scalanativelib.ScalaNativeModule
+import mill.contrib.jmh.JmhModule
+
+val root = mill.api.BuildCtx.workspaceRoot
+val checkedLanguage = Seq(
+  "-source:future", "-preview", "-Wsafe-init", "-Werror", "-Yexplicit-nulls",
+  "-language:experimental.captureChecking", "-language:experimental.erasedDefinitions",
+  "-language:experimental.pureFunctions", "-language:experimental.modularity",
+  "-language:experimental.inlineTraits",
+)
+
+trait Base extends ScalaModule:
+  def scalaVersion = "3.10.0"
+  def scalacOptions = checkedLanguage :+ "-Wconf:id=E092:error"
+
+trait JS extends Base with ScalaJSModule:
+  def scalaJSVersion = "1.23.0"
+
+trait Native extends Base with ScalaNativeModule:
+  def scalaNativeVersion = "0.5.13"
+  override def releaseMode = mill.scalanativelib.api.ReleaseMode.ReleaseFast
+  override def nativeDump = true
+
+trait Variant extends Module:
+  def encoding: String
+  trait Library extends Base:
+    def sources = Task.Sources(root / "src" / encoding)
+  trait Client extends Base:
+    def sources = Task.Sources(root / "app" / "src", root / "app" / encoding)
+    override def mainClass = Some("lab1.app.Checkout")
+
+  object raw extends Module:
+    object jvm extends Library
+    object js extends Library with JS
+    object native extends Library with Native
+
+  object app extends Module:
+    object jvm extends Client:
+      def moduleDeps = Seq(raw.jvm)
+    object js extends Client with JS:
+      def moduleDeps = Seq(raw.js)
+    object native extends Client with Native:
+      def moduleDeps = Seq(raw.native)
+
+  object test extends Base with TestModule.ScalaCheck:
+    def sources = Task.Sources(root / "test" / "src")
+    def moduleDeps = Seq(app.jvm)
+    def scalacOptions = checkedLanguage ++ Seq("-experimental", "-Wconf:id=E092:error,id=E165:error")
+    def mvnDeps = Seq(mvn"org.scalacheck::scalacheck::1.19.0", mvn"org.typelevel::discipline-core::1.7.0")
+
+  object bench extends Base with JmhModule:
+    def sources = Task.Sources(root / "bench" / "src")
+    def moduleDeps = Seq(app.jvm)
+    def jmhCoreVersion = "1.37"
+
+object typeparam extends Variant:
+  def encoding = "typeparam"
+object trackedparam extends Variant:
+  def encoding = "trackedparam"

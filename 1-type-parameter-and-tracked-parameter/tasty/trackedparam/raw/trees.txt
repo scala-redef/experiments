@@ -1,0 +1,2794 @@
+[[syntax trees at end of                 readTasty]] // out/trackedparam/raw/jvm/compile.dest/classes/lab1/trackedparam/data/FromResult.tasty
+package lab1.trackedparam.data {
+  import java.util.Objects
+  import scala.annotation.{experimental, implicitNotFound, publicInBinary}
+  import scala.collection.{Factory, mutable}
+  import scala.collection.immutable.Seq
+  import scala.caps
+  import scala.util.boundary
+  import lab1.trackedparam.typeclass.Semigroup
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) trait FromResult[T >: Nothing <: Any, E >: Nothing <: Any,
+    V >: Nothing <: Any]() extends Object {
+    -T
+    -E
+    +V
+    def apply(
+      result:
+        lab1.trackedparam.data.Result[FromResult.this.T, FromResult.this.E]
+    ): FromResult.this.V
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    lazy module val FromResult: lab1.trackedparam.data.FromResult =
+    new lab1.trackedparam.data.FromResult()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    module class FromResult() extends Object() {
+    this: lab1.trackedparam.data.FromResult.type =>
+    private def writeReplace(): AnyRef =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.trackedparam.data.FromResult.type])
+    final given def optionFromResult[T >: Nothing <: Any, E >: Nothing <: Any]:
+      lab1.trackedparam.data.FromResult[T, E, Option[T]] = (
+      x$1: lab1.trackedparam.data.Result[T, E]) =>
+      x$1 match
+        {
+          case
+            lab1.trackedparam.data.Ok.unapply[T](t @ _):
+              lab1.trackedparam.data.Result.Ok[T]
+           =>
+            Some.apply[T](t)
+          case
+            lab1.trackedparam.data.Err.unapply[E](_):
+              lab1.trackedparam.data.Result.Err[E]
+           =>
+            None
+        }
+    final given def eitherFromResult[T >: Nothing <: Any, E >: Nothing <: Any]:
+      lab1.trackedparam.data.FromResult[T, E, Either[E, T]] = (
+      x$1: lab1.trackedparam.data.Result[T, E]) =>
+      x$1 match
+        {
+          case
+            lab1.trackedparam.data.Ok.unapply[T](t @ _):
+              lab1.trackedparam.data.Result.Ok[T]
+           =>
+            Right.apply[Nothing, T](t)
+          case
+            lab1.trackedparam.data.Err.unapply[E](e @ _):
+              lab1.trackedparam.data.Result.Err[E]
+           =>
+            Left.apply[E, Nothing](e)
+        }
+    final given def seqFromResult[T >: Nothing <: Any, E >: Nothing <: Any]:
+      lab1.trackedparam.data.FromResult[T, E, scala.collection.immutable.Seq[T]]
+       = (x$1: lab1.trackedparam.data.Result[T, E]) =>
+      x$1 match
+        {
+          case
+            lab1.trackedparam.data.Ok.unapply[T](t @ _):
+              lab1.trackedparam.data.Result.Ok[T]
+           =>
+            scala.collection.immutable.Seq.apply[T]([t : T]*)
+          case
+            lab1.trackedparam.data.Err.unapply[E](_):
+              lab1.trackedparam.data.Result.Err[E]
+           =>
+            scala.collection.immutable.Seq.empty[Nothing]
+        }
+  }
+}
+
+[[syntax trees at end of                 readTasty]] // out/trackedparam/raw/jvm/compile.dest/classes/lab1/trackedparam/data/Result$package.tasty
+package lab1.trackedparam.data {
+  import java.util.Objects
+  import scala.annotation.{experimental, implicitNotFound, publicInBinary}
+  import scala.collection.{Factory, mutable}
+  import scala.collection.immutable.Seq
+  import scala.caps
+  import scala.util.boundary
+  import lab1.trackedparam.typeclass.Semigroup
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) final lazy module val Result$package:
+    lab1.trackedparam.data.Result$package =
+    new lab1.trackedparam.data.Result$package()
+  final module class Result$package() extends Object() {
+    this: lab1.trackedparam.data.Result$package.type =>
+    private def writeReplace(): AnyRef =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.trackedparam.data.Result$package.type])
+    export lab1.trackedparam.data.Result.{Ok, Err}
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Ok: lab1.trackedparam.data.Result.Ok.type =
+      lab1.trackedparam.data.Result.Ok
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") type Ok
+      [T] = lab1.trackedparam.data.Result.Ok[T]
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") final
+      def Err: lab1.trackedparam.data.Result.Err.type =
+      lab1.trackedparam.data.Result.Err
+    @experimental(
+      "Added by -language:experimental.experimental.erasedDefinitions") type Err
+      [E] = lab1.trackedparam.data.Result.Err[E]
+  }
+}
+
+[[syntax trees at end of                 readTasty]] // out/trackedparam/raw/jvm/compile.dest/classes/lab1/trackedparam/data/Result.tasty
+package lab1.trackedparam.data {
+  import java.util.Objects
+  import scala.annotation.{experimental, implicitNotFound, publicInBinary}
+  import scala.collection.{Factory, mutable}
+  import scala.collection.immutable.Seq
+  import scala.caps
+  import scala.util.boundary
+  import lab1.trackedparam.typeclass.Semigroup
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @Child[lab1.trackedparam.data.Result.Err] @Child[
+    lab1.trackedparam.data.Result.Ok] sealed abstract class Result[
+    T >: Nothing <: Any, E >: Nothing <: Any]() extends Object(),
+    IterableOnce[Result.this.T], scala.reflect.Enum {
+    self: lab1.trackedparam.data.Result[T, E] =>
+    +T
+    +E
+    import lab1.trackedparam.data.Result.{Ok, Err}
+    def iterator: Iterator[Result.this.T] =
+      this match
+        {
+          case
+            lab1.trackedparam.data.Ok.unapply[T](value @ _):
+              lab1.trackedparam.data.Result.Ok[T]
+           =>
+            Iterator.single[T](value)
+          case
+            lab1.trackedparam.data.Err.unapply[E](_):
+              lab1.trackedparam.data.Result.Err[E]
+           =>
+            Iterator.empty[Nothing]
+        }
+    override def knownSize: Int =
+      this match
+        {
+          case
+            lab1.trackedparam.data.Ok.unapply[T](_):
+              lab1.trackedparam.data.Result.Ok[T]
+           =>
+            1
+          case
+            lab1.trackedparam.data.Err.unapply[E](_):
+              lab1.trackedparam.data.Result.Err[E]
+           =>
+            0
+        }
+    inline def isOk: Boolean =
+      this.isInstanceOf[lab1.trackedparam.data.Ok[? >: Nothing <: Any]]:Boolean
+    inline def isErr: Boolean =
+      this.isInstanceOf[lab1.trackedparam.data.Err[? >: Nothing <: Any]]:Boolean
+    inline def exists(inline p: T => Boolean): Boolean =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            p.apply(o.value)
+          case _ =>
+            false
+        }
+      ):Boolean
+    inline def forall(inline p: T => Boolean): Boolean =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            p.apply(o.value)
+          case _ =>
+            true
+        }
+      ):Boolean
+    inline def contains[U >: Result.this.T <: Any](inline x: U): Boolean =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            o.value == x
+          case _ =>
+            false
+        }
+      ):Boolean
+    inline def foldLeft[B >: Nothing <: Any](init: B)(inline f: (B, T) => B): B
+       =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            f.apply(init, o.value)
+          case _ =>
+            init
+        }
+      ):B
+    inline def foreach[U >: Nothing <: Any](inline f: T => U): Unit =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            f.apply(o.value)
+            ()
+          case _ =>
+            ()
+        }
+      ):Unit
+    @experimental inline def tap[U >: Nothing <: Any](inline f: T => U):
+      lab1.trackedparam.data.Result[Result.this.T, Result.this.E] =
+      {
+        val r: lab1.trackedparam.data.Result[T, E] = this
+        (r match
+          {
+            case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+              f.apply(o.value)
+            case _ =>
+              ()
+          }
+        )
+        r:lab1.trackedparam.data.Result[T, E]
+      }:lab1.trackedparam.data.Result[T, E]
+    @experimental inline def tapErr[U >: Nothing <: Any](inline f: E => U):
+      lab1.trackedparam.data.Result[Result.this.T, Result.this.E] =
+      {
+        val r: lab1.trackedparam.data.Result[T, E] = this
+        (r match
+          {
+            case e @ _:lab1.trackedparam.data.Err[Result.this.E] =>
+              f.apply(e.err)
+            case _ =>
+              ()
+          }
+        )
+        r:lab1.trackedparam.data.Result[T, E]
+      }:lab1.trackedparam.data.Result[T, E]
+    inline def map[U >: Nothing <: Any](inline f: T => U):
+      lab1.trackedparam.data.Result[U, Result.this.E] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            new lab1.trackedparam.data.Ok[U](f.apply(o.value))
+          case e @ _ =>
+            e.asInstanceOf[lab1.trackedparam.data.Result[U, Result.this.E]]
+        }
+      ):lab1.trackedparam.data.Result[U, E]
+    inline def mapErr[F >: Nothing <: Any](inline rf: E => F):
+      lab1.trackedparam.data.Result[Result.this.T, F] =
+      (this match
+        {
+          case e @ _:lab1.trackedparam.data.Err[Result.this.E] =>
+            new lab1.trackedparam.data.Err[F](rf.apply(e.err))
+          case o @ _ =>
+            o.asInstanceOf[lab1.trackedparam.data.Result[Result.this.T, F]]
+        }
+      ):lab1.trackedparam.data.Result[T, F]
+    inline def bimap[U >: Nothing <: Any, F >: Nothing <: Any](
+      inline fok: T => U, inline ferr: E => F):
+      lab1.trackedparam.data.Result[U, F] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            new lab1.trackedparam.data.Ok[U](fok.apply(o.value))
+          case e @ _ =>
+            new lab1.trackedparam.data.Err[F](
+              ferr.apply(
+                e.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]].err)
+            )
+        }
+      ):lab1.trackedparam.data.Result[U, F]
+    inline def toErr[C >: Nothing <: Any](
+      factory: scala.collection.Factory[Result.this.E, C]):
+      lab1.trackedparam.data.Result[Result.this.T, C] =
+      (this match
+        {
+          case e @ _:lab1.trackedparam.data.Err[Result.this.E] =>
+            val b: scala.collection.mutable.Builder[E, C] = factory.newBuilder
+            b += e.err
+            new lab1.trackedparam.data.Err[C](b.result())
+          case o @ _ =>
+            o.asInstanceOf[lab1.trackedparam.data.Result[Result.this.T, C]]
+        }
+      ):lab1.trackedparam.data.Result[T, C]
+    inline def ap[U >: Nothing <: Any,
+      @WitnessNames(["evidence$1" : String]) F >: Result.this.E <: Any](
+      ff: lab1.trackedparam.data.Result[T => U, F])(using
+      evidence$1:
+        lab1.trackedparam.typeclass.Semigroup
+          {
+            type Self = F
+          }
+    ): lab1.trackedparam.data.Result[U, F] =
+      (this match
+        {
+          case o1 @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            ff match
+              {
+                case o2 @ _:lab1.trackedparam.data.Ok[T => U] =>
+                  new lab1.trackedparam.data.Ok[U](o2.value.apply(o1.value))
+                case e2 @ _ =>
+                  e2.asInstanceOf[lab1.trackedparam.data.Result[U, F]]
+              }
+          case e1 @ _ =>
+            ff match
+              {
+                case e2 @ _:lab1.trackedparam.data.Err[F] =>
+                  new lab1.trackedparam.data.Err[F](
+                    evidence$1.combine(e2.err,
+                      e1.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]]
+                        .err
+                    )
+                  )
+                case _ =>
+                  e1.asInstanceOf[lab1.trackedparam.data.Result[U, F]]
+              }
+        }
+      ):lab1.trackedparam.data.Result[U, F]
+    def product[U >: Nothing <: Any,
+      @WitnessNames(["evidence$1" : String]) F >: Result.this.E <: Any](
+      other: lab1.trackedparam.data.Result[U, F])(using
+      evidence$1:
+        lab1.trackedparam.typeclass.Semigroup
+          {
+            type Self = F
+          }
+    ): lab1.trackedparam.data.Result[Tuple2[Result.this.T, U], F] =
+      this match
+        {
+          case o1 @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            other match
+              {
+                case o2 @ _:lab1.trackedparam.data.Ok[U] =>
+                  new lab1.trackedparam.data.Ok[(T, U)](
+                    Tuple2.apply[T, U](o1.value, o2.value))
+                case e2 @ _ =>
+                  e2.asInstanceOf[
+                    lab1.trackedparam.data.Result[Tuple2[Result.this.T, U], F]]
+              }
+          case e1 @ _ =>
+            other match
+              {
+                case e2 @ _:lab1.trackedparam.data.Err[F] =>
+                  new lab1.trackedparam.data.Err[F](
+                    evidence$1.combine(
+                      e1.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]]
+                        .err,
+                    e2.err)
+                  )
+                case _ =>
+                  e1.asInstanceOf[
+                    lab1.trackedparam.data.Result[Tuple2[Result.this.T, U], F]]
+              }
+        }
+    inline def map2[U >: Nothing <: Any, V >: Nothing <: Any,
+      @WitnessNames(["evidence$1" : String]) F >: Result.this.E <: Any](
+      other: lab1.trackedparam.data.Result[U, F])(inline f: (T, U) => V)(using
+      evidence$1:
+        lab1.trackedparam.typeclass.Semigroup
+          {
+            type Self = F
+          }
+    ): lab1.trackedparam.data.Result[V, F] =
+      (this match
+        {
+          case o1 @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            other match
+              {
+                case o2 @ _:lab1.trackedparam.data.Ok[U] =>
+                  new lab1.trackedparam.data.Ok[V](f.apply(o1.value, o2.value))
+                case e2 @ _ =>
+                  e2.asInstanceOf[lab1.trackedparam.data.Result[V, F]]
+              }
+          case e1 @ _ =>
+            other match
+              {
+                case e2 @ _:lab1.trackedparam.data.Err[F] =>
+                  new lab1.trackedparam.data.Err[F](
+                    evidence$1.combine(
+                      e1.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]]
+                        .err,
+                    e2.err)
+                  )
+                case _ =>
+                  e1.asInstanceOf[lab1.trackedparam.data.Result[V, F]]
+              }
+        }
+      ):lab1.trackedparam.data.Result[V, F]
+    inline def combine[
+      @WitnessNames(["evidence$1" : String]) U >: Result.this.T <: Any,
+      @WitnessNames(["evidence$2" : String]) F >: Result.this.E <: Any](
+      other: lab1.trackedparam.data.Result[U, F])(using
+      evidence$1:
+        lab1.trackedparam.typeclass.Semigroup
+          {
+            type Self = U
+          }
+      ,
+      evidence$2:
+        lab1.trackedparam.typeclass.Semigroup
+          {
+            type Self = F
+          }
+    ): lab1.trackedparam.data.Result[U, F] =
+      (this match
+        {
+          case o1 @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            other match
+              {
+                case o2 @ _:lab1.trackedparam.data.Ok[U] =>
+                  new lab1.trackedparam.data.Ok[U](
+                    evidence$1.combine(o1.value, o2.value))
+                case e2 @ _ =>
+                  e2.asInstanceOf[lab1.trackedparam.data.Result[U, F]]
+              }
+          case e1 @ _ =>
+            other match
+              {
+                case e2 @ _:lab1.trackedparam.data.Err[F] =>
+                  new lab1.trackedparam.data.Err[F](
+                    evidence$2.combine(
+                      e1.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]]
+                        .err,
+                    e2.err)
+                  )
+                case _ =>
+                  e1.asInstanceOf[lab1.trackedparam.data.Result[U, F]]
+              }
+        }
+      ):lab1.trackedparam.data.Result[U, F]
+    inline def findOk[U >: Result.this.T <: Any,
+      @WitnessNames(["evidence$1" : String]) F >: Result.this.E <: Any](
+      inline other: lab1.trackedparam.data.Result[U, F])(using
+      evidence$1:
+        lab1.trackedparam.typeclass.Semigroup
+          {
+            type Self = F
+          }
+    ): lab1.trackedparam.data.Result[U, F] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            o:lab1.trackedparam.data.Result.Ok[T]
+          case e1 @ _ =>
+            other match
+              {
+                case o @ _:lab1.trackedparam.data.Ok[U] =>
+                  o:lab1.trackedparam.data.Result.Ok[U]
+                case e2 @ _ =>
+                  new lab1.trackedparam.data.Err[F](
+                    evidence$1.combine(
+                      e1.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]]
+                        .err,
+                    e2.asInstanceOf[lab1.trackedparam.data.Err[F]].err)
+                  )
+              }
+        }
+      ):lab1.trackedparam.data.Result[U, F]
+    inline def andThen[U >: Nothing <: Any, F >: Result.this.E <: Any](
+      inline f: T => lab1.trackedparam.data.Result[U, F]):
+      lab1.trackedparam.data.Result[U, F] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            f.apply(o.value)
+          case e @ _ =>
+            e.asInstanceOf[lab1.trackedparam.data.Result[U, F]]
+        }
+      ):lab1.trackedparam.data.Result[U, F]
+    inline def andThenUnion[U >: Nothing <: Any, F >: Nothing <: Any](
+      inline f: T => lab1.trackedparam.data.Result[U, F]):
+      lab1.trackedparam.data.Result[U, Result.this.E | F] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            f.apply(o.value)
+          case e @ _ =>
+            e.asInstanceOf[lab1.trackedparam.data.Result[U, Result.this.E | F]]
+        }
+      ):lab1.trackedparam.data.Result[U, E | F]
+    @experimental def flatMap[U >: Nothing <: Any, F >: Result.this.E <: Any](
+      f: T => lab1.trackedparam.data.Result[U, F]):
+      lab1.trackedparam.data.Result[U, F] = this.andThen[U, F](f)
+    @experimental def flatMapUnion[U >: Nothing <: Any, F >: Nothing <: Any](
+      f: T => lab1.trackedparam.data.Result[U, F]):
+      lab1.trackedparam.data.Result[U, Result.this.E | F] =
+      this.andThenUnion[U, F](f)
+    inline def ensure[F >: Result.this.E <: Any](inline onErr: F)(
+      inline p: T => Boolean): lab1.trackedparam.data.Result[Result.this.T, F]
+       =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] if
+            p.apply(o.value).unary_! =>
+            new lab1.trackedparam.data.Err[F](onErr)
+          case other @ _ =>
+            other:lab1.trackedparam.data.Result[T, E]
+        }
+      ):lab1.trackedparam.data.Result[T, F]
+    inline def ensureUnion[F >: Nothing <: Any](inline onErr: F)(
+      inline p: T => Boolean):
+      lab1.trackedparam.data.Result[Result.this.T, Result.this.E | F] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] if
+            p.apply(o.value).unary_! =>
+            new lab1.trackedparam.data.Err[F](onErr)
+          case other @ _ =>
+            other:lab1.trackedparam.data.Result[T, E]
+        }
+      ):lab1.trackedparam.data.Result[T, E | F]
+    inline def ensureOr[F >: Result.this.E <: Any](inline onErr: T => F)(
+      inline p: T => Boolean): lab1.trackedparam.data.Result[Result.this.T, F]
+       =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] if
+            p.apply(o.value).unary_! =>
+            new lab1.trackedparam.data.Err[F](onErr.apply(o.value))
+          case other @ _ =>
+            other:lab1.trackedparam.data.Result[T, E]
+        }
+      ):lab1.trackedparam.data.Result[T, F]
+    inline def ensureOrUnion[F >: Nothing <: Any](inline onErr: T => F)(
+      inline p: T => Boolean):
+      lab1.trackedparam.data.Result[Result.this.T, Result.this.E | F] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] if
+            p.apply(o.value).unary_! =>
+            new lab1.trackedparam.data.Err[F](onErr.apply(o.value))
+          case other @ _ =>
+            other:lab1.trackedparam.data.Result[T, E]
+        }
+      ):lab1.trackedparam.data.Result[T, E | F]
+    inline def filterOrElse[F >: Result.this.E <: Any](inline p: T => Boolean,
+      inline default: F): lab1.trackedparam.data.Result[Result.this.T, F] =
+      this.ensure[F](default)(p):lab1.trackedparam.data.Result[T, F]
+    inline def filterOrElseUnion[F >: Nothing <: Any](inline p: T => Boolean,
+      inline default: F):
+      lab1.trackedparam.data.Result[Result.this.T, Result.this.E | F] =
+      this.ensureUnion[F](default)(p):lab1.trackedparam.data.Result[T, E | F]
+    @experimental inline def flatten[U >: Nothing <: Any,
+      F >: Result.this.E <: Any](using
+      @implicitNotFound("${T} is not a Result[${U}, ${F}]") ev:
+        <:<[Result.this.T, lab1.trackedparam.data.Result[U, F]]
+    ): lab1.trackedparam.data.Result[U, F] =
+      this.andThen[U, F](ev):lab1.trackedparam.data.Result[U, F]
+    @experimental inline def flattenUnion[U >: Nothing <: Any,
+      F >: Nothing <: Any](using
+      @implicitNotFound("${T} is not a Result[${U}, ${F}]") ev:
+        <:<[Result.this.T, lab1.trackedparam.data.Result[U, F]]
+    ): lab1.trackedparam.data.Result[U, Result.this.E | F] =
+      this.andThenUnion[U, F](ev):lab1.trackedparam.data.Result[U, E | F]
+    @experimental inline def flatten[U >: Nothing <: Any,
+      F >: Result.this.E <: Any](inline defaultErr: F)(using
+      @implicitNotFound("${T} is not an Option[${U}]") ev:
+        <:<[Result.this.T, Option[U]]
+    ): lab1.trackedparam.data.Result[U, F] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            ev.apply(o.value) match
+              {
+                case Some.unapply[U](u @ _):Some[U] =>
+                  new lab1.trackedparam.data.Ok[U](u)
+                case None =>
+                  new lab1.trackedparam.data.Err[F](defaultErr)
+              }
+          case e @ _ =>
+            e.asInstanceOf[lab1.trackedparam.data.Result[U, F]]
+        }
+      ):lab1.trackedparam.data.Result[U, F]
+    @experimental inline def flattenUnion[U >: Nothing <: Any,
+      F >: Nothing <: Any](inline defaultErr: F)(using
+      @implicitNotFound("${T} is not an Option[${U}]") ev:
+        <:<[Result.this.T, Option[U]]
+    ): lab1.trackedparam.data.Result[U, Result.this.E | F] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            ev.apply(o.value) match
+              {
+                case Some.unapply[U](u @ _):Some[U] =>
+                  new lab1.trackedparam.data.Ok[U](u)
+                case None =>
+                  new lab1.trackedparam.data.Err[F](defaultErr)
+              }
+          case e @ _ =>
+            e.asInstanceOf[lab1.trackedparam.data.Result[U, Result.this.E | F]]
+        }
+      ):lab1.trackedparam.data.Result[U, E | F]
+    inline def transform[U >: Nothing <: Any, F >: Nothing <: Any](
+      inline fok: T => lab1.trackedparam.data.Result[U, F],
+      inline ferr: E => lab1.trackedparam.data.Result[U, F]):
+      lab1.trackedparam.data.Result[U, F] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            fok.apply(o.value)
+          case e @ _ =>
+            ferr.apply(
+              e.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]].err)
+        }
+      ):lab1.trackedparam.data.Result[U, F]
+    inline def swap: lab1.trackedparam.data.Result[Result.this.E, Result.this.T]
+       =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            new lab1.trackedparam.data.Err[T](o.value)
+          case e @ _ =>
+            new lab1.trackedparam.data.Ok[E](
+              e.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]].err)
+        }
+      ):lab1.trackedparam.data.Result[E, T]
+    inline def handleErr[U >: Result.this.T <: Any, F >: Nothing <: Any](
+      inline rf: E => lab1.trackedparam.data.Result[U, F]):
+      lab1.trackedparam.data.Result[U, F] =
+      (this match
+        {
+          case e @ _:lab1.trackedparam.data.Err[Result.this.E] =>
+            rf.apply(e.err)
+          case o @ _ =>
+            o.asInstanceOf[lab1.trackedparam.data.Result[U, F]]
+        }
+      ):lab1.trackedparam.data.Result[U, F]
+    @experimental inline def joinOk[U >: Nothing <: Any,
+      F >: Result.this.E <: Any](using
+      @implicitNotFound("${T} is not a Result[${U}, ${F}]") ev:
+        <:<[Result.this.T, lab1.trackedparam.data.Result[U, F]]
+    ): lab1.trackedparam.data.Result[U, F] =
+      this.andThen[U, F](ev):lab1.trackedparam.data.Result[U, F]
+    @experimental inline def joinOkUnion[U >: Nothing <: Any,
+      F >: Nothing <: Any](using
+      @implicitNotFound("${T} is not a Result[${U}, ${F}]") ev:
+        <:<[Result.this.T, lab1.trackedparam.data.Result[U, F]]
+    ): lab1.trackedparam.data.Result[U, Result.this.E | F] =
+      this.andThenUnion[U, F](ev):lab1.trackedparam.data.Result[U, E | F]
+    inline def joinErr[U >: Result.this.T <: Any, F >: Nothing <: Any](using
+      @implicitNotFound("${E} is not a Result[${U}, ${F}]") ev:
+        <:<[Result.this.E, lab1.trackedparam.data.Result[U, F]]
+    ): lab1.trackedparam.data.Result[U, F] =
+      this.handleErr[U, F](ev):lab1.trackedparam.data.Result[U, F]
+    inline def orElse[U >: Result.this.T <: Any, F >: Nothing <: Any](
+      inline default: lab1.trackedparam.data.Result[U, F]):
+      lab1.trackedparam.data.Result[U, F] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            o:lab1.trackedparam.data.Result.Ok[T]
+          case _ =>
+            default
+        }
+      ):lab1.trackedparam.data.Result[U, F]
+    @experimental inline def or[U >: Result.this.T <: Any,
+      F >: Result.this.E <: Any](
+      inline default: lab1.trackedparam.data.Result[U, F]):
+      lab1.trackedparam.data.Result[U, F] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            o:lab1.trackedparam.data.Result.Ok[T]
+          case _ =>
+            default
+        }
+      ):lab1.trackedparam.data.Result[U, F]
+    @experimental def and[U >: Nothing <: Any, F >: Result.this.E <: Any](
+      other:
+        ->
+          lab1.trackedparam.data.Result[U, F] @retainsByName[
+            _root_.scala.caps.any.type]
+    ): lab1.trackedparam.data.Result[Tuple2[Result.this.T, U], F] =
+      this match
+        {
+          case o1 @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            other match
+              {
+                case o2 @ _:lab1.trackedparam.data.Ok[U] =>
+                  new lab1.trackedparam.data.Ok[(T, U)](
+                    Tuple2.apply[T, U](o1.value, o2.value))
+                case e2 @ _ =>
+                  e2.asInstanceOf[
+                    lab1.trackedparam.data.Result[Tuple2[Result.this.T, U], F]]
+              }
+          case e1 @ _ =>
+            e1.asInstanceOf[
+              lab1.trackedparam.data.Result[Tuple2[Result.this.T, U], F]]
+        }
+    @experimental def andUnion[U >: Nothing <: Any, F >: Nothing <: Any](
+      other:
+        ->
+          lab1.trackedparam.data.Result[U, F] @retainsByName[
+            _root_.scala.caps.any.type]
+    ):
+      lab1.trackedparam.data.Result[Tuple2[Result.this.T, U], Result.this.E | F]
+       =
+      this match
+        {
+          case o1 @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            other match
+              {
+                case o2 @ _:lab1.trackedparam.data.Ok[U] =>
+                  new lab1.trackedparam.data.Ok[(T, U)](
+                    Tuple2.apply[T, U](o1.value, o2.value))
+                case e2 @ _ =>
+                  e2.asInstanceOf[
+                    lab1.trackedparam.data.Result[Tuple2[Result.this.T, U],
+                      Result.this.E | F]
+                  ]
+              }
+          case e1 @ _ =>
+            e1.asInstanceOf[
+              lab1.trackedparam.data.Result[Tuple2[Result.this.T, U],
+                Result.this.E | F]
+            ]
+        }
+    @experimental def andTrace[U >: Nothing <: Any, F >: Nothing <: Any](
+      other:
+        ->
+          lab1.trackedparam.data.Result[U, F] @retainsByName[
+            _root_.scala.caps.any.type]
+    ):
+      lab1.trackedparam.data.Result[Tuple2[Result.this.T, U],
+        Either[Result.this.E, F]]
+     =
+      this match
+        {
+          case e @ _:lab1.trackedparam.data.Err[Result.this.E] =>
+            new lab1.trackedparam.data.Err[Left[E, Nothing]](
+              Left.apply[E, Nothing](e.err))
+          case o1 @ _ =>
+            other match
+              {
+                case e @ _:lab1.trackedparam.data.Err[F] =>
+                  new lab1.trackedparam.data.Err[Right[Nothing, F]](
+                    Right.apply[Nothing, F](e.err))
+                case o2 @ _ =>
+                  new lab1.trackedparam.data.Ok[(T, U)](
+                    Tuple2.apply[T, U](
+                      o1.asInstanceOf[lab1.trackedparam.data.Ok[Result.this.T]].
+                        value,
+                      o2.asInstanceOf[lab1.trackedparam.data.Ok[U]].value)
+                  )
+              }
+        }
+    @experimental def zip[U >: Nothing <: Any, F >: Result.this.E <: Any](
+      other: lab1.trackedparam.data.Result[U, F]):
+      lab1.trackedparam.data.Result[Tuple2[Result.this.T, U], List[F]] =
+      this match
+        {
+          case o1 @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            other match
+              {
+                case o2 @ _:lab1.trackedparam.data.Ok[U] =>
+                  new lab1.trackedparam.data.Ok[(T, U)](
+                    Tuple2.apply[T, U](o1.value, o2.value))
+                case e2 @ _ =>
+                  new lab1.trackedparam.data.Err[List[F]](
+                    {
+                      val elem$1: F =
+                        e2.asInstanceOf[lab1.trackedparam.data.Err[F]].err
+                      Nil.::[F](elem$1)
+                    }
+                  )
+              }
+          case e1 @ _ =>
+            val err1: E =
+              e1.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]].err
+            other match
+              {
+                case e2 @ _:lab1.trackedparam.data.Err[F] =>
+                  new lab1.trackedparam.data.Err[List[F]](
+                    Nil.::[F](e2.err).::[F](err1))
+                case _ =>
+                  new lab1.trackedparam.data.Err[List[E]](Nil.::[E](err1))
+              }
+        }
+    @experimental def zipUnion[U >: Nothing <: Any, F >: Nothing <: Any](
+      other: lab1.trackedparam.data.Result[U, F]):
+      lab1.trackedparam.data.Result[Tuple2[Result.this.T, U],
+        List[Result.this.E | F]]
+     =
+      this match
+        {
+          case o1 @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            other match
+              {
+                case o2 @ _:lab1.trackedparam.data.Ok[U] =>
+                  new lab1.trackedparam.data.Ok[(T, U)](
+                    Tuple2.apply[T, U](o1.value, o2.value))
+                case e2 @ _ =>
+                  new lab1.trackedparam.data.Err[List[F]](
+                    {
+                      val elem$2: F =
+                        e2.asInstanceOf[lab1.trackedparam.data.Err[F]].err
+                      Nil.::[F](elem$2)
+                    }
+                  )
+              }
+          case e1 @ _ =>
+            val err1: Result.this.E | F =
+              e1.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]].err
+            other match
+              {
+                case e2 @ _:lab1.trackedparam.data.Err[F] =>
+                  new lab1.trackedparam.data.Err[List[F | E]](
+                    Nil.::[F](e2.err).::[F | E](err1))
+                case _ =>
+                  new lab1.trackedparam.data.Err[List[E | F]](
+                    Nil.::[E | F](err1))
+              }
+        }
+    @experimental def cons[Ts >: Nothing <: Tuple, F >: Result.this.E <: Any](
+      tail: lab1.trackedparam.data.Result[Ts, List[F]]):
+      lab1.trackedparam.data.Result[*:[Result.this.T, Ts], List[F]] =
+      this match
+        {
+          case o1 @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            tail match
+              {
+                case o2 @ _:lab1.trackedparam.data.Ok[Ts] =>
+                  new lab1.trackedparam.data.Ok[T *: Ts](
+                    o2.value.*:[T, Ts](o1.value))
+                case e2 @ _ =>
+                  e2.asInstanceOf[
+                    lab1.trackedparam.data.Result[*:[Result.this.T, Ts], List[F]
+                      ]
+                  ]
+              }
+          case e1 @ _ =>
+            val err1: E =
+              e1.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]].err
+            tail match
+              {
+                case e2 @ _:lab1.trackedparam.data.Err[List[F]] =>
+                  new lab1.trackedparam.data.Err[List[F]](e2.err.::[F](err1))
+                case _ =>
+                  new lab1.trackedparam.data.Err[List[E]](Nil.::[E](err1))
+              }
+        }
+    inline def getOrElse[U >: Result.this.T <: Any](inline default: U): U =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            o.value:T
+          case _ =>
+            default
+        }
+      ):U
+    inline def valueOr[U >: Result.this.T <: Any](inline f: E => U): U =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            o.value:T
+          case e @ _ =>
+            f.apply(
+              e.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]].err)
+        }
+      ):U
+    inline def fold[O >: Nothing <: Any](inline fok: T => O, inline ferr: E => O
+      ): O =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            fok.apply(o.value)
+          case e @ _ =>
+            ferr.apply(
+              e.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]].err)
+        }
+      ):O
+    @experimental inline def orNull: Result.this.T | Null =
+      this.getOrElse[T | Null](null):(T | Null)
+    inline def to[V >: Nothing <: Any](using
+      fromResult:
+        lab1.trackedparam.data.FromResult[Result.this.T, Result.this.E, V]
+    ): V = fromResult.apply(this):V
+    inline def toOption: Option[Result.this.T] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            Some.apply[T](o.value)
+          case _ =>
+            None
+        }
+      ):Option[T]
+    inline def errOption: Option[Result.this.E] =
+      (this match
+        {
+          case e @ _:lab1.trackedparam.data.Err[Result.this.E] =>
+            Some.apply[E](e.err)
+          case _ =>
+            None
+        }
+      ):Option[E]
+    inline def toEither: Either[Result.this.E, Result.this.T] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            Right.apply[Nothing, T](o.value)
+          case e @ _ =>
+            Left.apply[E, Nothing](
+              e.asInstanceOf[lab1.trackedparam.data.Err[Result.this.E]].err)
+        }
+      ):Either[E, T]
+    inline def withEither[U >: Nothing <: Any, F >: Nothing <: Any](
+      inline f: Either[E, T] => Either[F, U]):
+      lab1.trackedparam.data.Result[U, F] =
+      lab1.trackedparam.data.Result.fromEither[U, F](f.apply(this.toEither)):
+        lab1.trackedparam.data.Result[U, F]
+    inline def toSeq: scala.collection.immutable.Seq[Result.this.T] =
+      (this match
+        {
+          case o @ _:lab1.trackedparam.data.Ok[Result.this.T] =>
+            scala.collection.immutable.Seq.apply[T]([o.value : T]*)
+          case _ =>
+            scala.collection.immutable.Seq.empty[Nothing]
+        }
+      ):Seq[T]
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    lazy module val Result: lab1.trackedparam.data.Result =
+    new lab1.trackedparam.data.Result()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    module class Result() extends Object(), scala.deriving.Mirror.Sum {
+    this: lab1.trackedparam.data.Result.type =>
+    private def writeReplace(): AnyRef =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.trackedparam.data.Result.type])
+    final case class Ok[T >: Nothing <: Any](value: T) extends
+      lab1.trackedparam.data.Result[Ok.this.T, Nothing]() {
+      +T
+      val value: T
+      override def hashCode(): Int =
+        scala.util.hashing.MurmurHash3.productHash(this, -1381501246, true)
+      override def equals(x$0: Any): Boolean =
+        (this eq x$0.$asInstanceOf[Object]) ||
+          (x$0 match
+            {
+              case x$0 @ _:lab1.trackedparam.data.Result.Ok[T] @unchecked =>
+                this.value == x$0.value
+              case _ => false
+            }
+          )
+      override def toString(): String =
+        scala.runtime.ScalaRunTime._toString(this)
+      override def canEqual(that: Any): Boolean =
+        that.isInstanceOf[lab1.trackedparam.data.Result.Ok[T] @unchecked]
+      override def productArity: Int = 1
+      override def productPrefix: String = "Ok"
+      override def productElement(n: Int): Any =
+        n match
+          {
+            case 0 => this._1
+            case _ => throw new IndexOutOfBoundsException(n)
+          }
+      override def productElementName(n: Int): String =
+        n match
+          {
+            case 0 => "value"
+            case _ => throw new IndexOutOfBoundsException(n)
+          }
+      def copy[T](value: T): lab1.trackedparam.data.Result.Ok[T] =
+        new lab1.trackedparam.data.Result.Ok[T](value)
+      def copy$default$1[T]: T = Ok.this.value
+      def ordinal: Int = 0
+      def _1: T = this.value
+    }
+    final case class Err[E >: Nothing <: Any](err: E) extends
+      lab1.trackedparam.data.Result[Nothing, Err.this.E]() {
+      +E
+      val err: E
+      override def hashCode(): Int =
+        scala.util.hashing.MurmurHash3.productHash(this, 4391943, true)
+      override def equals(x$0: Any): Boolean =
+        (this eq x$0.$asInstanceOf[Object]) ||
+          (x$0 match
+            {
+              case x$0 @ _:lab1.trackedparam.data.Result.Err[E] @unchecked =>
+                this.err == x$0.err
+              case _ => false
+            }
+          )
+      override def toString(): String =
+        scala.runtime.ScalaRunTime._toString(this)
+      override def canEqual(that: Any): Boolean =
+        that.isInstanceOf[lab1.trackedparam.data.Result.Err[E] @unchecked]
+      override def productArity: Int = 1
+      override def productPrefix: String = "Err"
+      override def productElement(n: Int): Any =
+        n match
+          {
+            case 0 => this._1
+            case _ => throw new IndexOutOfBoundsException(n)
+          }
+      override def productElementName(n: Int): String =
+        n match
+          {
+            case 0 => "err"
+            case _ => throw new IndexOutOfBoundsException(n)
+          }
+      def copy[E](err: E): lab1.trackedparam.data.Result.Err[E] =
+        new lab1.trackedparam.data.Result.Err[E](err)
+      def copy$default$1[E]: E = Err.this.err
+      def ordinal: Int = 1
+      def _1: E = this.err
+    }
+    def fromOrdinal(ordinal: Int):
+      lab1.trackedparam.data.Result[? >: Nothing <: Any, ? >: Nothing <: Any] =
+      throw
+        new NoSuchElementException(
+          "enum lab1.trackedparam.data.Result has no case with ordinal: " +
+            ordinal.toString()
+        )
+    final lazy module val Ok: lab1.trackedparam.data.Result.Ok =
+      new lab1.trackedparam.data.Result.Ok()
+    final module class Ok() extends Object(), scala.deriving.Mirror.Product {
+      this: lab1.trackedparam.data.Result.Ok.type =>
+      private def writeReplace(): AnyRef =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.trackedparam.data.Result.Ok.type])
+      def apply[T](value: T): lab1.trackedparam.data.Result.Ok[T] =
+        new lab1.trackedparam.data.Result.Ok[T](value)
+      def unapply[T](x$1: lab1.trackedparam.data.Result.Ok[T]):
+        lab1.trackedparam.data.Result.Ok[T] = x$1
+      final val unit: lab1.trackedparam.data.Result[Unit, Nothing] =
+        lab1.trackedparam.data.Result.Ok.apply[Unit](()):
+          lab1.trackedparam.data.Result[Unit, Nothing]
+      type MirroredMonoType = lab1.trackedparam.data.Result.Ok[? <: AnyKind]
+      def fromProduct(x$0: Product):
+        lab1.trackedparam.data.Result.Ok.MirroredMonoType =
+        {
+          val value$1: Any = x$0.productElement(0)
+          new lab1.trackedparam.data.Result.Ok[Any](value$1)
+        }
+    }
+    final lazy module val Err: lab1.trackedparam.data.Result.Err =
+      new lab1.trackedparam.data.Result.Err()
+    final module class Err() extends Object(), scala.deriving.Mirror.Product {
+      this: lab1.trackedparam.data.Result.Err.type =>
+      private def writeReplace(): AnyRef =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.trackedparam.data.Result.Err.type])
+      def apply[E](err: E): lab1.trackedparam.data.Result.Err[E] =
+        new lab1.trackedparam.data.Result.Err[E](err)
+      def unapply[E](x$1: lab1.trackedparam.data.Result.Err[E]):
+        lab1.trackedparam.data.Result.Err[E] = x$1
+      final val unit: lab1.trackedparam.data.Result[Nothing, Unit] =
+        lab1.trackedparam.data.Result.Err.apply[Unit](()):
+          lab1.trackedparam.data.Result[Nothing, Unit]
+      type MirroredMonoType = lab1.trackedparam.data.Result.Err[? <: AnyKind]
+      def fromProduct(x$0: Product):
+        lab1.trackedparam.data.Result.Err.MirroredMonoType =
+        {
+          val err$1: Any = x$0.productElement(0)
+          new lab1.trackedparam.data.Result.Err[Any](err$1)
+        }
+    }
+    extension [T >: Nothing <: Any](ok: lab1.trackedparam.data.Result.Ok[T])
+      inline def intoOk: T = ok.value:T
+    extension [T >: Nothing <: Any](ok: lab1.trackedparam.data.Result.Ok[T])
+      inline def withErr[E >: Nothing <: Any]:
+      lab1.trackedparam.data.Result[T, E] =
+      ok:lab1.trackedparam.data.Result[T, E]
+    extension [E >: Nothing <: Any](err: lab1.trackedparam.data.Result.Err[E])
+      inline def intoErr: E = err.err:E
+    extension [E >: Nothing <: Any](err: lab1.trackedparam.data.Result.Err[E])
+      inline def withOk[T >: Nothing <: Any]:
+      lab1.trackedparam.data.Result[T, E] =
+      err:lab1.trackedparam.data.Result[T, E]
+    inline def ok[T >: Nothing <: Any, E >: Nothing <: Any](value: T):
+      lab1.trackedparam.data.Result[T, E] =
+      new Ok[T](value):lab1.trackedparam.data.Result[T, E]
+    inline def err[T >: Nothing <: Any, E >: Nothing <: Any](err: E):
+      lab1.trackedparam.data.Result[T, E] =
+      new Err[E](err):lab1.trackedparam.data.Result[T, E]
+    inline def map2[A >: Nothing <: Any, B >: Nothing <: Any,
+      R >: Nothing <: Any,
+      @WitnessNames(["evidence$1" : String]) E >: Nothing <: Any](
+      a: lab1.trackedparam.data.Result[A, E],
+      b: lab1.trackedparam.data.Result[B, E])(inline f: (A, B) => R)(using
+      evidence$1:
+        lab1.trackedparam.typeclass.Semigroup
+          {
+            type Self = E
+          }
+    ): lab1.trackedparam.data.Result[R, E] =
+      a.map2[B, R, E](b)(f)(evidence$1):lab1.trackedparam.data.Result[R, E]
+    inline def cond[T >: Nothing <: Any, E >: Nothing <: Any](test: Boolean,
+      inline ok: T, inline err: E): lab1.trackedparam.data.Result[T, E] =
+      (if test then new Ok[T](ok) else new Err[E](err)):
+        lab1.trackedparam.data.Result[T, E]
+    inline def from[T >: Nothing <: Any, E >: Nothing <: Any,
+      V >: Nothing <: Any](v: V)(using
+      toResult: lab1.trackedparam.data.ToResult[T, E, V]):
+      lab1.trackedparam.data.Result[T, E] =
+      toResult.apply(v):lab1.trackedparam.data.Result[T, E]
+    inline def fromEither[T >: Nothing <: Any, E >: Nothing <: Any](
+      either: Either[E, T]): lab1.trackedparam.data.Result[T, E] =
+      (either match
+        {
+          case Right.unapply[E, T](t @ _):Right[E, T] =>
+            new Ok[T](t)
+          case Left.unapply[E, T](e @ _):Left[E, T] =>
+            new Err[E](e)
+        }
+      ):lab1.trackedparam.data.Result[T, E]
+    inline def fromOption[T >: Nothing <: Any, E >: Nothing <: Any](
+      option: Option[T], inline ifNone: E): lab1.trackedparam.data.Result[T, E]
+       =
+      (option match
+        {
+          case Some.unapply[T](t @ _):Some[T] =>
+            new Ok[T](t)
+          case None =>
+            new Err[E](ifNone)
+        }
+      ):lab1.trackedparam.data.Result[T, E]
+    final class EvalOps private[Result]() extends Object(), caps.Pure {
+      extension [A >: Nothing <: Any, E >: Nothing <: Any](
+        inline result: lab1.trackedparam.data.Result[A, E])(using
+        label: scala.util.boundary.Label[lab1.trackedparam.data.Result.Err[E]])
+        inline def ok: A =
+        (result match
+          {
+            case o @ _:lab1.trackedparam.data.Result.Ok[A] =>
+              o.value:A
+            case e @ _:lab1.trackedparam.data.Result.Err[E] =>
+              scala.util.boundary.break[lab1.trackedparam.data.Result.Err[E]](e)
+                (label)
+          }
+        ):A
+      extension [A >: Nothing <: Any, E >: Nothing <: Any](
+        inline result: lab1.trackedparam.data.Result[A, E])(using
+        label: scala.util.boundary.Label[lab1.trackedparam.data.Result.Err[E]])
+        inline def bind: A = this.ok[A, E](result)(label):A
+      extension [E >: Nothing <: Any](
+        inline result: lab1.trackedparam.data.Result[Unit, E])(using
+        label: scala.util.boundary.Label[lab1.trackedparam.data.Result.Err[E]])
+        inline def check: Unit =
+        (result match
+          {
+            case e @ _:lab1.trackedparam.data.Result.Err[E] =>
+              scala.util.boundary.break[lab1.trackedparam.data.Result.Err[E]](e)
+                (label)
+            case _ =>
+              ()
+          }
+        ):Unit
+    }
+    private[this] val evalOpsInstance: lab1.trackedparam.data.Result.EvalOps =
+      new lab1.trackedparam.data.Result.EvalOps()
+    @publicInBinary private[Result] def evalOps:
+      lab1.trackedparam.data.Result.EvalOps =
+      lab1.trackedparam.data.Result.evalOpsInstance
+    final class UnfoldOps private[Result]() extends Object(), caps.Pure {
+      extension [A >: Nothing <: Any, E >: Nothing <: Any](
+        inline result: lab1.trackedparam.data.Result[A, E]) inline def ok[
+        R >: Nothing <: Any](using label: scala.util.boundary.Label[R],
+        onErr: E => R): A =
+        (result match
+          {
+            case o @ _:lab1.trackedparam.data.Result.Ok[A] =>
+              o.value:A
+            case e @ _:lab1.trackedparam.data.Result.Err[E] =>
+              scala.util.boundary.break[R](onErr.apply(e.err))(label)
+          }
+        ):A
+      inline def raise[E >: Nothing <: Any, R >: Nothing <: Any](inline error: E
+        )(using label: scala.util.boundary.Label[R], onErr: E => R): Nothing =
+        scala.util.boundary.break[R](onErr.apply(error))(label):Nothing
+    }
+    private[this] val unfoldOpsInstance: lab1.trackedparam.data.Result.UnfoldOps
+       = new lab1.trackedparam.data.Result.UnfoldOps()
+    @publicInBinary private[Result] def unfoldOps:
+      lab1.trackedparam.data.Result.UnfoldOps =
+      lab1.trackedparam.data.Result.unfoldOpsInstance
+    final lazy module val unfold: lab1.trackedparam.data.Result.unfold =
+      new lab1.trackedparam.data.Result.unfold()
+    final module class unfold() extends Object() {
+      this: lab1.trackedparam.data.Result.unfold.type =>
+      private def writeReplace(): AnyRef =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.trackedparam.data.Result.unfold.type])
+      inline def apply[T >: Nothing <: Any, E >: Nothing <: Any,
+        R >: Nothing <: Any](inline onOk: T => R, onErr: E => R)(
+        inline body:
+          (scala.util.boundary.Label[R], E => R,
+            lab1.trackedparam.data.Result.UnfoldOps) ?=> T
+      ): R =
+        scala.util.boundary.apply[R]((using label: scala.util.boundary.Label[R])
+           =>
+          onOk.apply(
+            body.apply(label, onErr, lab1.trackedparam.data.Result.unfoldOps))
+        ):R
+      inline def raise[E >: Nothing <: Any, R >: Nothing <: Any](inline error: E
+        )(using label: scala.util.boundary.Label[R], onErr: E => R): Nothing =
+        scala.util.boundary.break[R](onErr.apply(error))(label):Nothing
+    }
+    inline def apply[T >: Nothing <: Any, E >: Nothing <: Any](
+      inline body:
+        (scala.util.boundary.Label[lab1.trackedparam.data.Result[T, E]],
+          lab1.trackedparam.data.Result.EvalOps) ?=> T
+    ): lab1.trackedparam.data.Result[T, E] =
+      scala.util.boundary.apply[lab1.trackedparam.data.Result[T, E]]((using
+        label: scala.util.boundary.Label[lab1.trackedparam.data.Result[T, E]])
+         =>
+        lab1.trackedparam.data.Result.Ok.apply[T](
+          body.apply(label, lab1.trackedparam.data.Result.evalOps)):
+          lab1.trackedparam.data.Result[T, Nothing]
+      ):lab1.trackedparam.data.Result[T, E]
+    inline def task[E >: Nothing <: Any](
+      inline body:
+        (scala.util.boundary.Label[lab1.trackedparam.data.Result[Unit, E]],
+          lab1.trackedparam.data.Result.EvalOps) ?=> Unit
+    ): lab1.trackedparam.data.Result[Unit, E] =
+      scala.util.boundary.apply[lab1.trackedparam.data.Result[Unit, E]]((using
+        label: scala.util.boundary.Label[lab1.trackedparam.data.Result[Unit, E]]
+        ) =>
+        {
+          body.apply(label, lab1.trackedparam.data.Result.evalOps)
+          lab1.trackedparam.data.Result.Ok.unit
+        }
+      ):lab1.trackedparam.data.Result[Unit, E]
+    inline def raise[E >: Nothing <: Any](using
+      label: scala.util.boundary.Label[lab1.trackedparam.data.Result.Err[E]])(
+      inline error: E): Nothing =
+      scala.util.boundary.break[lab1.trackedparam.data.Result.Err[E]](
+        new Err[E](error))(label):Nothing
+    inline def break[T >: Nothing <: Any, E >: Nothing <: Any](using
+      label: scala.util.boundary.Label[lab1.trackedparam.data.Result[T, E]])(
+      inline result: lab1.trackedparam.data.Result[T, E]): Nothing =
+      scala.util.boundary.break[lab1.trackedparam.data.Result[T, E]](result)(
+        label):Nothing
+    inline def breakErr[E >: Nothing <: Any](using
+      label: scala.util.boundary.Label[lab1.trackedparam.data.Result.Err[E]])(
+      inline err: lab1.trackedparam.data.Result.Err[E]): Nothing =
+      scala.util.boundary.break[lab1.trackedparam.data.Result.Err[E]](err)(label
+        ):Nothing
+    final lazy module val eval: lab1.trackedparam.data.Result.eval =
+      new lab1.trackedparam.data.Result.eval()
+    final module class eval() extends Object() {
+      this: lab1.trackedparam.data.Result.eval.type =>
+      private def writeReplace(): AnyRef =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.trackedparam.data.Result.eval.type])
+      inline def raise[E >: Nothing <: Any](using
+        label: scala.util.boundary.Label[lab1.trackedparam.data.Result.Err[E]])(
+        inline error: E): Nothing =
+        scala.util.boundary.break[lab1.trackedparam.data.Result.Err[E]](
+          new Err[E](error))(label):Nothing
+      inline def break[T >: Nothing <: Any, E >: Nothing <: Any](using
+        label: scala.util.boundary.Label[lab1.trackedparam.data.Result[T, E]])(
+        inline result: lab1.trackedparam.data.Result[T, E]): Nothing =
+        scala.util.boundary.break[lab1.trackedparam.data.Result[T, E]](result)(
+          label):Nothing
+      inline def breakErr[E >: Nothing <: Any](using
+        label: scala.util.boundary.Label[lab1.trackedparam.data.Result.Err[E]])(
+        inline err: lab1.trackedparam.data.Result.Err[E]): Nothing =
+        scala.util.boundary.break[lab1.trackedparam.data.Result.Err[E]](err)(
+          label):Nothing
+    }
+    final lazy module val accumulate: lab1.trackedparam.data.Result.accumulate
+       = new lab1.trackedparam.data.Result.accumulate()
+    final module opaque class accumulate() extends Object() {
+      this: lab1.trackedparam.data.Result.accumulate.type =>
+      private def writeReplace(): AnyRef =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.trackedparam.data.Result.accumulate.type])
+      @publicInBinary final lazy module private[Result] val Missing:
+        lab1.trackedparam.data.Result.accumulate.Missing =
+        new lab1.trackedparam.data.Result.accumulate.Missing()
+      @publicInBinary final module private[Result] class Missing() extends
+        Object() {
+        this: lab1.trackedparam.data.Result.accumulate.Missing.type =>
+        private def writeReplace(): AnyRef =
+          new scala.runtime.ModuleSerializationProxy(
+            classOf[lab1.trackedparam.data.Result.accumulate.Missing.type])
+      }
+      opaque type Acc[+A >: Nothing <: Any] = Any
+      final lazy module val Acc: lab1.trackedparam.data.Result.accumulate.Acc =
+        new lab1.trackedparam.data.Result.accumulate.Acc()
+      final module class Acc() extends Object() {
+        this: lab1.trackedparam.data.Result.accumulate.Acc.type =>
+        private def writeReplace(): AnyRef =
+          new scala.runtime.ModuleSerializationProxy(
+            classOf[lab1.trackedparam.data.Result.accumulate.Acc.type])
+        @publicInBinary inline private[Result] def some[A >: Nothing <: Any](
+          inline a: A): lab1.trackedparam.data.Result.accumulate.Acc[A] =
+          a:lab1.trackedparam.data.Result.accumulate.Acc[A]
+        @publicInBinary private[Result] val none:
+          lab1.trackedparam.data.Result.accumulate.Acc[Nothing] =
+          lab1.trackedparam.data.Result.accumulate.Missing
+        extension [A >: Nothing <: Any](
+          self: lab1.trackedparam.data.Result.accumulate.Acc[A])
+          inline def toOption: Option[A] =
+          (if
+            self.asInstanceOf[AnyRef] eq
+              lab1.trackedparam.data.Result.accumulate.Missing
+           then None else Some.apply[A](self.asInstanceOf[A])):Option[A]
+        extension [A >: Nothing <: Any](
+          self: lab1.trackedparam.data.Result.accumulate.Acc[A]) inline def ok[
+          E >: Nothing <: Any](using
+          inline acc: lab1.trackedparam.data.Result.accumulate.Accumulator[E],
+          inline label:
+            scala.util.boundary.Label[lab1.trackedparam.data.Result.Err[E]]
+        ): A =
+          {
+            (if acc.hasErrors then
+              scala.util.boundary.break[lab1.trackedparam.data.Result.Err[E]](
+                acc.buildErr)(label)
+             else ())
+            self.asInstanceOf[A]
+          }:A
+      }
+      final class Accumulator[E >: Nothing <: Any]  @publicInBinary
+        private[Result](semigroup: is[E, lab1.trackedparam.typeclass.Semigroup])
+         extends Object(), caps.SharedCapability {
+        E
+        private val semigroup: E is lab1.trackedparam.typeclass.Semigroup
+        private[this] var state: Int = 0
+        private[this] var firstErr:
+          lab1.trackedparam.data.Result.Err[Accumulator.this.E] | Null = null
+        private[this] var secondErr: Any = null
+        private[this] var builder:
+          lab1.trackedparam.typeclass.Semigroup.Builder[Accumulator.this.E] |
+            Null
+         = null
+        def record(e: Accumulator.this.E): Unit =
+          {
+            val s: Int = this.state
+            if s == 0 then
+              {
+                this.state = 1
+                this.firstErr = new Err[E](e)
+              }
+             else
+              if s == 1 then
+                {
+                  this.state = 2
+                  this.secondErr = e
+                }
+               else
+                if s == 2 then
+                  {
+                    val b:
+                      lab1.trackedparam.typeclass.Semigroup.Builder[
+                        Accumulator.this.semigroup.Self]^{}
+                     =
+                      Accumulator.this.semigroup.newBuilder(
+                        nn[lab1.trackedparam.data.Result.Err[E]](this.firstErr).
+                          err
+                      )
+                    b.addOne(this.secondErr.asInstanceOf[Accumulator.this.E])
+                    b.addOne(e)
+                    this.builder = b
+                    this.firstErr = null
+                    this.secondErr = null
+                    this.state = 3
+                  }
+                 else
+                  nn[lab1.trackedparam.typeclass.Semigroup.Builder[E]](
+                    this.builder).addOne(e)
+          }
+        @publicInBinary private[Result] def recordExisting(
+          err: lab1.trackedparam.data.Result.Err[Accumulator.this.E]): Unit =
+          {
+            val s: Int = this.state
+            if s == 0 then
+              {
+                this.state = 1
+                this.firstErr = err
+              }
+             else
+              if s == 1 then
+                {
+                  this.state = 2
+                  this.secondErr = err.err
+                }
+               else
+                if s == 2 then
+                  {
+                    val b:
+                      lab1.trackedparam.typeclass.Semigroup.Builder[
+                        Accumulator.this.semigroup.Self]^{}
+                     =
+                      Accumulator.this.semigroup.newBuilder(
+                        nn[lab1.trackedparam.data.Result.Err[E]](this.firstErr).
+                          err
+                      )
+                    b.addOne(this.secondErr.asInstanceOf[Accumulator.this.E])
+                    b.addOne(err.err)
+                    this.builder = b
+                    this.firstErr = null
+                    this.secondErr = null
+                    this.state = 3
+                  }
+                 else
+                  nn[lab1.trackedparam.typeclass.Semigroup.Builder[E]](
+                    this.builder).addOne(err.err)
+          }
+        inline def ensure(test: Boolean, inline error: Accumulator.this.E): Unit
+           = (if test.unary_! then this.record(error) else ()):Unit
+        @publicInBinary private[Result] def hasErrors: Boolean = this.state != 0
+        @publicInBinary private[Result] def buildErr:
+          lab1.trackedparam.data.Result.Err[Accumulator.this.E] =
+          {
+            val s: Int = this.state
+            if s == 1 then
+              nn[lab1.trackedparam.data.Result.Err[E]](this.firstErr) else
+              if s == 2 then
+                new Err[E](
+                  Accumulator.this.semigroup.combine(
+                    nn[lab1.trackedparam.data.Result.Err[E]](this.firstErr).err
+                      ,
+                  this.secondErr.asInstanceOf[Accumulator.this.E])
+                )
+               else
+                new Err[E](
+                  nn[lab1.trackedparam.typeclass.Semigroup.Builder[E]](
+                    this.builder).result()
+                )
+          }
+        inline def checkpoint()(using
+          inline label:
+            scala.util.boundary.Label[
+              lab1.trackedparam.data.Result.Err[Accumulator.this.E]]
+        ): Unit =
+          (if this.hasErrors then
+            scala.util.boundary.break[lab1.trackedparam.data.Result.Err[E]](
+              this.buildErr)(label)
+           else ()):Unit
+        extension [A >: Nothing <: Any](
+          inline result: lab1.trackedparam.data.Result[A, Accumulator.this.E])
+          inline def acc: lab1.trackedparam.data.Result.accumulate.Acc[A] =
+          (result match
+            {
+              case o @ _:lab1.trackedparam.data.Result.Ok[A] =>
+                lab1.trackedparam.data.Result.accumulate.Acc.some[A](o.value)
+              case e @ _:lab1.trackedparam.data.Result.Err[Accumulator.this.E]
+                 =>
+                this.recordExisting(e)
+                lab1.trackedparam.data.Result.accumulate.Acc.none
+            }
+          ):lab1.trackedparam.data.Result.accumulate.Acc[A]
+        extension [A >: Nothing <: Any, E0 >: Nothing <: Any](
+          inline result: lab1.trackedparam.data.Result[A, E0])(using
+          factory: scala.collection.Factory[E0, Accumulator.this.E])
+          inline def accErr: lab1.trackedparam.data.Result.accumulate.Acc[A] =
+          (result match
+            {
+              case o @ _:lab1.trackedparam.data.Result.Ok[A] =>
+                lab1.trackedparam.data.Result.accumulate.Acc.some[A](o.value)
+              case e @ _:lab1.trackedparam.data.Result.Err[E0] =>
+                val b: scala.collection.mutable.Builder[E0, E] =
+                  factory.newBuilder
+                b += e.err
+                this.record(b.result())
+                lab1.trackedparam.data.Result.accumulate.Acc.none
+            }
+          ):lab1.trackedparam.data.Result.accumulate.Acc[A]
+      }
+      inline def apply[T >: Nothing <: Any,
+        @WitnessNames(["sg" : String]) E >: Nothing <: Any](
+        inline body:
+          (scala.util.boundary.Label[lab1.trackedparam.data.Result[T, E]],
+            lab1.trackedparam.data.Result.accumulate.Accumulator[E]) ?=> T
+      )(using
+        sg:
+          lab1.trackedparam.typeclass.Semigroup
+            {
+              type Self = E
+            }
+      ): lab1.trackedparam.data.Result[T, E] =
+        scala.util.boundary.apply[lab1.trackedparam.data.Result[T, E]]((using
+          label: scala.util.boundary.Label[lab1.trackedparam.data.Result[T, E]])
+           =>
+          {
+            val acc: lab1.trackedparam.data.Result.accumulate.Accumulator[E] =
+              new lab1.trackedparam.data.Result.accumulate.Accumulator[E](sg)
+            val result: T = body.apply(label, acc)
+            if acc.hasErrors then acc.buildErr else
+              lab1.trackedparam.data.Result.Ok.apply[T](result):
+                lab1.trackedparam.data.Result[T, Nothing]
+          }
+        ):lab1.trackedparam.data.Result[T, E]
+      def record[E >: Nothing <: Any](error: E)(using
+        acc: lab1.trackedparam.data.Result.accumulate.Accumulator[E]): Unit =
+        acc.record(error)
+      inline def ensure[E >: Nothing <: Any](test: Boolean, inline error: E)(
+        using acc: lab1.trackedparam.data.Result.accumulate.Accumulator[E]):
+        Unit = acc.ensure(test, error):Unit
+      inline def checkpoint[E >: Nothing <: Any](using
+        inline acc: lab1.trackedparam.data.Result.accumulate.Accumulator[E],
+        inline label:
+          scala.util.boundary.Label[lab1.trackedparam.data.Result.Err[E]]
+      ): Unit =
+        (if acc.hasErrors then
+          scala.util.boundary.break[lab1.trackedparam.data.Result.Err[E]](
+            acc.buildErr)(label)
+         else ()):Unit
+    }
+    def equiv[T >: Nothing <: Any, E >: Nothing <: Any](using
+      okEquiv: Equiv[T], errEquiv: Equiv[E]):
+      Equiv[lab1.trackedparam.data.Result[T, E]] = (
+      left: lab1.trackedparam.data.Result[T, E],
+      right: lab1.trackedparam.data.Result[T, E]) =>
+      {
+        Tuple2.apply[lab1.trackedparam.data.Result[T, E],
+          lab1.trackedparam.data.Result[T, E]](left, right) match
+          {
+            case
+              Tuple2.unapply[lab1.trackedparam.data.Result[T, E],
+                lab1.trackedparam.data.Result[T, E]](
+                lab1.trackedparam.data.Result.Ok.unapply[T](a @ _):
+                  lab1.trackedparam.data.Result.Ok[T],
+                lab1.trackedparam.data.Result.Ok.unapply[T](b @ _):
+                  lab1.trackedparam.data.Result.Ok[T]
+              )
+             =>
+              okEquiv.equiv(a, b)
+            case
+              Tuple2.unapply[lab1.trackedparam.data.Result[T, E],
+                lab1.trackedparam.data.Result[T, E]](
+                lab1.trackedparam.data.Result.Err.unapply[E](a @ _):
+                  lab1.trackedparam.data.Result.Err[E],
+                lab1.trackedparam.data.Result.Err.unapply[E](b @ _):
+                  lab1.trackedparam.data.Result.Err[E]
+              )
+             =>
+              errEquiv.equiv(a, b)
+            case _ =>
+              false
+          }
+      }
+    protected[lab1] trait TraverseBuilder[
+      CC[_ >: Nothing <: Any] >: Nothing <: Any, T >: Nothing <: Any]() extends
+      Object, scala.caps.Pure {
+      CC[_$1]
+      T
+      type Out >: Nothing <: Any
+      def newBuilder(sizeHint: Int):
+        scala.collection.mutable.Builder[TraverseBuilder.this.T,
+          TraverseBuilder.this.Out]
+    }
+    @Child[lab1.trackedparam.data.Result.TraverseBuilder.type] protected[lab1]
+      sealed trait LowPriorityTraverseBuilder() extends Object {
+      private[this] val fallbackInstance:
+        lab1.trackedparam.data.Result.TraverseBuilder[IterableOnce, Any] =
+        {
+          final class $anon() extends Object(), lab1.trackedparam.data.Result.
+            TraverseBuilder[IterableOnce, Any] {
+            type Out = List[Any]
+            def newBuilder(sizeHint: Int):
+              scala.collection.mutable.Builder[Any, List[Any]] =
+              List.newBuilder[Any]
+          }
+          new $anon():
+            lab1.trackedparam.data.Result.TraverseBuilder[IterableOnce, Any]{
+              type Out = List[Any]}
+        }
+      final given def iterableOnceFallback[
+        CC[X >: Nothing <: Any] >: Nothing <: IterableOnce[X],
+        T >: Nothing <: Any]:
+        lab1.trackedparam.data.Result.TraverseBuilder.Aux[CC, T, List[T]] =
+        this.fallbackInstance.asInstanceOf[
+          lab1.trackedparam.data.Result.TraverseBuilder.Aux[CC, T, List[T]]]
+    }
+    protected[lab1] final lazy module val TraverseBuilder:
+      lab1.trackedparam.data.Result.TraverseBuilder =
+      new lab1.trackedparam.data.Result.TraverseBuilder()
+    protected[lab1] final module class TraverseBuilder() extends Object(),
+      lab1.trackedparam.data.Result.LowPriorityTraverseBuilder {
+      this: lab1.trackedparam.data.Result.TraverseBuilder.type =>
+      private def writeReplace(): AnyRef =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.trackedparam.data.Result.TraverseBuilder.type])
+      type Aux[CC[_ >: Nothing <: Any] >: Nothing <: Any, T >: Nothing <: Any,
+        O >: Nothing <: Any] =
+        lab1.trackedparam.data.Result.TraverseBuilder[CC, T]
+          {
+            type Out = O
+          }
+      private[this] val listInstance:
+        lab1.trackedparam.data.Result.TraverseBuilder.Aux[List, Any, List[Any]]
+         =
+        {
+          final class $anon() extends Object(), lab1.trackedparam.data.Result.
+            TraverseBuilder[List, Any] {
+            type Out = List[Any]
+            def newBuilder(sizeHint: Int):
+              scala.collection.mutable.Builder[Any, List[Any]] =
+              List.newBuilder[Any]
+          }
+          new $anon():
+            lab1.trackedparam.data.Result.TraverseBuilder[List, Any]{
+              type Out = List[Any]}
+        }
+      private[this] val vectorInstance:
+        lab1.trackedparam.data.Result.TraverseBuilder.Aux[Vector, Any,
+          Vector[Any]]
+       =
+        {
+          final class $anon() extends Object(), lab1.trackedparam.data.Result.
+            TraverseBuilder[Vector, Any] {
+            type Out = Vector[Any]
+            def newBuilder(sizeHint: Int):
+              scala.collection.mutable.Builder[Any, Vector[Any]] =
+              Vector.newBuilder[Any]
+          }
+          new $anon():
+            lab1.trackedparam.data.Result.TraverseBuilder[Vector, Any]{
+              type Out = Vector[Any]}
+        }
+      private[this] val seqInstance:
+        lab1.trackedparam.data.Result.TraverseBuilder.Aux[Seq, Any,
+          scala.collection.immutable.Seq[Any]]
+       =
+        {
+          final class $anon() extends Object(), lab1.trackedparam.data.Result.
+            TraverseBuilder[Seq, Any] {
+            type Out = scala.collection.immutable.Seq[Any]
+            def newBuilder(sizeHint: Int):
+              scala.collection.mutable.Builder[Any,
+                scala.collection.immutable.Seq[Any]]
+             = scala.collection.immutable.Seq.newBuilder[Any]
+          }
+          new $anon():
+            lab1.trackedparam.data.Result.TraverseBuilder[Seq, Any]{
+              type Out = Seq[Any]}
+        }
+      final given def listBuilder[T >: Nothing <: Any]:
+        lab1.trackedparam.data.Result.TraverseBuilder.Aux[List, T, List[T]] =
+        lab1.trackedparam.data.Result.TraverseBuilder.listInstance.asInstanceOf[
+          lab1.trackedparam.data.Result.TraverseBuilder.Aux[List, T, List[T]]]
+      final given def vectorBuilder[T >: Nothing <: Any]:
+        lab1.trackedparam.data.Result.TraverseBuilder.Aux[Vector, T, Vector[T]]
+         =
+        lab1.trackedparam.data.Result.TraverseBuilder.vectorInstance.
+          asInstanceOf[
+          lab1.trackedparam.data.Result.TraverseBuilder.Aux[Vector, T, Vector[T]
+            ]
+        ]
+      final given def seqBuilder[T >: Nothing <: Any]:
+        lab1.trackedparam.data.Result.TraverseBuilder.Aux[Seq, T,
+          scala.collection.immutable.Seq[T]]
+       =
+        lab1.trackedparam.data.Result.TraverseBuilder.seqInstance.asInstanceOf[
+          lab1.trackedparam.data.Result.TraverseBuilder.Aux[Seq, T,
+            scala.collection.immutable.Seq[T]]
+        ]
+      final given def iterableFactory[
+        CC[X >: Nothing <: Any] >: Nothing <: Iterable[X], T >: Nothing <: Any](
+        using fac: scala.collection.Factory[T, CC[T]]):
+        lab1.trackedparam.data.Result.TraverseBuilder.Aux[CC, T, CC[T]] =
+        {
+          final class $anon() extends Object(), lab1.trackedparam.data.Result.
+            TraverseBuilder[CC, T] {
+            type Out = CC[T]
+            def newBuilder(sizeHint: Int):
+              scala.collection.mutable.Builder[T, CC[T]] =
+              {
+                val b: scala.collection.mutable.Builder[T, CC[T]] =
+                  fac.newBuilder
+                if sizeHint >= 0 then b.sizeHint(sizeHint) else ()
+                b:scala.collection.mutable.Builder[T, CC[T]]
+              }
+          }
+          new $anon():
+            lab1.trackedparam.data.Result.TraverseBuilder[CC, T]{
+              type Out = CC[T]}
+        }
+    }
+    def traverse[CC[X >: Nothing <: Any] >: Nothing <: IterableOnce[X],
+      A >: Nothing <: Any, T >: Nothing <: Any, E >: Nothing <: Any](
+      inputs: CC[A]^{any})(f: A => lab1.trackedparam.data.Result[T, E])(using
+      B: lab1.trackedparam.data.Result.TraverseBuilder[CC, T],
+      sg: is[E, lab1.trackedparam.typeclass.Semigroup]):
+      lab1.trackedparam.data.Result[B.Out, E] =
+      {
+        val values: scala.collection.mutable.Builder[T, B.Out] =
+          B.newBuilder(inputs.knownSize)
+        var errState: Int = 0
+        var firstErr: lab1.trackedparam.data.Result.Err[E] | Null = null
+        var secondErr: Any = null
+        var errBuilder: lab1.trackedparam.typeclass.Semigroup.Builder[E] | Null
+           = null
+        val it: Iterator[A]^{} = inputs.iterator
+        while it.hasNext do
+          f.apply(it.next()) match
+            {
+              case o @ _:lab1.trackedparam.data.Result.Ok[T] =>
+                if errState == 0 then
+                  {
+                    values += o.value
+                    ()
+                  }
+                 else ()
+              case e @ _:lab1.trackedparam.data.Result.Err[E] =>
+                if errState == 0 then
+                  {
+                    values.clear()
+                    firstErr = e
+                    errState = 1
+                  }
+                 else
+                  if errState == 1 then
+                    {
+                      secondErr = e.err
+                      errState = 2
+                    }
+                   else
+                    if errState == 2 then
+                      {
+                        val b:
+                          lab1.trackedparam.typeclass.Semigroup.Builder[sg.Self]
+                            ^{}
+                         =
+                          sg.newBuilder(
+                            nn[lab1.trackedparam.data.Result.Err[E]](firstErr).
+                              err
+                          )
+                        b.addOne(secondErr.asInstanceOf[E])
+                        b.addOne(e.err)
+                        errBuilder = b
+                        firstErr = null
+                        secondErr = null
+                        errState = 3
+                      }
+                     else
+                      nn[lab1.trackedparam.typeclass.Semigroup.Builder[E]](
+                        errBuilder).addOne(e.err)
+            }
+        if errState == 0 then
+          lab1.trackedparam.data.Result.Ok.apply[B.Out](values.result()):
+            lab1.trackedparam.data.Result[B.Out, Nothing]
+         else
+          if errState == 1 then
+            nn[lab1.trackedparam.data.Result.Err[E]](firstErr) else
+            if errState == 2 then
+              new Err[E](
+                sg.combine(
+                  nn[lab1.trackedparam.data.Result.Err[E]](firstErr).err,
+                  secondErr.asInstanceOf[E])
+              )
+             else
+              new Err[E](
+                nn[lab1.trackedparam.typeclass.Semigroup.Builder[E]](errBuilder)
+                  .result()
+              )
+      }
+    def sequence[CC[X >: Nothing <: Any] >: Nothing <: IterableOnce[X],
+      T >: Nothing <: Any, E >: Nothing <: Any](
+      inputs: CC[lab1.trackedparam.data.Result[T, E]]^{any})(using
+      B: lab1.trackedparam.data.Result.TraverseBuilder[CC, T],
+      sg: is[E, lab1.trackedparam.typeclass.Semigroup]):
+      lab1.trackedparam.data.Result[B.Out, E] =
+      lab1.trackedparam.data.Result.traverse[CC,
+        lab1.trackedparam.data.Result[T, E], T, E](inputs)((
+        x: lab1.trackedparam.data.Result[T, E]) =>
+        identity[lab1.trackedparam.data.Result[T, E]](x))(B, sg)
+    def traverseAll[CC[X >: Nothing <: Any] >: Nothing <: IterableOnce[X],
+      A >: Nothing <: Any, T >: Nothing <: Any, E >: Nothing <: Any](
+      inputs: CC[A]^{any})(f: A => lab1.trackedparam.data.Result[T, E])(using
+      BT: lab1.trackedparam.data.Result.TraverseBuilder[CC, T],
+      BE: lab1.trackedparam.data.Result.TraverseBuilder[CC, E]):
+      lab1.trackedparam.data.Result[BT.Out, BE.Out] =
+      {
+        val values: scala.collection.mutable.Builder[T, BT.Out] =
+          BT.newBuilder(inputs.knownSize)
+        val errors: scala.collection.mutable.Builder[E, BE.Out] =
+          BE.newBuilder(-1)
+        var failed: Boolean = false
+        val it: Iterator[A]^{} = inputs.iterator
+        while it.hasNext do
+          f.apply(it.next()) match
+            {
+              case o @ _:lab1.trackedparam.data.Result.Ok[T] =>
+                if failed.unary_! then
+                  {
+                    values += o.value
+                    ()
+                  }
+                 else ()
+              case e @ _:lab1.trackedparam.data.Result.Err[E] =>
+                if failed.unary_! then
+                  {
+                    failed = true
+                    values.clear()
+                  }
+                 else ()
+                {
+                  errors += e.err
+                  ()
+                }
+            }
+        if failed then
+          lab1.trackedparam.data.Result.Err.apply[BE.Out](errors.result()):
+            lab1.trackedparam.data.Result[Nothing, BE.Out]
+         else
+          lab1.trackedparam.data.Result.Ok.apply[BT.Out](values.result()):
+            lab1.trackedparam.data.Result[BT.Out, Nothing]
+      }
+    extension [T >: Nothing <: Any, E >: Nothing <: Any,
+      Ts >: Nothing <: Tuple, F >: E <: Any](
+      result: lab1.trackedparam.data.Result[T, E]) @experimental def *:(
+      tail: lab1.trackedparam.data.Result[Ts, List[F]]):
+      lab1.trackedparam.data.Result[*:[T, Ts], List[F]] =
+      result.cons[Ts, F](tail)
+    extension [A >: Nothing <: Any](r: lab1.trackedparam.data.Result[A, A])
+      inline def merge: A =
+      (r match
+        {
+          case o @ _:lab1.trackedparam.data.Result.Ok[A] =>
+            o.value:A
+          case e @ _ =>
+            e.asInstanceOf[lab1.trackedparam.data.Result.Err[A]].err
+        }
+      ):A
+    final lazy module val Conversions: lab1.trackedparam.data.Result.Conversions
+       = new lab1.trackedparam.data.Result.Conversions()
+    final module class Conversions() extends Object() {
+      this: lab1.trackedparam.data.Result.Conversions.type =>
+      private def writeReplace(): AnyRef =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.trackedparam.data.Result.Conversions.type])
+      extension [T >: Nothing <: Any](option: Option[T]) inline def okOr[
+        E >: Nothing <: Any](inline error: E):
+        lab1.trackedparam.data.Result[T, E] =
+        lab1.trackedparam.data.Result.fromOption[T, E](option, error):
+          lab1.trackedparam.data.Result[T, E]
+      final lazy module val FromScala:
+        lab1.trackedparam.data.Result.Conversions.FromScala =
+        new lab1.trackedparam.data.Result.Conversions.FromScala()
+      final module class FromScala() extends Object() {
+        this: lab1.trackedparam.data.Result.Conversions.FromScala.type =>
+        private def writeReplace(): AnyRef =
+          new scala.runtime.ModuleSerializationProxy(
+            classOf[lab1.trackedparam.data.Result.Conversions.FromScala.type])
+        final given def given_Conversion_Either_Result[E >: Nothing <: Any,
+          T >: Nothing <: Any]:
+          Conversion[Either[E, T], lab1.trackedparam.data.Result[T, E]] = (
+          _$3: Either[E, T]) =>
+          lab1.trackedparam.data.Result.fromEither[T, E](_$3)
+      }
+      final lazy module val Lift: lab1.trackedparam.data.Result.Conversions.Lift
+         = new lab1.trackedparam.data.Result.Conversions.Lift()
+      final module class Lift() extends Object() {
+        this: lab1.trackedparam.data.Result.Conversions.Lift.type =>
+        private def writeReplace(): AnyRef =
+          new scala.runtime.ModuleSerializationProxy(
+            classOf[lab1.trackedparam.data.Result.Conversions.Lift.type])
+        final given def given_Conversion_T_Result[T >: Nothing <: Any]:
+          Conversion[T, lab1.trackedparam.data.Result[T, Nothing]] = (_$4: T)
+           =>
+          lab1.trackedparam.data.Result.Ok.apply[T](_$4):
+            lab1.trackedparam.data.Result[T, Nothing]
+      }
+      final lazy module val BoxedEquality:
+        lab1.trackedparam.data.Result.Conversions.BoxedEquality =
+        new lab1.trackedparam.data.Result.Conversions.BoxedEquality()
+      final module class BoxedEquality() extends Object() {
+        this: lab1.trackedparam.data.Result.Conversions.BoxedEquality.type =>
+        private def writeReplace(): AnyRef =
+          new scala.runtime.ModuleSerializationProxy(
+            classOf[lab1.trackedparam.data.Result.Conversions.BoxedEquality.type
+              ]
+          )
+        def samePayload(x: Any, y: Any): Boolean =
+          java.util.Objects.equals(x.asInstanceOf[AnyRef | Null],
+            y.asInstanceOf[AnyRef | Null])
+        final class BoxedResult[T >: Nothing <: Any, E >: Nothing <: Any](
+          result: lab1.trackedparam.data.Result[T, E]) extends Object() {
+          +T
+          +E
+          val result: lab1.trackedparam.data.Result[T, E]
+          override def equals(other: Any): Boolean =
+            other.asInstanceOf[Matchable] match
+              {
+                case
+                  that @
+                    _:
+                      lab1.trackedparam.data.Result.Conversions.BoxedEquality.
+                        BoxedResult[_ @  >: Nothing <: Any,
+                        _ @  >: Nothing <: Any]
+                 =>
+                  Tuple2.apply[lab1.trackedparam.data.Result[T, E],
+                    lab1.trackedparam.data.Result[_, _]](
+                    BoxedResult.this.result, that.result) match
+                    {
+                      case
+                        Tuple2.unapply[lab1.trackedparam.data.Result[T, E],
+                          lab1.trackedparam.data.Result[_, _]](
+                          lab1.trackedparam.data.Result.Ok.unapply[T](a @ _):
+                            lab1.trackedparam.data.Result.Ok[T],
+                          lab1.trackedparam.data.Result.Ok.unapply[_](b @ _):
+                            lab1.trackedparam.data.Result.Ok[_]
+                        )
+                       =>
+                        lab1.trackedparam.data.Result.Conversions.BoxedEquality.
+                          samePayload(a, b)
+                      case
+                        Tuple2.unapply[lab1.trackedparam.data.Result[T, E],
+                          lab1.trackedparam.data.Result[_, _]](
+                          lab1.trackedparam.data.Result.Err.unapply[E](a @ _):
+                            lab1.trackedparam.data.Result.Err[E],
+                          lab1.trackedparam.data.Result.Err.unapply[_](b @ _):
+                            lab1.trackedparam.data.Result.Err[_]
+                        )
+                       =>
+                        lab1.trackedparam.data.Result.Conversions.BoxedEquality.
+                          samePayload(a, b)
+                      case _ =>
+                        false
+                    }
+                case _ =>
+                  false
+              }
+          override def hashCode(): Int =
+            BoxedResult.this.result match
+              {
+                case
+                  lab1.trackedparam.data.Result.Ok.unapply[T](v @ _):
+                    lab1.trackedparam.data.Result.Ok[T]
+                 =>
+                  31 + java.util.Objects.hashCode(v.asInstanceOf[AnyRef | Null])
+                case
+                  lab1.trackedparam.data.Result.Err.unapply[E](e @ _):
+                    lab1.trackedparam.data.Result.Err[E]
+                 =>
+                  62 + java.util.Objects.hashCode(e.asInstanceOf[AnyRef | Null])
+                }
+          override def toString: String = BoxedResult.this.result.toString()
+        }
+        final given def given_Conversion_Result_BoxedResult[
+          T >: Nothing <: Any, E >: Nothing <: Any]:
+          Conversion[lab1.trackedparam.data.Result[T, E],
+            lab1.trackedparam.data.Result.Conversions.BoxedEquality.BoxedResult[
+              T, E]
+          ]
+         = (_$5: lab1.trackedparam.data.Result[T, E]) =>
+          new BoxedResult[T, E](_$5)
+        final given def boxedEquiv[T >: Nothing <: Any, E >: Nothing <: Any]:
+          Equiv[lab1.trackedparam.data.Result[T, E]] = (
+          left: lab1.trackedparam.data.Result[T, E],
+          right: lab1.trackedparam.data.Result[T, E]) =>
+          {
+            Tuple2.apply[lab1.trackedparam.data.Result[T, E],
+              lab1.trackedparam.data.Result[T, E]](left, right) match
+              {
+                case
+                  Tuple2.unapply[lab1.trackedparam.data.Result[T, E],
+                    lab1.trackedparam.data.Result[T, E]](
+                    lab1.trackedparam.data.Result.Ok.unapply[T](a @ _):
+                      lab1.trackedparam.data.Result.Ok[T],
+                    lab1.trackedparam.data.Result.Ok.unapply[T](b @ _):
+                      lab1.trackedparam.data.Result.Ok[T]
+                  )
+                 =>
+                  lab1.trackedparam.data.Result.Conversions.BoxedEquality.
+                    samePayload(a, b)
+                case
+                  Tuple2.unapply[lab1.trackedparam.data.Result[T, E],
+                    lab1.trackedparam.data.Result[T, E]](
+                    lab1.trackedparam.data.Result.Err.unapply[E](a @ _):
+                      lab1.trackedparam.data.Result.Err[E],
+                    lab1.trackedparam.data.Result.Err.unapply[E](b @ _):
+                      lab1.trackedparam.data.Result.Err[E]
+                  )
+                 =>
+                  lab1.trackedparam.data.Result.Conversions.BoxedEquality.
+                    samePayload(a, b)
+                case _ =>
+                  false
+              }
+          }
+        extension [T >: Nothing <: Any, E >: Nothing <: Any](
+          result: lab1.trackedparam.data.Result[T, E]) def boxedKey:
+          lab1.trackedparam.data.Result.Conversions.BoxedEquality.BoxedResult[
+            T, E]
+         = new BoxedResult[T, E](result)
+        extension [T >: Nothing <: Any, E >: Nothing <: Any](
+          result: lab1.trackedparam.data.Result[T, E]) def containsBoxed[
+          U >: T <: Any](x: -> U @retainsByName[_root_.scala.caps.any.type]):
+          Boolean =
+          result match
+            {
+              case
+                lab1.trackedparam.data.Result.Ok.unapply[T](t @ _):
+                  lab1.trackedparam.data.Result.Ok[T]
+               =>
+                lab1.trackedparam.data.Result.Conversions.BoxedEquality.
+                  samePayload(t, x)
+              case _ =>
+                false
+            }
+      }
+    }
+    type MirroredMonoType
+       = lab1.trackedparam.data.Result[? <: AnyKind, ? <: AnyKind]
+    def ordinal(x$0: lab1.trackedparam.data.Result.MirroredMonoType): Int =
+      x$0.ordinal
+  }
+}
+
+[[syntax trees at end of                 readTasty]] // out/trackedparam/raw/jvm/compile.dest/classes/lab1/trackedparam/data/ToResult.tasty
+package lab1.trackedparam.data {
+  import java.util.Objects
+  import scala.annotation.{experimental, implicitNotFound, publicInBinary}
+  import scala.collection.{Factory, mutable}
+  import scala.collection.immutable.Seq
+  import scala.caps
+  import scala.util.boundary
+  import lab1.trackedparam.typeclass.Semigroup
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) trait ToResult[T >: Nothing <: Any, E >: Nothing <: Any,
+    V >: Nothing <: Any]() extends Object {
+    +T
+    +E
+    -V
+    def apply(value: ToResult.this.V):
+      lab1.trackedparam.data.Result[ToResult.this.T, ToResult.this.E]
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    lazy module val ToResult: lab1.trackedparam.data.ToResult =
+    new lab1.trackedparam.data.ToResult()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    module class ToResult() extends Object() {
+    this: lab1.trackedparam.data.ToResult.type =>
+    private def writeReplace(): AnyRef =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.trackedparam.data.ToResult.type])
+    final given def eitherToResult[T >: Nothing <: Any, E >: Nothing <: Any]:
+      lab1.trackedparam.data.ToResult[T, E, Either[E, T]] = (x$1: Either[E, T])
+       =>
+      x$1 match
+        {
+          case Right.unapply[E, T](ok @ _):Right[E, T] =>
+            lab1.trackedparam.data.Ok.apply[T](ok):
+              lab1.trackedparam.data.Result[T, Nothing]
+          case Left.unapply[E, T](e @ _):Left[E, T] =>
+            lab1.trackedparam.data.Err.apply[E](e):
+              lab1.trackedparam.data.Result[Nothing, E]
+        }
+    final lazy given val booleanToResult:
+      lab1.trackedparam.data.ToResult[Unit, Unit, Boolean] = (x$1: Boolean) =>
+      x$1 match
+        {
+          case true =>
+            lab1.trackedparam.data.Ok.unit
+          case false =>
+            lab1.trackedparam.data.Err.unit
+        }
+  }
+}
+
+[[syntax trees at end of                 readTasty]] // out/trackedparam/raw/jvm/compile.dest/classes/lab1/trackedparam/typeclass/Branch.tasty
+package lab1.trackedparam.typeclass {
+  import lab1.trackedparam.data.Result
+  import scala.util.boundary.{Label, break}
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) trait Branch() extends Object {
+    type Self >: Nothing <: Any
+    type Value >: Nothing <: Any
+    type Error >: Nothing <: Any
+    def read(m: Branch.this.Self)(using
+      x$2: scala.util.boundary.Label[Branch.this.Error]): Branch.this.Value
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    lazy module val Branch: lab1.trackedparam.typeclass.Branch =
+    new lab1.trackedparam.typeclass.Branch()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    module class Branch() extends Object() {
+    this: lab1.trackedparam.typeclass.Branch.type =>
+    private def writeReplace(): AnyRef =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.trackedparam.typeclass.Branch.type])
+    given class result[A >: Nothing <: Any, E >: Nothing <: Any]() extends
+      Object(), is[lab1.trackedparam.data.Result[result.this.A, result.this.E],
+      lab1.trackedparam.typeclass.Branch] {
+      A
+      E
+      type Value = result.this.A
+      type Error = result.this.E
+      def read(m: lab1.trackedparam.data.Result[result.this.A, result.this.E])(
+        using x$2: scala.util.boundary.Label[result.this.E]): result.this.A =
+        m match
+          {
+            case
+              lab1.trackedparam.data.Result.Ok.unapply[A](a @ _):
+                lab1.trackedparam.data.Result.Ok[A]
+             =>
+              a:A
+            case
+              lab1.trackedparam.data.Result.Err.unapply[E](e @ _):
+                lab1.trackedparam.data.Result.Err[E]
+             =>
+              scala.util.boundary.break[E](e)(x$2)
+          }
+      type Self = lab1.trackedparam.data.Result[A, E]
+    }
+    final given def result[A >: Nothing <: Any, E >: Nothing <: Any]:
+      lab1.trackedparam.typeclass.Branch.result[A, E] =
+      new lab1.trackedparam.typeclass.Branch.result[A, E]()
+    def read[@WitnessNames(["evidence$1" : String]) M >: Nothing <: Any](m: M)(
+      using
+      tracked evidence$1:
+        lab1.trackedparam.typeclass.Branch
+          {
+            type Self = M
+          }
+    )(using x$2: scala.util.boundary.Label[evidence$1.Error]): evidence$1.Value
+       = evidence$1.read(m)(x$2)
+  }
+}
+
+[[syntax trees at end of                 readTasty]] // out/trackedparam/raw/jvm/compile.dest/classes/lab1/trackedparam/typeclass/Codec.tasty
+package lab1.trackedparam.typeclass {
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) trait Codec() extends Object {
+    type Self >: Nothing <: Any
+    type Error >: Nothing <: Any
+    def parse(s: String): Either[Codec.this.Error, Codec.this.Self]
+    def render(a: Codec.this.Self): String
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    lazy module val Codec: lab1.trackedparam.typeclass.Codec =
+    new lab1.trackedparam.typeclass.Codec()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    module class Codec() extends Object() {
+    this: lab1.trackedparam.typeclass.Codec.type =>
+    private def writeReplace(): AnyRef =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.trackedparam.typeclass.Codec.type])
+    def normalize(c: lab1.trackedparam.typeclass.Codec)(s: String):
+      Either[c.Error, String] =
+      {
+        val parsed: Either[c.Error, c.Self] = c.parse(s)
+        parsed.map[String]((a: c.Self) => c.render(a))
+      }
+    def decode(c: lab1.trackedparam.typeclass.Codec)(s: String):
+      Either[c.Error, c.Self] = c.parse(s)
+  }
+}
+
+[[syntax trees at end of                 readTasty]] // out/trackedparam/raw/jvm/compile.dest/classes/lab1/trackedparam/typeclass/Keyed.tasty
+package lab1.trackedparam.typeclass {
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) trait Keyed() extends Object {
+    type Self >: Nothing <: Any
+    type Key >: Nothing <: Any
+    def key(value: Keyed.this.Self): Keyed.this.Key
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    lazy module val Keyed: lab1.trackedparam.typeclass.Keyed =
+    new lab1.trackedparam.typeclass.Keyed()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    module class Keyed() extends Object() {
+    this: lab1.trackedparam.typeclass.Keyed.type =>
+    private def writeReplace(): AnyRef =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.trackedparam.typeclass.Keyed.type])
+    final class Index[A >: Nothing <: Any](
+      tracked keys: is[A, lab1.trackedparam.typeclass.Keyed], rows: Vector[A])
+       extends Object() {
+      A
+      tracked val keys: A is lab1.trackedparam.typeclass.Keyed
+      private[this] val rows: Vector[A]
+      private[this] val entries: Map[Index.this.keys.Key, A] =
+        Index.this.rows.iterator.map[(Index.this.keys.Key, A)]((row: A) =>
+          ->[Index.this.keys.Key](Index.this.keys.key(row))[A](row)).toMap[
+          Index.this.keys.Key, A](<:<.refl[(Index.this.keys.Key, A)])
+      def get(key: Index.this.keys.Key): Option[Index.this.A] =
+        this.entries.get(key)
+      def join[@WitnessNames(["evidence$1" : String]) B >: Nothing <: Any](b: B)
+        (using
+        evidence$1:
+          lab1.trackedparam.typeclass.Keyed
+            {
+              type Key = Index.this.keys.Key
+            }
+            {
+              type Self = B
+            }
+      ): Option[Index.this.A] = this.get(evidence$1.key(b))
+    }
+  }
+}
+
+[[syntax trees at end of                 readTasty]] // out/trackedparam/raw/jvm/compile.dest/classes/lab1/trackedparam/typeclass/LowPrioritySemigroupInstances.tasty
+package lab1.trackedparam.typeclass {
+  import scala.collection.immutable.Seq
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @Child[lab1.trackedparam.typeclass.Semigroup.type] sealed trait
+    LowPrioritySemigroupInstances() extends Object {
+    given class seqSemigroup[A >: Nothing <: Any]() extends Object(), is[
+      scala.collection.immutable.Seq[seqSemigroup.this.A],
+      lab1.trackedparam.typeclass.Semigroup] {
+      A
+      def combine(x: scala.collection.immutable.Seq[seqSemigroup.this.A],
+        y: scala.collection.immutable.Seq[seqSemigroup.this.A]):
+        scala.collection.immutable.Seq[seqSemigroup.this.A] = x.++[A](y)
+      override def newBuilder(
+        first: scala.collection.immutable.Seq[seqSemigroup.this.A]):
+        lab1.trackedparam.typeclass.Semigroup.Builder[
+          scala.collection.immutable.Seq[seqSemigroup.this.A]]
+       =
+        {
+          final class $anon() extends Object(), lab1.trackedparam.typeclass.
+            Semigroup.Builder[
+            scala.collection.immutable.Seq[seqSemigroup.this.A]] {
+            private[this] val buf: scala.collection.mutable.Builder[A, Seq[A]]
+               =
+              scala.collection.immutable.Seq.newBuilder[seqSemigroup.this.A] ++=
+                 first
+            def addOne(a: scala.collection.immutable.Seq[seqSemigroup.this.A]):
+              Unit =
+              {
+                this.buf ++= a
+                ()
+              }
+            def result(): scala.collection.immutable.Seq[seqSemigroup.this.A] =
+              this.buf.result()
+          }
+          new $anon():lab1.trackedparam.typeclass.Semigroup.Builder[Seq[A]]
+        }
+      type Self = Seq[A]
+    }
+    final given def seqSemigroup[A >: Nothing <: Any]:
+      LowPrioritySemigroupInstances.this.seqSemigroup[A] =
+      new LowPrioritySemigroupInstances.this.seqSemigroup[A]()
+  }
+}
+
+[[syntax trees at end of                 readTasty]] // out/trackedparam/raw/jvm/compile.dest/classes/lab1/trackedparam/typeclass/Parser.tasty
+package lab1.trackedparam.typeclass {
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) trait Parser() extends Object {
+    type Self >: Nothing <: Any
+    type Input >: Nothing <: Any
+    type Output >: Nothing <: Any
+    def parse(p: Parser.this.Self, input: Parser.this.Input):
+      Option[Parser.this.Output]
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    lazy module val Parser: lab1.trackedparam.typeclass.Parser =
+    new lab1.trackedparam.typeclass.Parser()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    module class Parser() extends Object() {
+    this: lab1.trackedparam.typeclass.Parser.type =>
+    private def writeReplace(): AnyRef =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.trackedparam.typeclass.Parser.type])
+    final case class Field[I >: Nothing <: Any, O >: Nothing <: Any](
+      read: I -> Option[O]) extends Object(), _root_.scala.Product, _root_.scala
+      .Serializable {
+      I
+      O
+      val read: I -> Option[O]
+      override def hashCode(): Int =
+        scala.util.hashing.MurmurHash3.productHash(this, -403117405, true)
+      override def equals(x$0: Any): Boolean =
+        (this eq x$0.$asInstanceOf[Object]) ||
+          (x$0 match
+            {
+              case
+                x$0 @
+                  _:lab1.trackedparam.typeclass.Parser.Field[I, O] @unchecked
+                 => this.read == x$0.read
+              case _ => false
+            }
+          )
+      override def toString(): String =
+        scala.runtime.ScalaRunTime._toString(this)
+      override def canEqual(that: Any): Boolean =
+        that.isInstanceOf[
+          lab1.trackedparam.typeclass.Parser.Field[I, O] @unchecked]
+      override def productArity: Int = 1
+      override def productPrefix: String = "Field"
+      override def productElement(n: Int): Any =
+        n match
+          {
+            case 0 => this._1
+            case _ => throw new IndexOutOfBoundsException(n)
+          }
+      override def productElementName(n: Int): String =
+        n match
+          {
+            case 0 => "read"
+            case _ => throw new IndexOutOfBoundsException(n)
+          }
+      def copy[I, O](read: I -> Option[O]):
+        lab1.trackedparam.typeclass.Parser.Field[I, O] =
+        new lab1.trackedparam.typeclass.Parser.Field[I, O](read)
+      def copy$default$1[I, O]: I -> Option[O] = Field.this.read
+      def _1: I -> Option[O] = this.read
+    }
+    final lazy module val Field: lab1.trackedparam.typeclass.Parser.Field =
+      new lab1.trackedparam.typeclass.Parser.Field()
+    final module class Field() extends AnyRef(), scala.deriving.Mirror.Product {
+       this: lab1.trackedparam.typeclass.Parser.Field.type =>
+      private def writeReplace(): AnyRef =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.trackedparam.typeclass.Parser.Field.type])
+      def apply[I, O](read: I -> Option[O]):
+        lab1.trackedparam.typeclass.Parser.Field[I, O] =
+        new lab1.trackedparam.typeclass.Parser.Field[I, O](read)
+      def unapply[I, O](x$1: lab1.trackedparam.typeclass.Parser.Field[I, O]):
+        lab1.trackedparam.typeclass.Parser.Field[I, O] = x$1
+      override def toString: String = "Field"
+      type MirroredMonoType
+         = lab1.trackedparam.typeclass.Parser.Field[? <: AnyKind, ? <: AnyKind]
+      def fromProduct(x$0: Product):
+        lab1.trackedparam.typeclass.Parser.Field.MirroredMonoType =
+        {
+          val read$1: Any -> Option[Any] =
+            x$0.productElement(0).$asInstanceOf[Any -> Option[Any]]
+          new lab1.trackedparam.typeclass.Parser.Field[Any, Any](read$1)
+        }
+    }
+    final case class Zip[A >: Nothing <: Any, B >: Nothing <: Any](left: A,
+      right: B) extends Object(), _root_.scala.Product, _root_.scala.
+      Serializable {
+      A
+      B
+      val left: A
+      val right: B
+      override def hashCode(): Int =
+        scala.util.hashing.MurmurHash3.productHash(this, 1352093369, true)
+      override def equals(x$0: Any): Boolean =
+        (this eq x$0.$asInstanceOf[Object]) ||
+          (x$0 match
+            {
+              case
+                x$0 @ _:lab1.trackedparam.typeclass.Parser.Zip[A, B] @unchecked
+                 => this.left == x$0.left && this.right == x$0.right
+              case _ => false
+            }
+          )
+      override def toString(): String =
+        scala.runtime.ScalaRunTime._toString(this)
+      override def canEqual(that: Any): Boolean =
+        that.isInstanceOf[
+          lab1.trackedparam.typeclass.Parser.Zip[A, B] @unchecked]
+      override def productArity: Int = 2
+      override def productPrefix: String = "Zip"
+      override def productElement(n: Int): Any =
+        n match
+          {
+            case 0 => this._1
+            case 1 => this._2
+            case _ => throw new IndexOutOfBoundsException(n)
+          }
+      override def productElementName(n: Int): String =
+        n match
+          {
+            case 0 => "left"
+            case 1 => "right"
+            case _ => throw new IndexOutOfBoundsException(n)
+          }
+      def copy[A, B](left: A, right: B):
+        lab1.trackedparam.typeclass.Parser.Zip[A, B] =
+        new lab1.trackedparam.typeclass.Parser.Zip[A, B](left, right)
+      def copy$default$1[A, B]: A = Zip.this.left
+      def copy$default$2[A, B]: B = Zip.this.right
+      def _1: A = this.left
+      def _2: B = this.right
+    }
+    final lazy module val Zip: lab1.trackedparam.typeclass.Parser.Zip =
+      new lab1.trackedparam.typeclass.Parser.Zip()
+    final module class Zip() extends AnyRef(), scala.deriving.Mirror.Product {
+      this: lab1.trackedparam.typeclass.Parser.Zip.type =>
+      private def writeReplace(): AnyRef =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.trackedparam.typeclass.Parser.Zip.type])
+      def apply[A, B](left: A, right: B):
+        lab1.trackedparam.typeclass.Parser.Zip[A, B] =
+        new lab1.trackedparam.typeclass.Parser.Zip[A, B](left, right)
+      def unapply[A, B](x$1: lab1.trackedparam.typeclass.Parser.Zip[A, B]):
+        lab1.trackedparam.typeclass.Parser.Zip[A, B] = x$1
+      override def toString: String = "Zip"
+      type MirroredMonoType
+         = lab1.trackedparam.typeclass.Parser.Zip[? <: AnyKind, ? <: AnyKind]
+      def fromProduct(x$0: Product):
+        lab1.trackedparam.typeclass.Parser.Zip.MirroredMonoType =
+        {
+          val left$1: Any = x$0.productElement(0)
+          val right$1: Any = x$0.productElement(1)
+          new lab1.trackedparam.typeclass.Parser.Zip[Any, Any](left$1, right$1)
+        }
+    }
+    given class fieldParser[I >: Nothing <: Any, O >: Nothing <: Any]() extends
+      Object(), is[
+      lab1.trackedparam.typeclass.Parser.Field[fieldParser.this.I,
+        fieldParser.this.O],
+    lab1.trackedparam.typeclass.Parser] {
+      I
+      O
+      type Input = fieldParser.this.I
+      type Output = fieldParser.this.O
+      def parse(
+        p:
+          lab1.trackedparam.typeclass.Parser.Field[fieldParser.this.I,
+            fieldParser.this.O]
+        ,
+      input: fieldParser.this.I): Option[fieldParser.this.O] =
+        p.read.apply(input)
+      type Self = lab1.trackedparam.typeclass.Parser.Field[I, O]
+    }
+    final given def fieldParser[I >: Nothing <: Any, O >: Nothing <: Any]:
+      lab1.trackedparam.typeclass.Parser.fieldParser[I, O] =
+      new lab1.trackedparam.typeclass.Parser.fieldParser[I, O]()
+    given class zipParser[
+      @WitnessNames(["evidence$1" : String]) A >: Nothing <: Any,
+      @WitnessNames(["evidence$2" : String]) B >: Nothing <: Any](using
+      tracked evidence$1:
+        lab1.trackedparam.typeclass.Parser
+          {
+            type Self = A
+          }
+      ,
+      tracked evidence$2:
+        lab1.trackedparam.typeclass.Parser
+          {
+            type Input = evidence$1.Input
+          }
+          {
+            type Self = B
+          }
+    ) extends Object(), is[
+      lab1.trackedparam.typeclass.Parser.Zip[zipParser.this.A, zipParser.this.B]
+        ,
+    lab1.trackedparam.typeclass.Parser] {
+      @WitnessNames(["evidence$1" : String]) A
+      @WitnessNames(["evidence$2" : String]) B
+      given tracked val evidence$1:
+        lab1.trackedparam.typeclass.Parser{type Self = A}
+      given tracked val evidence$2:
+        lab1.trackedparam.typeclass.Parser{
+          type Input = zipParser.this.evidence$1.Input; type Self = B}
+      type Input = zipParser.this.evidence$1.Input
+      type Output =
+        Tuple2[zipParser.this.evidence$1.Output,
+          zipParser.this.evidence$2.Output]
+      def parse(
+        p:
+          lab1.trackedparam.typeclass.Parser.Zip[zipParser.this.A,
+            zipParser.this.B]
+        ,
+      input: zipParser.this.Input): Option[zipParser.this.Output] =
+        zipParser.this.evidence$1.parse(p.left, input).flatMap[
+          (zipParser.this.evidence$1.Output, zipParser.this.evidence$2.Output)](
+          (x: zipParser.this.evidence$1.Output) =>
+          zipParser.this.evidence$2.parse(p.right, input).map[
+            (zipParser.this.evidence$1.Output, zipParser.this.evidence$2.Output)
+            ]((y: zipParser.this.evidence$2.Output) =>
+            Tuple2.apply[zipParser.this.evidence$1.Output,
+              zipParser.this.evidence$2.Output](x, y)
+          )
+        )
+      type Self = lab1.trackedparam.typeclass.Parser.Zip[A, B]
+    }
+    final given def zipParser[
+      @WitnessNames(["evidence$1" : String]) A >: Nothing <: Any,
+      @WitnessNames(["evidence$2" : String]) B >: Nothing <: Any](using
+      tracked evidence$1:
+        lab1.trackedparam.typeclass.Parser
+          {
+            type Self = A
+          }
+      ,
+      tracked evidence$2:
+        lab1.trackedparam.typeclass.Parser
+          {
+            type Input = evidence$1.Input
+          }
+          {
+            type Self = B
+          }
+    ): lab1.trackedparam.typeclass.Parser.zipParser[A, B] =
+      new lab1.trackedparam.typeclass.Parser.zipParser[A, B](evidence$1,
+        evidence$2)()
+    def run[@WitnessNames(["evidence$1" : String]) P >: Nothing <: Any](p: P)(
+      using
+      tracked evidence$1:
+        lab1.trackedparam.typeclass.Parser
+          {
+            type Self = P
+          }
+    )(input: evidence$1.Input): Option[evidence$1.Output] =
+      evidence$1.parse(p, input)
+  }
+}
+
+[[syntax trees at end of                 readTasty]] // out/trackedparam/raw/jvm/compile.dest/classes/lab1/trackedparam/typeclass/Rebuild.tasty
+package lab1.trackedparam.typeclass {
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) trait Rebuild() extends Object {
+    type Self >: Nothing <: Any
+    type Item >: Nothing <: Any
+    type Out[B >: Nothing <: Any] >: Nothing <: Any
+    def map[B >: Nothing <: Any](c: Rebuild.this.Self)(f: Rebuild.this.Item => B
+      ): Rebuild.this.Out[B]
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    lazy module val Rebuild: lab1.trackedparam.typeclass.Rebuild =
+    new lab1.trackedparam.typeclass.Rebuild()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    module class Rebuild() extends Object() {
+    this: lab1.trackedparam.typeclass.Rebuild.type =>
+    private def writeReplace(): AnyRef =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.trackedparam.typeclass.Rebuild.type])
+    final lazy module given val text: lab1.trackedparam.typeclass.Rebuild.text
+       = new lab1.trackedparam.typeclass.Rebuild.text()
+    final module class text() extends Object(), is[String,
+      lab1.trackedparam.typeclass.Rebuild] {
+      this: lab1.trackedparam.typeclass.Rebuild.text.type =>
+      private def writeReplace(): AnyRef =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.trackedparam.typeclass.Rebuild.text.type])
+      type Item = Char
+      type Out[B >: Nothing <: Any] = Vector[B]
+      def map[B >: Nothing <: Any](c: String)(f: Char => B): Vector[B] =
+        augmentString(c).iterator.map[B](f).toVector
+      type Self = String
+    }
+    given class vector[A >: Nothing <: Any]() extends Object(), is[
+      Vector[vector.this.A], lab1.trackedparam.typeclass.Rebuild] {
+      A
+      type Item = vector.this.A
+      type Out[B >: Nothing <: Any] = Vector[B]
+      def map[B >: Nothing <: Any](c: Vector[vector.this.A])(f: A => B):
+        Vector[B] = c.map[B](f)
+      type Self = Vector[A]
+    }
+    final given def vector[A >: Nothing <: Any]:
+      lab1.trackedparam.typeclass.Rebuild.vector[A] =
+      new lab1.trackedparam.typeclass.Rebuild.vector[A]()
+    def map[@WitnessNames(["evidence$1" : String]) C >: Nothing <: Any,
+      B >: Nothing <: Any](c: C)(using
+      tracked evidence$1:
+        lab1.trackedparam.typeclass.Rebuild
+          {
+            type Self = C
+          }
+    )(f: evidence$1.Item => B): evidence$1.Out[B] = evidence$1.map[B](c)(f)
+    def atLeast[@WitnessNames(["evidence$1" : String]) C >: Nothing <: Any](c: C
+      )(using
+      tracked evidence$1:
+        lab1.trackedparam.typeclass.Rebuild
+          {
+            type Self = C
+          }
+    )(min: evidence$1.Item)(using ord: Ordering[evidence$1.Item]):
+      evidence$1.Out[evidence$1.Item] =
+      evidence$1.map[evidence$1.Item](c)((x: evidence$1.Item) =>
+        ord.max[evidence$1.Item](x, min))
+  }
+}
+
+[[syntax trees at end of                 readTasty]] // out/trackedparam/raw/jvm/compile.dest/classes/lab1/trackedparam/typeclass/Semigroup.tasty
+package lab1.trackedparam.typeclass {
+  import scala.collection.immutable.Seq
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) trait Semigroup() extends Object {
+    type Self >: Nothing <: Any
+    def combine(x: Semigroup.this.Self, y: Semigroup.this.Self):
+      Semigroup.this.Self
+    def newBuilder(first: Semigroup.this.Self):
+      lab1.trackedparam.typeclass.Semigroup.Builder[Semigroup.this.Self]^{
+        Semigroup.this}
+     =
+      {
+        final class $anon() extends Object(), lab1.trackedparam.typeclass.
+          Semigroup.Builder[Semigroup.this.Self] {
+          private[this] var acc: Semigroup.this.Self = first
+          def addOne(a: Semigroup.this.Self): Unit =
+            this.acc = Semigroup.this.combine(this.acc, a)
+          def result(): Semigroup.this.Self = this.acc
+        }
+        new $anon():
+          lab1.trackedparam.typeclass.Semigroup.Builder[Semigroup.this.Self]
+      }
+    def combineAllOption(xs: IterableOnce[Semigroup.this.Self]^{any}):
+      Option[Semigroup.this.Self] =
+      {
+        val it: Iterator[Semigroup.this.Self]^{} = xs.iterator
+        if it.hasNext.unary_! then None else
+          {
+            val b:
+              lab1.trackedparam.typeclass.Semigroup.Builder[Semigroup.this.Self]
+                ^{}
+             = this.newBuilder(it.next())
+            while it.hasNext do b.addOne(it.next())
+            Some.apply[Semigroup.this.Self](b.result())
+          }
+      }
+  }
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    lazy module val Semigroup: lab1.trackedparam.typeclass.Semigroup =
+    new lab1.trackedparam.typeclass.Semigroup()
+  @experimental("Added by -language:experimental.experimental.erasedDefinitions"
+    ) @experimental(
+    "Added by -language:experimental.experimental.erasedDefinitions") final
+    module class Semigroup() extends Object(), lab1.trackedparam.typeclass.
+    LowPrioritySemigroupInstances {
+    this: lab1.trackedparam.typeclass.Semigroup.type =>
+    private def writeReplace(): AnyRef =
+      new scala.runtime.ModuleSerializationProxy(
+        classOf[lab1.trackedparam.typeclass.Semigroup.type])
+    trait Builder[A >: Nothing <: Any]() extends Object {
+      A
+      def addOne(a: Builder.this.A): Unit
+      def result(): Builder.this.A
+    }
+    def apply[@WitnessNames(["sg" : String]) A >: Nothing <: Any](using
+      sg:
+        lab1.trackedparam.typeclass.Semigroup
+          {
+            type Self = A
+          }
+    ): is[A, lab1.trackedparam.typeclass.Semigroup] = sg
+    def instance[A >: Nothing <: Any](f: (A, A) -> A):
+      is[A, lab1.trackedparam.typeclass.Semigroup] = (x: A, y: A) =>
+      f.apply(x, y)
+    extension [@WitnessNames(["evidence$1" : String]) A >: Nothing <: Any](x: A)
+       inline def |+|(y: A)(using
+      evidence$1:
+        lab1.trackedparam.typeclass.Semigroup
+          {
+            type Self = A
+          }
+    ): A = evidence$1.combine(x, y):A
+    given class listSemigroup[A >: Nothing <: Any]() extends Object(), is[
+      List[listSemigroup.this.A], lab1.trackedparam.typeclass.Semigroup] {
+      A
+      def combine(x: List[listSemigroup.this.A], y: List[listSemigroup.this.A])
+        : List[listSemigroup.this.A] = x.++[A](y)
+      override def newBuilder(first: List[listSemigroup.this.A]):
+        lab1.trackedparam.typeclass.Semigroup.Builder[List[listSemigroup.this.A]
+          ]
+       =
+        {
+          final class $anon() extends Object(),
+            lab1.trackedparam.typeclass.Semigroup.Builder[
+            List[listSemigroup.this.A]] {
+            private[this] val buf: scala.collection.mutable.Builder[A, List[A]]
+               = List.newBuilder[listSemigroup.this.A] ++= first
+            def addOne(a: List[listSemigroup.this.A]): Unit =
+              {
+                this.buf ++= a
+                ()
+              }
+            def result(): List[listSemigroup.this.A] = this.buf.result()
+          }
+          new $anon():lab1.trackedparam.typeclass.Semigroup.Builder[List[A]]
+        }
+      type Self = List[A]
+    }
+    final given def listSemigroup[A >: Nothing <: Any]:
+      lab1.trackedparam.typeclass.Semigroup.listSemigroup[A] =
+      new lab1.trackedparam.typeclass.Semigroup.listSemigroup[A]()
+    given class vectorSemigroup[A >: Nothing <: Any]() extends Object(), is[
+      Vector[vectorSemigroup.this.A], lab1.trackedparam.typeclass.Semigroup] {
+      A
+      def combine(x: Vector[vectorSemigroup.this.A],
+        y: Vector[vectorSemigroup.this.A]): Vector[vectorSemigroup.this.A] =
+        x.++[A](y)
+      override def newBuilder(first: Vector[vectorSemigroup.this.A]):
+        lab1.trackedparam.typeclass.Semigroup.Builder[
+          Vector[vectorSemigroup.this.A]]
+       =
+        {
+          final class $anon() extends Object(),
+            lab1.trackedparam.typeclass.Semigroup.Builder[
+            Vector[vectorSemigroup.this.A]] {
+            private[this] val buf:
+              scala.collection.mutable.ReusableBuilder[A, Vector[A]] =
+              Vector.newBuilder[vectorSemigroup.this.A] ++= first
+            def addOne(a: Vector[vectorSemigroup.this.A]): Unit =
+              {
+                this.buf ++= a
+                ()
+              }
+            def result(): Vector[vectorSemigroup.this.A] = this.buf.result()
+          }
+          new $anon():lab1.trackedparam.typeclass.Semigroup.Builder[Vector[A]]
+        }
+      type Self = Vector[A]
+    }
+    final given def vectorSemigroup[A >: Nothing <: Any]:
+      lab1.trackedparam.typeclass.Semigroup.vectorSemigroup[A] =
+      new lab1.trackedparam.typeclass.Semigroup.vectorSemigroup[A]()
+    given class setSemigroup[A >: Nothing <: Any]() extends Object(), is[
+      Set[setSemigroup.this.A], lab1.trackedparam.typeclass.Semigroup] {
+      A
+      def combine(x: Set[setSemigroup.this.A], y: Set[setSemigroup.this.A]):
+        Set[setSemigroup.this.A] = x ++ y
+      override def newBuilder(first: Set[setSemigroup.this.A]):
+        lab1.trackedparam.typeclass.Semigroup.Builder[Set[setSemigroup.this.A]]
+         =
+        {
+          final class $anon() extends Object(),
+            lab1.trackedparam.typeclass.Semigroup.Builder[
+            Set[setSemigroup.this.A]] {
+            private[this] val buf: scala.collection.mutable.Builder[A, Set[A]]
+               = Set.newBuilder[setSemigroup.this.A] ++= first
+            def addOne(a: Set[setSemigroup.this.A]): Unit =
+              {
+                this.buf ++= a
+                ()
+              }
+            def result(): Set[setSemigroup.this.A] = this.buf.result()
+          }
+          new $anon():lab1.trackedparam.typeclass.Semigroup.Builder[Set[A]]
+        }
+      type Self = Set[A]
+    }
+    final given def setSemigroup[A >: Nothing <: Any]:
+      lab1.trackedparam.typeclass.Semigroup.setSemigroup[A] =
+      new lab1.trackedparam.typeclass.Semigroup.setSemigroup[A]()
+    final lazy module given val stringSemigroup:
+      lab1.trackedparam.typeclass.Semigroup.stringSemigroup =
+      new lab1.trackedparam.typeclass.Semigroup.stringSemigroup()
+    final module class stringSemigroup() extends Object(), is[String,
+      lab1.trackedparam.typeclass.Semigroup] {
+      this: lab1.trackedparam.typeclass.Semigroup.stringSemigroup.type =>
+      private def writeReplace(): AnyRef =
+        new scala.runtime.ModuleSerializationProxy(
+          classOf[lab1.trackedparam.typeclass.Semigroup.stringSemigroup.type])
+      def combine(x: String, y: String): String = x + y
+      override def newBuilder(first: String):
+        lab1.trackedparam.typeclass.Semigroup.Builder[String] =
+        {
+          final class $anon() extends Object(),
+            lab1.trackedparam.typeclass.Semigroup.Builder[String] {
+            private[this] val sb: StringBuilder =
+              new java.lang.StringBuilder(first)
+            def addOne(a: String): Unit =
+              {
+                this.sb.append(a)
+                ()
+              }
+            def result(): String = this.sb.toString()
+          }
+          new $anon():lab1.trackedparam.typeclass.Semigroup.Builder[String]
+        }
+      type Self = String
+    }
+    final lazy given val unitSemigroup:
+      is[Unit, lab1.trackedparam.typeclass.Semigroup] = (_$1: Unit, _$2: Unit)
+       => ()
+  }
+}
+

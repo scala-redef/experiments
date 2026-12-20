@@ -1,0 +1,21 @@
+[[syntax trees at end of                     typer]] // test/controls/trackedparam/Tracking.scala
+package lab1.probe {
+  import lab1.app.Policy.{Keyed, products}
+  import lab1.app.Catalog.Product
+  final lazy module val Tracking: lab1.probe.Tracking =
+    new lab1.probe.Tracking()
+  final module class Tracking() extends Object() {
+    this: lab1.probe.Tracking.type =>
+    final class Inferred[A >: Nothing <: Any](
+      tracked keys: is[A, lab1.app.Policy.Keyed]) extends Object() {
+      A
+      tracked val keys: A is lab1.app.Policy.Keyed
+      def extract(row: Inferred.this.A): Inferred.this.keys.Key =
+        Inferred.this.keys.key(row)
+    }
+    val sku: String =
+      new Inferred[lab1.app.Catalog.Product](lab1.app.Policy.products).extract(
+        lab1.app.Catalog.Product.apply("tea", 125))
+  }
+}
+
